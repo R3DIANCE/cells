@@ -1,11 +1,13 @@
 import { copyFile, readFile } from "node:fs/promises";
 import path from "node:path";
 import { build } from "vite";
-import { write } from "./src/build/files.ts";
+import { readJson, write } from "./src/build/files.ts";
 import { escapeHtml } from "./src/build/readme.ts";
 import { head, mainPages, manifest, packagePage, sitemap, type Page } from "./src/build/seo.ts";
-import { writeData } from "./src/build/site.ts";
+import { NO_METRICS } from "./src/build/registry.ts";
+import { METRICS_FILE, writeData } from "./src/build/site.ts";
 import { latest } from "./src/shared/github.ts";
+import type { Metrics } from "./src/shared/types.ts";
 
 /** Builds the static site into `dist/`. SITE_URL is where it will be served, such as https://you.github.io/cells */
 // Parsing it also puts the host in lower case, so every page has one address.
@@ -50,6 +52,8 @@ await Promise.all([
   ...Object.entries(mainPages(site, listed)).map(([name, page]) => writePage(`${name}.html`, page)),
   ...records.map(async (r) => writePage(`p/${r.id}.html`, packagePage(site, await registry.detail(r, latest(r.versions))))),
   write(path.join(outdir, "site.webmanifest"), manifest(base)),
+  // The next build falls back to these numbers when GitHub cannot be read, see site.yml.
+  readJson<Metrics>(METRICS_FILE, NO_METRICS).then((m) => write(path.join(outdir, "data/metrics.json"), JSON.stringify(m))),
   // Crawlers only read this one when the site has a domain of its own.
   write(path.join(outdir, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`),
   write(path.join(outdir, "sitemap.xml"), sitemap(site, [
