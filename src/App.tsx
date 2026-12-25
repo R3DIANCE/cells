@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Backdrop, InkFilters, Lockup, Out, SearchBox } from "@/components/bits";
+import { Backdrop, InkFilters, Lockup, Out, Scrollbar, SearchBox } from "@/components/bits";
 import { interceptLinks, useLocation, to } from "@/lib/router";
 import { Cli } from "@/pages/Cli";
 import { Home } from "@/pages/Home";
@@ -37,6 +37,7 @@ export function App() {
   return (
     <>
       <Backdrop />
+      <Scrollbar />
       <InkFilters />
       <header className="page">
         {home ? (

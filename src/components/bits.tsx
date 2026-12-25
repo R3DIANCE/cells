@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { startCell } from "@/lib/cell";
 import { ago, count, date, plural } from "@/lib/format";
 import { startBackdrop } from "@/lib/backdrop";
+import { startScrollbar } from "@/lib/scrollbar";
 import { cn } from "@/lib/utils";
 import { navigate, useLocation, to } from "@/lib/router";
 import type { PackageSummary } from "@/shared/types";
@@ -31,6 +32,13 @@ export function Backdrop() {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => startBackdrop(canvas.current!), []);
   return <canvas ref={canvas} className="backdrop" aria-hidden="true" />;
+}
+
+/** For the pointer only: keys, wheel and touch scroll the page as always. */
+export function Scrollbar() {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  useEffect(() => startScrollbar(canvas.current!), []);
+  return <canvas ref={canvas} className="scrollbar" aria-hidden="true" />;
 }
 
 export function Lockup({ size }: { size: number }) {

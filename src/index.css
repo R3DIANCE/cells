@@ -24,9 +24,12 @@
   }
   ::-webkit-scrollbar-thumb:hover { background: radial-gradient(circle, #ffd6d0 .8px, transparent 1.2px) 0 0 / 4px 4px padding-box, var(--primary) padding-box; }
   ::-webkit-scrollbar-thumb:active { background: var(--primary) padding-box; }
+  /* The page draws its own, see lib/scrollbar.ts. */
+  html.own-scrollbar { scrollbar-width: none; scrollbar-gutter: auto; }
+  html.own-scrollbar::-webkit-scrollbar { display: none; }
   /* Firefox only takes two colours. Elsewhere these would switch the rules above off. */
   @supports not selector(::-webkit-scrollbar) {
-    * { scrollbar-color: var(--primary) #0a0a0a; scrollbar-width: thin; }
+    :where(*) { scrollbar-color: var(--primary) #0a0a0a; scrollbar-width: thin; }
   }
   ::selection { background: var(--primary); color: #fff; }
   button, select, [role="tab"] { cursor: pointer; }
@@ -66,6 +69,9 @@
 
   /* Behind the text, so it stays faint enough to read over. */
   .backdrop { @apply pointer-events-none fixed inset-0 -z-20 size-full; opacity: .21; }
+
+  .scrollbar { @apply fixed inset-y-0 right-0 z-40 h-full w-[14px] touch-none; }
+  html:not(.own-scrollbar) .scrollbar { display: none; }
 
   .cli-box { @apply relative isolate min-w-0 border bg-secondary p-3.5; }
   /* Halftone in the corner, in the dots of the logo. */

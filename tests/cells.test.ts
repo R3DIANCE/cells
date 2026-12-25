@@ -4,6 +4,7 @@ import { jsonFiles, readJson, readText } from "../src/build/files.ts";
 import { highlight, renderReadme } from "../src/build/readme.ts";
 import { installCommands, NO_METRICS, Registry } from "../src/build/registry.ts";
 import { scene } from "../src/lib/backdrop.ts";
+import { scrollAt, thumbAt } from "../src/lib/scrollbar.ts";
 import { pulse, shade } from "../src/lib/cell.ts";
 import { parseCatalog, summarize } from "../src/shared/catalog.ts";
 import { digest, latest, ownFiles } from "../src/shared/github.ts";
@@ -250,4 +251,18 @@ test("the backdrop never puts two characters in one place, at any size and time"
   }
   const chars = new Set(scene(1440, 900, 1).map((g) => g.char));
   for (const c of "ATGC█░·") expect(chars).toContain(c);
+});
+
+test("the scrollbar's thumb covers the whole track and leads back to the same place", () => {
+  for (const page of [{ view: 900, total: 1386 }, { view: 900, total: 200_000 }, { view: 300, total: 302 }, { view: 40, total: 400 }]) {
+    const end = page.total - page.view;
+    const [first, last] = [thumbAt(page, 0)!, thumbAt(page, end)!];
+    expect(first.top).toBe(0);
+    expect(last.top + last.length).toBeCloseTo(page.view);
+    expect(thumbAt(page, end + 500)).toEqual(last);
+    if (first.length < page.view) for (const scroll of [0, end / 3, end]) expect(scrollAt(page, thumbAt(page, scroll)!.top)).toBeCloseTo(scroll);
+    expect(scrollAt(page, -50)).toBe(0);
+  }
+  expect(thumbAt({ view: 900, total: 900 }, 0)).toBeNull();
+  expect(scrollAt({ view: 900, total: 900 }, 10)).toBe(0);
 });
