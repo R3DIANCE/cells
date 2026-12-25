@@ -43,7 +43,14 @@ jobs:
         env:
           RELEASE_LIMIT: ${{ inputs.releases || '1' }}
       # If GitHub can't be read, the job stops here and the published site stays as it was.
-      - run: bun run --bun metrics
+      # It sometimes answers with an error page, so a failure is tried again first.
+      - name: Read usage and downloads
+        run: |
+          for wait in 10 30 0; do
+            bun run --bun metrics && exit 0
+            sleep $wait
+          done
+          exit 1
       - run: bun run --bun build
         env:
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
