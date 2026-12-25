@@ -4,6 +4,8 @@ A searchable index of packages for the [Blood](https://blood-lang.org/) language
 
 **https://r3diance.github.io/cells/**
 
+Cells is an unofficial community project. It is not affiliated with or endorsed by the Blood team.
+
 Blood has no central registry: `blood pkg add` fetches packages from Git, by tag. Cells reads those tags, stores what it finds in this repository, and publishes a static site from it.
 
 ## Run it
@@ -15,7 +17,7 @@ bun dev          # http://localhost:3000
 bun test
 ```
 
-`SITE_URL=https://you.github.io/cells bun run build` writes the site to `dist/`. The `site` workflow does all of this every hour and on each push, and deploys to GitHub Pages.
+`SITE_URL=https://you.github.io/cells bun run build` writes the site to `dist/`. The `site` workflow does all of this every hour and on each push, and deploys to GitHub Pages. There is no server or database: search runs in the browser, over JSON files written by the build.
 
 ## Add a package
 

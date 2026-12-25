@@ -38,6 +38,7 @@ export function Home() {
           every version comes from a <a className="stamp" href={to("/publish")}>Git tag</a>.<br />
           each one lists <a className="stamp" href={to("/packages?cap=None")}>what it can access</a> before you add it.
         </p>
+        <p className="mt-7 text-muted-foreground"><span className="text-warning">unofficial.</span> a community index, not run by the Blood team.</p>
         <SearchBox className="mt-8 max-w-[810px]" />
       </section>
 
