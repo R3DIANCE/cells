@@ -38,7 +38,7 @@ export function Home() {
           every version comes from a <a className="stamp" href={to("/publish")}>Git tag</a>.<br />
           each one lists <a className="stamp" href={to("/packages?cap=None")}>what it can access</a> before you add it.
         </p>
-        <SearchBox className="mt-8 max-w-[810px]" />
+        <SearchBox className="mx-auto mt-12 max-w-[810px]" />
       </section>
 
       <section className="band">
