@@ -37,12 +37,13 @@ const records = registry.all();
 await Promise.all([
   page("index.html", "Cells: packages for Blood"),
   page("packages.html", "Packages · Cells"),
+  page("cli.html", "Command line · Cells", "A package manager for the Blood language, written in Blood. Search, add and update packages from the terminal."),
   page("publish.html", "Publish · Cells"),
   page("404.html", "Not found · Cells"),
   ...records.map((r) => page(`p/${r.id}.html`, `${r.id} · Cells`, r.description)),
   write(
     path.join(outdir, "sitemap.txt"),
-    ["", "packages", "publish", ...records.filter((r) => !r.internal).map((r) => `p/${r.id}`)].map((p) => `${site}/${p}\n`).join(""),
+    ["", "packages", "cli", "publish", ...records.filter((r) => !r.internal).map((r) => `p/${r.id}`)].map((p) => `${site}/${p}\n`).join(""),
   ),
 ]);
 console.log(`built ${records.length} packages for ${site}`);

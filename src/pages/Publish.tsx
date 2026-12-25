@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Command, Out } from "@/components/bits";
 
-function Step({ title, note, children }: { title: string; note: React.ReactNode; children: React.ReactNode }) {
+export function Step({ title, note, children }: { title: string; note: React.ReactNode; children: React.ReactNode }) {
   return (
     <section className="band !py-9">
       <div className="rail">

@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { InkFilters, Lockup, Out, SearchBox } from "@/components/bits";
 import { interceptLinks, useLocation, to } from "@/lib/router";
+import { Cli } from "@/pages/Cli";
 import { Home } from "@/pages/Home";
 import { Package } from "@/pages/Package";
 import { Packages } from "@/pages/Packages";
@@ -10,6 +11,7 @@ function Nav() {
   return (
     <nav aria-label="Main" className="flex flex-wrap gap-x-6 gap-y-1 text-[#8f8f8f] [&_a:hover]:text-white">
       <a href={to("/packages")}>packages</a>
+      <a href={to("/cli")}>cells cli</a>
       <a href={to("/publish")}>publish</a>
       <a href="https://blood-lang.org/">blood-lang.org</a>
     </nav>
@@ -49,6 +51,7 @@ export function App() {
       <main className="page">
         {home ? <Home />
           : pathname === "/packages" ? <Packages />
+          : pathname === "/cli" ? <Cli />
           : pathname === "/publish" ? <Publish />
           : pathname.startsWith("/p/") ? <Package id={decode(pathname.slice(3))} />
           : <NotFound />}

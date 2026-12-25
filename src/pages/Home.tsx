@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Command, Failure, Lockup, PackageList, SearchBox } from "@/components/bits";
+import { CliBox } from "@/components/cli";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useIndex } from "@/lib/api";
 import { ago, plural } from "@/lib/format";
@@ -40,6 +41,8 @@ export function Home() {
         </p>
         <SearchBox className="mx-auto mt-12 max-w-[810px]" />
       </section>
+
+      <CliBox />
 
       <section className="band">
         <div className="rail">

@@ -30,7 +30,11 @@ export function navigate(path: string, options: { replace?: boolean; keepScroll?
   if (options.replace) history.replaceState(null, "", to(path));
   else history.pushState(null, "", to(path));
   notify();
-  if (!options.keepScroll) window.scrollTo(0, 0);
+  if (options.keepScroll) return;
+  window.scrollTo(0, 0);
+  // The section exists once the new page has rendered.
+  const section = location.hash.slice(1);
+  if (section) setTimeout(() => document.getElementById(section)?.scrollIntoView());
 }
 
 /** Turns plain clicks on same-site links into client-side navigation, including links inside READMEs. */
@@ -40,5 +44,5 @@ export function interceptLinks(event: MouseEvent): void {
   if (!link || link.target || link.hasAttribute("download") || link.origin !== location.origin) return;
   if (!`${link.pathname}/`.startsWith(`${base}/`) || link.getAttribute("href")!.startsWith("#")) return;
   event.preventDefault();
-  navigate((link.pathname.slice(base.length) || "/") + link.search, { keepScroll: link.dataset.keepScroll !== undefined });
+  navigate((link.pathname.slice(base.length) || "/") + link.search + link.hash, { keepScroll: link.dataset.keepScroll !== undefined });
 }

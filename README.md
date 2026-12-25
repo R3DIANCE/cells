@@ -39,7 +39,7 @@ cells search http
 cells add csv
 ```
 
-It has to be built from source, see its README.
+It has to be built from source: see [the instructions](https://r3diance.github.io/cells/cli).
 
 ## Add a package
 
