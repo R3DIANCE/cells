@@ -44,7 +44,7 @@ export function head(page: Page, site: string): string {
     `<meta property="og:image:type" content="image/png" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="Cells, packages for the Blood language" />`,
+    `<meta property="og:image:alt" content="Cells: packages for the Blood language, and a command line to add them" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${title}" />`,
     `<meta name="twitter:description" content="${description}" />`,
@@ -69,7 +69,7 @@ export function mainPages(site: string, packages: PackageSummary[]): Record<"ind
   return {
     index: {
       path: "", title: TITLES.home,
-      description: `Search ${packages.length} packages for the Blood programming language by category, version, real usage and what each one can access.`,
+      description: `Search ${packages.length} packages for the Blood programming language, see what each one can access, and add them with the cells CLI.`,
       data: [{
         "@type": "WebSite", name: "Cells", alternateName: "Cells for Blood", url: `${site}/`, inLanguage: "en",
         author: { "@type": "Person", name: "R3DIANCE", url: "https://github.com/R3DIANCE" },
@@ -79,17 +79,17 @@ export function mainPages(site: string, packages: PackageSummary[]): Record<"ind
           "query-input": "required name=search_term_string",
         },
       }],
-      body: `<h1>Cells: packages for Blood</h1><p>${packages.length} packages for the Blood language. Every version comes from a Git tag, and each one lists what it can access before you add it.</p><h2>Popular packages</h2>${list(site, popular.slice(0, 20))}`,
+      body: `<h1>Cells: packages for Blood</h1><p>${packages.length} packages for the Blood language. Every version comes from a Git tag, and each one lists what it can access before you add it, here or with the <a href="${site}/cli">cells command line</a>.</p><h2>Popular packages</h2>${list(site, popular.slice(0, 20))}`,
     },
     packages: {
       path: "packages", title: TITLES.packages,
-      description: `All ${packages.length} indexed packages for the Blood language. Filter by category, capability and status, and sort by usage, downloads or date.`,
+      description: `All ${packages.length} indexed packages for the Blood language. Filter by category, capability and status, sort by usage, and add them with the cells CLI.`,
       data: [trail(site, ["Packages", "packages"])],
       body: `<h1>Blood packages</h1>${list(site, popular)}`,
     },
     cli: {
       path: "cli", title: TITLES.cli,
-      description: "A package manager for the Blood language, written in Blood. Search, add and update packages from the terminal on Windows and Linux.",
+      description: "cells is a CLI package manager for the Blood language, written in Blood. Search, add and update packages from the terminal on Windows and Linux.",
       data: [
         {
           "@type": "SoftwareApplication", name: "cells", description: "A package manager for the Blood language, written in Blood.",
@@ -102,7 +102,7 @@ export function mainPages(site: string, packages: PackageSummary[]): Record<"ind
     },
     publish: {
       path: "publish", title: TITLES.publish,
-      description: "List your Blood package on Cells: describe it, push a Git tag and register the repository once. New tags are picked up every hour.",
+      description: "List your Blood package on Cells: push a Git tag and register the repository once. Everyone can then find it and add it with the cells CLI.",
       data: [trail(site, ["Publish", "publish"])],
       body: `<h1>Publish a Blood package</h1><p>Describe the package in package.blood, push a version tag such as v0.1.0, and add the repository to <a href="https://github.com/R3DIANCE/cells/edit/main/index/sources.json">index/sources.json</a> once.</p>`,
     },
@@ -118,7 +118,7 @@ export function packagePage(site: string, d: PackageDetail): Page {
   return {
     path, title: packageTitle(r.id), hidden: r.internal,
     // The access comes last, so it is what gets cut from a long one.
-    description: `${about ? `${about}. ` : ""}Blood package ${r.id} ${v.version}${r.license ? `, ${r.license}` : ""}.${access}`,
+    description: `${about ? `${about}. ` : ""}Blood package ${r.id} ${v.version}${r.license ? `, ${r.license}` : ""}.${r.removedIn ? "" : ` Add it with the CLI: cells add ${r.id}.`}${access}`,
     data: [
       {
         "@type": "SoftwareSourceCode", name: r.id, description: r.description, url: `${site}/${encodeURI(path)}`,
@@ -141,7 +141,7 @@ export function sitemap(site: string, pages: { path: string; changed?: string }[
 }
 
 export const manifest = (base: string) => JSON.stringify({
-  name: "Cells: packages for Blood", short_name: "Cells", description: "Package index for the Blood language.",
+  name: "Cells: packages for Blood", short_name: "Cells", description: "Package index and CLI for the Blood language.",
   start_url: `${base}/`, scope: `${base}/`, display: "minimal-ui", background_color: "#0a0a0a", theme_color: "#0a0a0a",
   icons: [192, 512].map((s) => ({ src: `${base}/icon-${s}.png`, sizes: `${s}x${s}`, type: "image/png" })),
 });
