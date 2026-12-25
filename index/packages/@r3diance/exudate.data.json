@@ -1,0 +1,44 @@
+{
+  "id": "@r3diance/exudate.data",
+  "name": "exudate.data",
+  "source": "R3DIANCE/exudate",
+  "official": false,
+  "path": "data",
+  "description": "Sessions, idempotency keys, background jobs with an outbox, locks and resumable workflows in an SQLite or PostgreSQL database, on top of Blood's sql",
+  "category": null,
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "commit": "fb5a68ce0ed4a83acb039a2674d42347f7647ec7",
+      "publishedAt": "2026-12-25T20:43:50.000Z",
+      "digest": "6539139157d66b952775bb9b3c821ea6515957b22c65b3500a138287fd13ee68",
+      "changed": true,
+      "caps": [
+        "Clock"
+      ],
+      "deps": [
+        {
+          "name": "sql"
+        },
+        {
+          "name": "exudate.kit"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "sql.sqlite"
+        }
+      ],
+      "ffi": false,
+      "files": 5,
+      "bytes": 20802,
+      "readme": "71edd464c07d260c594f78df5cd71e32c0bd8687"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "@r3diance/exudate.kit",
+  "name": "exudate.kit",
+  "source": "R3DIANCE/exudate",
+  "official": false,
+  "path": "kit",
+  "description": "The parts of [exudate](https://github.com/R3DIANCE/exudate) that need no server and no access to the computer: input rules on your types, signed and encrypted values, tokens,…",
+  "category": null,
+  "license": "MIT",
+  "early": false,
+  "unaudited": true,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "commit": "fb5a68ce0ed4a83acb039a2674d42347f7647ec7",
+      "publishedAt": "2026-12-25T20:43:50.000Z",
+      "digest": "f020ac006657d252a81c105ef3487aabcd35f1a360fef14d0d0403ed63a9ce42",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 26,
+      "bytes": 127618,
+      "readme": "fdeecc67a5a81f67bab03f25e11b7f27a3dfda78"
+    }
+  ]
+}

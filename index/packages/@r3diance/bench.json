@@ -1,0 +1,53 @@
+{
+  "id": "@r3diance/bench",
+  "name": "bench",
+  "source": "R3DIANCE/exudate",
+  "official": false,
+  "path": "bench",
+  "description": "Compares ways to build each part of exudate",
+  "category": null,
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": true,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "commit": "fb5a68ce0ed4a83acb039a2674d42347f7647ec7",
+      "publishedAt": "2026-12-25T20:43:50.000Z",
+      "digest": "5a868af2678f993588ce7804e33dff85c4e64aa4cc6c38083c166bc40e917f74",
+      "changed": true,
+      "caps": null,
+      "deps": [
+        {
+          "name": "http"
+        },
+        {
+          "name": "exudate"
+        },
+        {
+          "name": "exudate.kit"
+        },
+        {
+          "name": "cache"
+        },
+        {
+          "name": "html"
+        },
+        {
+          "name": "ratelimit"
+        },
+        {
+          "name": "schedule"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 14,
+      "bytes": 59083,
+      "readme": null
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "@r3diance/exudate.observe",
+  "name": "exudate.observe",
+  "source": "R3DIANCE/exudate",
+  "official": false,
+  "path": "observe",
+  "description": "See what a server built with exudate does: an access log, Prometheus metrics per route, and traces that follow a request across services, ready for an OpenTelemetry collector",
+  "category": null,
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "commit": "fb5a68ce0ed4a83acb039a2674d42347f7647ec7",
+      "publishedAt": "2026-12-25T20:43:50.000Z",
+      "digest": "523ee0a969833344001700e3a142e266b49e74cfa9a7aec0f2b0af8bb8f49630",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler"
+      ],
+      "deps": [
+        {
+          "name": "http"
+        },
+        {
+          "name": "exudate"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "log"
+        },
+        {
+          "name": "log.otlp"
+        }
+      ],
+      "ffi": false,
+      "files": 5,
+      "bytes": 25228,
+      "readme": "fa649a54a1e91c02c11057feeb6cbfed620aa7dd"
+    }
+  ]
+}
