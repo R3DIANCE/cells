@@ -1,0 +1,118 @@
+/// Finding packages by words, and guessing what a misspelt name meant.
+namespace cells
+
+@derive(Copy)
+pub struct Hit { pub at: u64, pub score: u64, pub fuzzy: i64 }
+
+priv fn has_word_prefix(text: str, term: str) -> bool {
+    let inside = false
+    for i in 0..text.len() {
+        let c = text.byte(i)
+        let letter = (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c >= 128
+        if letter && !inside {
+            let rest: view str = text[i..]
+            if rest.starts_with(term) { return true }
+        }
+        inside = letter
+    }
+    false
+}
+
+/// How well one lower-case `term` fits: the same steps as the website's search, 0 for no match.
+priv fn score_term(r: Record, name: str, text: str, term: str) -> u64 {
+    let bare = std.text.strip_prefix(term, "@") ?? term.clone()
+    if bare.is_empty() { return 1 }
+    if name == bare || r.id == term { return 100 }
+    if name.starts_with(bare) { return 40 }
+    if has_word_prefix(name, bare) { return 30 }
+    if name.contains(bare) { return 20 }
+    if has_word_prefix(text, bare) { return 8 }
+    if r.id.contains(bare) || text.contains(bare) { 3 } else { 0 }
+}
+
+/// The packages where every word matches, best first: an exact name, then names that start with
+/// the word, then the rest. `fuzzy` orders equal ones. Names that only match fuzzily (`htp`) follow.
+pub fn search_records(records: Vec<Record>, words: Vec<str>) -> Vec<u64> {
+    let query = std.text.ascii_lower_str(std.text.join(words, " "))
+    let terms = std.text.split_whitespace(query)
+    let matcher = fuzzy.Matcher.new(.Insensitive)
+    let hits: Vec<Hit> = []
+    for i in 0..records.len() {
+        let r = records[i]
+        if r.internal { continue }
+        let name = std.text.ascii_lower_str(r.name)
+        let text = std.text.ascii_lower_str("${r.description} ${r.category} ${r.source}")
+        let score: u64 = 0
+        let all = true
+        for term in terms {
+            let s = score_term(r, name, text, term)
+            score += s
+            if s == 0 { all = false }
+        }
+        let close = matcher.score_only(query, name)
+        if all {
+            hits.push(Hit { at: i, score: score + 1, fuzzy: close ?? 0 })
+        } else if query.len() >= 3 && close is .Some(points) {
+            hits.push(Hit { at: i, score: 0, fuzzy: points })
+        }
+    }
+    hits.sort_by { a, b =>
+        if a.score != b.score { b.score.cmp(a.score) }
+        else if a.fuzzy != b.fuzzy { b.fuzzy.cmp(a.fuzzy) }
+        else { records[a.at].id.cmp(records[b.at].id) }
+    }
+    [h.at for h in hits]
+}
+
+/// Edits between two short words, where swapping neighbours counts as one.
+priv fn edit_distance(a: str, b: str) -> u64 {
+    let width = b.len() + 1
+    let d = Vec.filled<u64>((a.len() + 1) * width, 0)
+    for i in 0..=a.len() { d[i * width] = i }
+    for j in 0..=b.len() { d[j] = j }
+    for i in 1..=a.len() {
+        for j in 1..=b.len() {
+            let same = a.byte(i - 1) == b.byte(j - 1)
+            let best = d[(i - 1) * width + j - 1] + (if same { 0 } else { 1 })
+            best = std.num.min(best, d[(i - 1) * width + j] + 1)
+            best = std.num.min(best, d[i * width + j - 1] + 1)
+            if i > 1 && j > 1 && a.byte(i - 1) == b.byte(j - 2) && a.byte(i - 2) == b.byte(j - 1) {
+                best = std.num.min(best, d[(i - 2) * width + j - 2] + 1)
+            }
+            d[i * width + j] = best
+        }
+    }
+    d[a.len() * width + b.len()]
+}
+
+/// Up to `limit` of `names` that `word` may have meant. A typo of one or two letters comes first:
+/// `fuzzy` finds letters in order (`htp`), and `cvs` for `csv` is out of order.
+pub fn suggest(word: str, names: Vec<str>, limit: u64) -> Vec<str> {
+    let wanted = std.text.ascii_lower_str(word)
+    if wanted.is_empty() || wanted.len() > 64 { return [] }
+    let matcher = fuzzy.Matcher.new(.Insensitive)
+    let allowed: u64 = if wanted.len() <= 2 { 1 } else { 2 }
+    let hits: Vec<Hit> = []
+    for i in 0..names.len() {
+        if names[i].len() > 128 { continue }
+        let name = std.text.ascii_lower_str(names[i])
+        let edits = edit_distance(wanted, name)
+        let points = matcher.score_only(wanted, name)
+        if edits <= allowed && edits < wanted.len() {
+            hits.push(Hit { at: i, score: 10 - edits, fuzzy: points ?? 0 })
+        } else if wanted.len() >= 2 && points is .Some(p) {
+            hits.push(Hit { at: i, score: 1, fuzzy: p })
+        } else if name.len() >= 3 && matcher.score_only(name, wanted) is .Some(p) {
+            hits.push(Hit { at: i, score: 0, fuzzy: p })
+        }
+    }
+    hits.sort_by { a, b =>
+        if a.score != b.score { b.score.cmp(a.score) }
+        else if a.fuzzy != b.fuzzy { b.fuzzy.cmp(a.fuzzy) }
+        else { names[a.at].cmp(names[b.at]) }
+    }
+    // One letter off is almost certainly the one meant; guesses would only bury it.
+    if hits.len() > 0 && hits[0].score == 9 { hits = [h for h in hits if h.score == 9] }
+    hits.truncate(limit)
+    [names[h.at].clone() for h in hits]
+}

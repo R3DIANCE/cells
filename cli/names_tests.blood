@@ -1,0 +1,110 @@
+/// Tests for the checks on names, versions, tags and folders, and for cleaning index text.
+namespace cells
+
+/// Letters that make names, flags, paths and escapes, so that random words come close to valid ones.
+priv const ALPHABET: str = "abAZ09-_./@+: \\\"\n\u{1b}~^{}[],"
+
+priv fn draw_word(mut t: std.Tape, max: u64) -> str {
+    let out = ""
+    let letters = ALPHABET.clone()
+    for _ in 0..t.uint_span(0, max) {
+        let at = t.pick(letters.len())
+        out.push(letters[at..at + 1])
+    }
+    out
+}
+
+/// What must hold for anything that becomes an argument of `blood` or `git`.
+priv fn harmless(s: str) -> bool {
+    !s.starts_with("-") && !s.contains("\n") && !s.contains("\"") && !s.contains("\u{1b}") && !s.contains("..")
+}
+
+test "names, ids and versions" {
+    for good in ["csv", "http.h3", "_x", "tls_io", "a-b"] { assert is_name(good) }
+    for bad in ["", "-csv", "1a", "a..b", ".a", "a.", "a b", "a/b", "é"] { assert !is_name(bad) }
+    for good in ["csv", "@owner/name", "@a-b/c.d"] { assert is_id(good) }
+    for bad in ["@owner", "@/x", "@-a/x", "owner/name", "@a/b/c", "@a/../b", "@a/-b"] { assert !is_id(bad) }
+    for good in ["1.2.3", "0.0.23", "1.0.0-rc.1", "1.0.0+b5"] { assert is_version(good) }
+    for bad in ["", "1", "1.2", "v1.2.3", "01.2.3", "1.2.3 ", "-1.2.3", "^1.2.3"] { assert !is_version(bad) }
+}
+
+test "tags, repositories, folders, commits and capabilities" {
+    for good in ["v1.2.3", "toolchain-blood-0.0.2", "release/1.0"] { assert is_tag(good) }
+    for bad in ["", "-v1", "--upload-pack=x", "a..b", "a b", "a~1", "a:b"] { assert !is_tag(bad) }
+    for good in ["anomalyco/blood", "a/b.c_d-e"] { assert is_repo(good) }
+    for bad in ["a", "a/", "a/..", "a/-b", "-a/b", "a/b/c", "a/b c"] { assert !is_repo(bad) }
+    for good in ["", "pkg/csv", "my packages/x"] { assert is_folder(good) }
+    for bad in ["/etc", "../x", "a/../b", "a//b", "-x", "a\\b", "a/"] { assert !is_folder(bad) }
+    assert is_commit("f3fc22cb0beab5bef698feaf274a7d472deb61af")
+    assert !is_commit("f3fc22c") && !is_commit("F3FC22CB0BEAB5BEF698FEAF274A7D472DEB61AF")
+    assert is_cap("Fs") && !is_cap("") && !is_cap("Fs,Net") && !is_cap("-Fs")
+}
+
+test "words of add" {
+    assert parse_target("csv")? == .Indexed { id: "csv", version: .None }
+    assert parse_target("CSV@v0.0.23")? == .Indexed { id: "csv", version: .Some("0.0.23") }
+    assert parse_target("csv@latest")? == .Indexed { id: "csv", version: .None }
+    assert parse_target("@Owner/name@1.2.3")? == .Indexed { id: "@owner/name", version: .Some("1.2.3") }
+    for direct in ["github:a/b@v1", "https://example.com/a.git", "./lib", "../lib", "C:\\lib"] {
+        assert parse_target(direct)? == .Direct { text: direct.clone() }
+    }
+    for bad in ["", "-x", "--evil", "csv@", "csv@-x", "csv@1", "@owner", "a b", "owner/name"] {
+        assert (try parse_target(bad)) is .Err(_)
+    }
+}
+
+test "a word never becomes a flag" {
+    verify.property(trials: 3000) { mut t =>
+        let word = draw_word(mut t, 14)
+        match (try parse_target(word)) {
+            .Err(_) => true
+            .Ok(.Direct(text)) => text == word && !text.starts_with("-")
+            .Ok(.Indexed { id, version }) => is_id(id) && harmless(id) && (if version is .Some(v) { is_version(v) && harmless(v) } else { true })
+        }
+    }
+}
+
+test "what passes a check is harmless" {
+    verify.property(trials: 3000) { mut t =>
+        let word = draw_word(mut t, 12)
+        let passes = is_name(word) || is_id(word) || is_version(word) || is_tag(word) || is_repo(word) || is_cap(word)
+        // "a..b" is a fine part of a folder name; only a whole ".." leaves the repository.
+        let folder = !is_folder(word) || (!word.starts_with("-") && !word.starts_with("/") && !word.contains("\n") && !word.contains("../"))
+        (!passes || harmless(word)) && folder
+    }
+}
+
+test "generated ids and versions are read back" {
+    verify.property(trials: 500) { mut t =>
+        let owner = "o${t.uint_span(0, 9999)}"
+        let version = "${t.uint_span(0, 99)}.${t.uint_span(0, 99)}.${t.uint_span(0, 999)}"
+        let id = if t.bool() { "@$owner/pkg" } else { "pkg_$owner" }
+        (try parse_target("$id@$version")) == .Ok(Target.Indexed { id: id.clone(), version: .Some(version.clone()) })
+    }
+}
+
+test "clean removes what could steer a terminal" {
+    assert clean("a\u{1b}[31mb\u{7}") == "a[31mb"
+    assert clean("one\ntwo\tthree\r") == "one two three "
+    assert clean("safe\u{202e}txt.exe\u{200b}") == "safetxt.exe"
+    assert clean("naïve 日本") == "naïve 日本"
+    verify.property(trials: 1000) { mut t =>
+        let out = clean("${t.utf8(24)}${draw_word(mut t, 12)}")
+        let quiet = clean(out) == out
+        for i in 0..out.len() {
+            if out.byte(i) < 0x20 || out.byte(i) == 0x7f { quiet = false }
+        }
+        quiet
+    }
+}
+
+test "credentials leave URLs" {
+    assert redact("clone https://me:token@github.com/a/b.git x") == "clone https://***@github.com/a/b.git x"
+    assert redact("https://a@b@c/x") == "https://***@c/x"
+    assert redact("https://github.com/a/b@v1") == "https://github.com/a/b@v1"
+    assert redact("no url") == "no url"
+    verify.property(trials: 1000) { mut t =>
+        let secret = "s3cret${t.uint_span(0, 99999)}"
+        !redact("${draw_word(mut t, 6)} https://user:$secret@host/path ${draw_word(mut t, 6)}").contains(secret)
+    }
+}

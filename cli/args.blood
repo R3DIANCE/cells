@@ -1,0 +1,207 @@
+/// The command line. `cli.Command` derives the parser, the help and the error texts from these
+/// types; only the words meant for `blood` are split off first.
+namespace cells
+
+/// A package manager for Blood
+@derive(cli.Command)
+@cli.Command(name: "cells")
+pub enum Command {
+    /// Create a project (blood new)
+    Init(Init)
+    /// Add packages to package.blood
+    @cli.Command(alias: "a")
+    Add(Add)
+    /// Remove packages from package.blood
+    @cli.Command(alias: "rm")
+    Remove(Remove)
+    /// Fetch everything in package.blood, or add the packages you name
+    @cli.Command(alias: "i")
+    Install(Install)
+    /// Resolve dependencies again and rewrite package.lock
+    @cli.Command(alias: "up")
+    Update(Update)
+    /// List dependencies with a newer version in the index
+    Outdated(Outdated)
+    /// Search the package index
+    @cli.Command(alias: "s find")
+    Search(Search)
+    /// Show a package: versions, access, dependencies
+    @cli.Command(alias: "show view")
+    Info(Info)
+    /// List the dependencies of this project
+    @cli.Command(alias: "ls")
+    List(List)
+    /// Explain why a package is installed
+    Why(Why)
+    /// Run a program (blood run)
+    Run(Forward)
+    /// Run the tests (blood test)
+    Test(Forward)
+    /// Compile a program (blood build)
+    Build(Forward)
+    /// Check types and ownership (blood check)
+    Check(Forward)
+    /// Check a package and show how to register it
+    Publish
+}
+
+@derive(cli.Command, Eq, Show)
+pub struct Init {
+    @cli.Command(positional: true, help: "Folder to create; the current one when left out")
+    pub name: Option<str>
+    @cli.Command(help: "Create a library")
+    pub lib: bool
+    @cli.Command(help: "Create a workspace")
+    pub workspace: bool
+}
+
+/// What `add` and `install NAME` pass on to `blood pkg add`.
+@derive(cli.Command, Eq, Show)
+pub struct Add {
+    @cli.Command(positional: true, value_name: "PKG", help: "name, @owner/name, either with @1.2.3, github:owner/repo@tag or ./folder")
+    pub packages: Vec<str>
+    @cli.Command(short: "d", alias: "test", help: "Add to test_deps")
+    pub dev: bool
+    @cli.Command(delimiter: ",", value_name: "CAP,..", help: "Access to allow, such as Fs,Net")
+    pub caps: Vec<str>
+    @cli.Command(help: "Allow C code")
+    pub allow_ffi: bool
+    @cli.Command(value_name: "SYMBOL", help: "C symbol the package may export")
+    pub allow_callback: Vec<str>
+    @cli.Command(value_name: "DIR", help: "Folder of the package inside a github: repository")
+    pub path: Option<str>
+    @cli.Command(help: "Show what would change")
+    pub dry_run: bool
+    @cli.Command(help: "Use only what is already on this machine")
+    pub offline: bool
+}
+
+@derive(cli.Command, Eq, Show)
+pub struct Remove {
+    @cli.Command(positional: true, value_name: "PKG", help: "Packages to remove")
+    pub packages: Vec<str>
+    @cli.Command(help: "Show what would change")
+    pub dry_run: bool
+}
+
+@derive(cli.Command, Eq, Show)
+pub struct Install {
+    pub add: Add
+    @cli.Command(help: "Fail instead of changing package.lock")
+    pub frozen: bool
+}
+
+@derive(cli.Command, Eq, Show)
+pub struct Update {
+    @cli.Command(positional: true, value_name: "PKG", help: "Packages to update; all of them when left out")
+    pub packages: Vec<str>
+    @cli.Command(help: "Show what would change")
+    pub dry_run: bool
+    @cli.Command(help: "Use only what is already on this machine")
+    pub offline: bool
+}
+
+@derive(cli.Command, Copy, Eq, Show)
+pub struct Outdated {
+    @cli.Command(help: "Do not refresh the index")
+    pub offline: bool
+}
+
+@derive(cli.Command, Eq, Show)
+pub struct Search {
+    @cli.Command(positional: true, value_name: "WORD", help: "Words to look for in names and descriptions")
+    pub words: Vec<str>
+    @cli.Command(short: "n", value_name: "N", default: "20", help: "How many results to show")
+    pub limit: u64
+    @cli.Command(help: "Do not refresh the index")
+    pub offline: bool
+}
+
+@derive(cli.Command, Eq, Show)
+pub struct Info {
+    @cli.Command(positional: true, value_name: "PKG", help: "name or @owner/name, with @1.2.3 for one version")
+    pub package: str
+    @cli.Command(help: "Do not refresh the index")
+    pub offline: bool
+}
+
+@derive(cli.Command, Copy, Eq, Show)
+pub struct List {
+    @cli.Command(short: "a", help: "Include the dependencies of dependencies")
+    pub all: bool
+}
+
+@derive(cli.Command, Eq, Show)
+pub struct Why {
+    @cli.Command(positional: true, value_name: "PKG", help: "An installed package")
+    pub package: str
+}
+
+@derive(cli.Command, Eq, Show)
+pub struct Forward {
+    @cli.Command(short: "w", help: "Start again when a source file changes")
+    pub watch: bool
+    @cli.Command(positional: true, value_name: "ARG", help: "Passed to blood unchanged, flags included")
+    pub args: Vec<str>
+}
+
+/// The words of one invocation, ready for `cli.parse_versioned`.
+@derive(Eq, Show)
+pub struct Words { pub args: Vec<str>, pub verbose: bool }
+
+/// Prepares argv for the derived parser. `--verbose` is taken out wherever it stands before `--`.
+/// For a command that hands its words to `blood`, `--watch` and `--help` come first and everything
+/// else goes behind a `--`, so that the parser leaves `-k foo --seed=3 -- x` alone.
+pub fn prepare_words(argv: Vec<str>) -> Words {
+    let verbose = false
+    let own: Vec<str> = []
+    let passed: Vec<str> = []
+    let ended = false
+    for word in argv {
+        let forwarding = own.len() > 0 && is_forwarded(own[0])
+        if ended {
+            if forwarding { passed.push(word.clone()) } else { own.push(word.clone()) }
+        } else if word == "--" {
+            ended = true
+            if forwarding { passed.push("--") } else { own.push("--") }
+        } else if word == "--verbose" {
+            verbose = true
+        } else if forwarding && !(word == "--watch" || word == "-w" || word == "--help" || word == "-h") {
+            passed.push(word.clone())
+        } else {
+            own.push(word.clone())
+        }
+    }
+    if passed.len() > 0 {
+        own.push("--")
+        own.append_move(move passed)
+    }
+    Words { args: as_bun_spells(move own), verbose }
+}
+
+/// `cells`, `cells help` and `cells help add` ask for help; `cells -v` asks for the version.
+priv fn as_bun_spells(move args: Vec<str>) -> Vec<str> {
+    if args.is_empty() { return ["--help"] }
+    if args[0] == "-v" { return ["--version"] }
+    if args[0] == "help" { return if args.len() > 1 { [args[1].clone(), "--help"] } else { ["--help"] } }
+    args
+}
+
+priv fn is_forwarded(command: str) -> bool {
+    command == "run" || command == "test" || command == "build" || command == "check"
+}
+
+/// The names a first word can have, aliases left out.
+pub fn command_names() -> Vec<str> {
+    let names: Vec<str> = []
+    for c in cli.describe<Command>("cells").cmds {
+        if c.name != "cells" { names.push(c.name.clone()) }
+    }
+    names
+}
+
+/// Whether `word` is a command or one of its aliases.
+pub fn is_command(word: str) -> bool {
+    let spec = cli.describe<Command>("cells")
+    spec.find_child(cli.ROOT_CMD, word) is .Some(_)
+}

@@ -1,0 +1,71 @@
+/// What a command changed, shown after it ran.
+namespace cells
+
+priv const MAX_LINES: u64 = 40
+
+/// `package.blood` and `package.lock` at one moment.
+pub struct Snapshot { pub manifest: str, pub locked: Vec<Locked> }
+
+pub fn take_snapshot(p: Project) -> Snapshot needs { std.sys.Fs } fails { Failure } {
+    Snapshot {
+        manifest: read_optional(std.path.join(p.dir, "package.blood"))? ?? "",
+        locked: read_lock(p.lock_path())?,
+    }
+}
+
+/// The lines that differ, `-` and `+`, without context. Empty when nothing changed.
+pub fn render_diff(before: str, after: str, paint: Paint) -> str {
+    let old = before.split("\n")
+    let new = after.split("\n")
+    let out = ""
+    let shown: u64 = 0
+    let hidden: u64 = 0
+    for e in diff.diff_lines(before, after) {
+        let lines: Vec<str> = match e.op {
+            .Equal => []
+            .Delete => [paint.red("- ${clean(old[e.a_start + i])}") for i in 0..e.a_len]
+            .Insert => [paint.green("+ ${clean(new[e.b_start + i])}") for i in 0..e.b_len]
+        }
+        for line in lines {
+            if shown < MAX_LINES { out.push("  $line\n") } else { hidden += 1 }
+            shown += 1
+        }
+    }
+    if hidden > 0 { out.push("  ${paint.dim("and ${counted(hidden, "more line")}")}\n") }
+    out
+}
+
+/// One line per package that `package.lock` gained, lost or moved to another version.
+pub fn render_locked(before: Vec<Locked>, after: Vec<Locked>, paint: Paint) -> str {
+    let out = ""
+    for new in after {
+        match find_locked(before, new) {
+            .None => out.push("  ${paint.green("+")} ${paint.release(clean(new.name), new.shown_version())}\n")
+            .Some(old) => if old.commit != new.commit || old.tag != new.tag {
+                out.push("  ${paint.yellow("^")} ${clean(new.name)} ${paint.dim(old.shown_version())} -> ${new.shown_version()}\n")
+            }
+        }
+    }
+    for old in before {
+        if find_locked(after, old) is .None {
+            out.push("  ${paint.red("-")} ${paint.release(clean(old.name), old.shown_version())}\n")
+        }
+    }
+    out
+}
+
+priv fn find_locked(list: Vec<Locked>, wanted: Locked) -> Option<view Locked> {
+    for i in 0..list.len() {
+        if list[i].name == wanted.name && list[i].url == wanted.url { return .Some(list[i]) }
+    }
+    .None
+}
+
+pub fn render_change(before: Snapshot, after: Snapshot, paint: Paint) -> str {
+    let out = ""
+    let manifest = render_diff(before.manifest, after.manifest, paint)
+    let locked = render_locked(before.locked, after.locked, paint)
+    if !manifest.is_empty() { out.push("\n${paint.dim("package.blood")}\n$manifest") }
+    if !locked.is_empty() { out.push("\n${paint.dim("package.lock")}\n$locked") }
+    out
+}

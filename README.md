@@ -17,6 +17,17 @@ bun test
 
 `SITE_URL=https://you.github.io/cells bun run build` writes the site to `dist/`. The `site` workflow does all of this every hour and on each push, and deploys to GitHub Pages. There is no server or database: search runs in the browser, over JSON files written by the build.
 
+## Command line
+
+[`cli/`](cli/README.md) holds `cells`, a command line written in Blood that searches this index and adds packages through `blood pkg`:
+
+```sh
+cells search http
+cells add csv
+```
+
+It has to be built from source, see its README.
+
 ## Add a package
 
 Tag a version (`v0.1.0`), then add the repository to [`index/sources.json`](index/sources.json) in a pull request, or run:

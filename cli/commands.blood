@@ -1,0 +1,514 @@
+/// The commands. Each returns the exit status: `blood`'s own when `blood` did the work.
+namespace cells
+
+/// What a command knows about this run.
+@derive(Copy)
+pub struct Context { pub paint: Paint, pub started_ns: u64 }
+
+pub fn say(text: str) needs { std.sys.Stdio, std.Log } {
+    show("$text\n")
+}
+
+/// Prints `text` as it is. A reader that stops early, as in `cells search a | head`, is no error.
+pub fn show(text: str) needs { std.sys.Stdio, std.Log } {
+    try { std.sys.Stdio.write_out(text)? } catch {
+        std.sys.IoError { kind, .. } => std.Log.debug("standard output: ${kind.message()}")
+    }
+}
+
+pub fn Context.finish(c: Context, text: str) needs { std.sys.Clock, std.sys.Stdio, std.Log } {
+    let took = elapsed_text(std.sys.Clock.now().saturating_sub(c.started_ns))
+    say("${c.paint.dim(took)} $text")
+}
+
+/// What the package may do on your machine, in one phrase.
+pub fn access_text(caps: Option<Vec<str>>) -> str {
+    let .Some(list) = caps else { return "anything: its manifest sets no limit" }
+    if list.is_empty() { "nothing" } else { std.text.join(list, ", ") }
+}
+
+/// The lines about one package that `add` and `info` share.
+pub fn render_access(r: Record, release: Release, paint: Paint) -> str {
+    let limited = release.caps is .Some(_)
+    let out = "  ${padded("access", 10)}${if limited { access_text(release.caps) } else { paint.yellow(access_text(release.caps)) }}\n"
+    out.push("  ${padded("C code", 10)}${if release.ffi { paint.yellow("yes") } else { "no" }}\n")
+    if r.unaudited { out.push("  ${paint.yellow("warning")}   its cryptography has not been audited\n") }
+    if r.early { out.push("  ${paint.yellow("warning")}   early: expect it to change\n") }
+    out
+}
+
+/// What to do for one word of `add`.
+pub struct Step {
+    /// The arguments for `blood`.
+    pub args: Vec<str>
+    pub record: Option<Record>
+    /// The release the record's `args` lead to.
+    pub version: str
+}
+
+/// The arguments of `blood pkg add` that come before the package.
+pub fn add_flags(a: Add) -> Vec<str> fails { Failure } {
+    let args: Vec<str> = ["pkg", "add"]
+    if a.dev { args.push("--test") }
+    if a.caps.len() > 0 {
+        for cap in a.caps {
+            if !is_cap(cap) { fail Failure { why: "\"${clean(cap)}\" is not a capability", hint: "Use names such as Fs,Net", code: 2 } }
+        }
+        args.push("--caps=${std.text.join(a.caps, ",")}")
+    }
+    if a.allow_ffi { args.push("--allow-ffi") }
+    for symbol in a.allow_callback { args.push("--allow-callback=$symbol") }
+    if a.dry_run { args.push("--dry-run") }
+    if a.offline { args.push("--offline") }
+    args
+}
+
+/// Turns an index record into arguments. Blood's own packages always follow the compiler, whose
+/// version is `compiler`, so any other one is refused with the way to get it.
+pub fn plan_record(r: Record, wanted: Option<str>, compiler: str, flags: Vec<str>) -> Step fails { Failure } {
+    let args = flags.clone()
+    if r.official {
+        if wanted is .Some(version) && version != compiler {
+            if r.find_release(version) is .None {
+                fail Failure { why: "the index has no ${r.id}@$version", hint: "It has ${versions_text(r)}" }
+            }
+            fail Failure {
+                why: "${r.id} comes with the compiler, and this folder uses Blood $compiler, not $version",
+                hint: "To get ${r.id}@$version, change the compiler too: blood toolchain use $version, then cells add ${r.id}",
+            }
+        }
+        if r.removed_in is .Some(gone) && !is_older(compiler, gone) {
+            fail Failure { why: "Blood no longer has ${r.id} since $gone", hint: "An older compiler does: blood toolchain use ${r.latest().version}" }
+        }
+        args.push(r.name.clone())
+        return Step { args, record: .Some(r.clone()), version: compiler.clone() }
+    }
+    let version = if wanted is .Some(v) { v.clone() } else { r.latest().version.clone() }
+    let .Some(release) = r.find_release(version) else {
+        fail Failure { why: "the index has no ${r.id}@$version", hint: "It has ${versions_text(r)}" }
+    }
+    if !r.path.is_empty() { args.push("--path=${r.path}") }
+    // Without it, `blood` expects the package to be called like its folder or repository.
+    args.push("--name=${r.name}")
+    args.push("github:${r.source}@${release.tag}")
+    Step { args, record: .Some(r.clone()), version }
+}
+
+priv fn versions_text(r: Record) -> str {
+    let shown = [r.releases[i].version.clone() for i in 0..std.num.min(r.releases.len(), 8)]
+    let more = if r.releases.len() > 8 { " and ${r.releases.len() - 8} older" } else { "" }
+    "${std.text.join(shown, ", ")}$more"
+}
+
+/// The failure for a name that is not in the index, with names it may have been.
+priv fn unknown_package(index: Index, id: str) -> Failure needs { std.sys.Fs, std.Log } fails { Failure } {
+    let records = index.load()?
+    let near = suggest(id, [r.id.clone() for r in records if !r.internal], 3)
+    // `@owner/csv` for `csv`, and the other way round.
+    let slash = std.text.split(id, "/")
+    let short = slash[slash.len() - 1].clone()
+    for r in records {
+        if std.text.ascii_lower_str(r.name) == short && !near.contains(r.id) { near.push(r.id.clone()) }
+    }
+    let hint = if near.is_empty() { "Look for it with: cells search $short" } else { "Did you mean ${std.text.join(near, ", ")}?" }
+    Failure { why: "there is no package \"$id\" in the index", hint }
+}
+
+/// The record for `word`, or why there is none.
+priv fn find_record(index: Index, id: str) -> Record needs { std.sys.Fs, std.Log } fails { Failure } {
+    index.find(id) ?? (fail unknown_package(index, id)?)
+}
+
+priv fn read_target(word: str) -> Target fails { Failure } {
+    try { parse_target(word)? } catch { Target.Error { why } => fail Failure { why, code: 2 } }
+}
+
+priv fn plan_steps(a: Add) -> Vec<Step> needs { std.sys.Clock, std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio, std.Log } fails { Failure } {
+    let flags = add_flags(a)?
+    let steps: Vec<Step> = []
+    let index: Option<Index> = .None
+    let compiler = ""
+    for word in a.packages {
+        match read_target(word)? {
+            .Direct(text) => {
+                let args = flags.clone()
+                if a.path is .Some(p) {
+                    if !is_folder(p) { fail Failure { why: "--path is not a folder inside the repository: ${clean(p)}", code: 2 } }
+                    args.push("--path=$p")
+                }
+                args.push(text)
+                steps.push(Step { args, record: .None, version: "" })
+            }
+            .Indexed { id, version } => {
+                if a.path is .Some(_) {
+                    fail Failure { why: "--path is for github: packages; the index knows the folder of $id", code: 2 }
+                }
+                if index is .None { index = .Some(open_index(a.offline)?) }
+                let .Some(open) = index else { continue }
+                let record = find_record(open, id)?
+                if record.official && compiler.is_empty() { compiler = compiler_version()? }
+                steps.push(plan_record(record, version, compiler, flags)?)
+            }
+        }
+    }
+    steps
+}
+
+priv fn need_packages(words: Vec<str>, command: str) fails { Failure } {
+    if words.is_empty() {
+        fail Failure { why: "cells $command needs the name of a package", hint: "For example: cells $command csv", code: 2 }
+    }
+}
+
+pub fn add_packages(c: Context, a: Add) -> u8 needs { std.sys.Clock, std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio, std.Log } fails { Failure } {
+    need_packages(a.packages, "add")?
+    let project = open_project()?
+    let steps = plan_steps(a)?
+    let before = take_snapshot(project)?
+    let added: u64 = 0
+    let code: u8 = 0
+    for step in steps {
+        if step.record is .Some(r) {
+            let known = r.find_release(step.version) is .Some(_)
+            let release = if r.find_release(step.version) is .Some(found) { found.clone() } else { r.latest().clone() }
+            say("${c.paint.release(r.id, step.version)} ${c.paint.dim(r.description)}")
+            if !known { say("  ${c.paint.yellow("warning")}   the index does not know this version yet; this is what ${release.version} says") }
+            show(render_access(r, release, c.paint))
+        } else {
+            say("${c.paint.bold(clean(redact(step.args[step.args.len() - 1])))} ${c.paint.yellow("not from the index: nothing is known about its access")}")
+        }
+        code = run_attached("blood", step.args)?
+        if code == 3 && step.record is .Some(r) { say(approval_hint(r, step.version, a.dev)) }
+        if code != 0 { break }
+        added += 1
+        warn_moved_tag(project, step)?
+    }
+    let after = take_snapshot(project)?
+    if !a.dry_run { show(render_change(before, after, c.paint)) }
+    if code != 0 {
+        if added > 0 { c.finish("${counted(added, "package")} added before the failure") }
+        return code
+    }
+    say("")
+    if a.dry_run {
+        c.finish("nothing was changed (--dry-run)")
+    } else {
+        c.finish("${counted(added, "package")} added")
+    }
+    code
+}
+
+/// `blood` exits with 3 when a package needs access that was not granted, and changes nothing.
+priv fn approval_hint(r: Record, version: str, dev: bool) -> str {
+    let out = "\nNothing was changed. If you trust ${r.id}, allow what it asks for:\n  cells add"
+    if dev { out.push(" -d") }
+    out.push(" ${r.id}")
+    let release = if r.find_release(version) is .Some(found) { found.clone() } else { r.latest().clone() }
+    if release.caps is .Some(caps) && caps.len() > 0 { out.push(" --caps ${std.text.join(caps, ",")}") }
+    if release.ffi { out.push(" --allow-ffi") }
+    out.push("\nIf there are \"grants\" lines above, put them into package.blood first, as grants: [ .. ]. They are for its dependencies.")
+    out
+}
+
+/// A tag can be moved after it was indexed. Says so when `blood` locked another commit.
+priv fn warn_moved_tag(p: Project, step: Step) needs { std.sys.Fs, std.sys.Stdio } fails { Failure } {
+    let .Some(r) = step.record else { return }
+    let .Some(release) = r.find_release(step.version) else { return }
+    for l in read_lock(p.lock_path())? {
+        if l.tag == release.tag && l.path == r.path && github_repo(l.url) == .Some(std.text.ascii_lower_str(r.source)) && l.commit != release.commit {
+            std.sys.Stdio.eprintln("warn: ${r.source} moved the tag ${release.tag}: the index saw ${release.commit[..12]}, package.lock now has ${clean(l.commit)}. Check what changed before you use it.")
+            return
+        }
+    }
+}
+
+pub fn remove_packages(c: Context, a: Remove) -> u8 needs { std.sys.Clock, std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio, std.Log } fails { Failure } {
+    need_packages(a.packages, "remove")?
+    let project = open_project()?
+    let runs: Vec<Vec<str>> = []
+    for word in a.packages {
+        let .Some(dep) = installed_name(project.manifest, word) else { fail not_installed(project.manifest, word) }
+        let args: Vec<str> = ["pkg", "remove", dep.name.clone()]
+        if dep.scope is .Tests { args.push("--test") }
+        if a.dry_run { args.push("--dry-run") }
+        runs.push(args)
+    }
+    let code = change_project(c, project, runs, a.dry_run, "removed")?
+    if code != 0 && project.text.contains("grants:") {
+        say("\nIf a grant in package.blood goes through a package you remove, delete that grant first.")
+    }
+    code
+}
+
+/// Runs `blood` once per entry of `runs`, stops at the first failure and shows what changed.
+priv fn change_project(c: Context, p: Project, runs: Vec<Vec<str>>, dry_run: bool, done: str) -> u8 needs { std.sys.Clock, std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio, std.Log } fails { Failure } {
+    let before = take_snapshot(p)?
+    let code: u8 = 0
+    for args in runs {
+        code = run_attached("blood", args)?
+        if code != 0 { break }
+    }
+    if dry_run {
+        say("")
+        if code == 0 { c.finish("nothing was changed (--dry-run)") }
+        return code
+    }
+    let change = render_change(before, take_snapshot(p)?, c.paint)
+    show(change)
+    if code == 0 {
+        say("")
+        c.finish(if change.is_empty() { "no changes" } else { done })
+    }
+    code
+}
+
+priv fn not_installed(m: Manifest, word: str) -> Failure {
+    let names = [d.name.clone() for d in m.deps]
+    let near = suggest(word, names, 3)
+    let hint = if near.is_empty() { "See what is with: cells list" } else { "Did you mean ${std.text.join(near, ", ")}?" }
+    Failure { why: "\"${clean(word)}\" is not in package.blood", hint }
+}
+
+pub fn install_packages(c: Context, a: Install) -> u8 needs { std.sys.Clock, std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio, std.Log } fails { Failure } {
+    if !a.add.packages.is_empty() {
+        if a.frozen { fail Failure { why: "--frozen keeps package.lock as it is, so no package can be added", code: 2 } }
+        return add_packages(c, a.add)?
+    }
+    if a.add != (Add { packages: [], dev: false, caps: [], allow_ffi: false, allow_callback: [], path: .None, dry_run: false, offline: a.add.offline }) {
+        fail Failure { why: "without a package name, install takes only --frozen and --offline", code: 2 }
+    }
+    let project = open_project()?
+    // `lock` resolves what package.blood gained and fetches it; `fetch` accepts the lock as it is.
+    let args: Vec<str> = ["pkg", if a.frozen { "fetch" } else { "lock" }]
+    if a.add.offline { args.push("--offline") }
+    change_project(c, project, [args], false, "installed")?
+}
+
+pub fn update_packages(c: Context, a: Update) -> u8 needs { std.sys.Clock, std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio, std.Log } fails { Failure } {
+    let project = open_project()?
+    let base: Vec<str> = ["pkg", "update"]
+    if a.dry_run { base.push("--dry-run") }
+    if a.offline { base.push("--offline") }
+    let runs: Vec<Vec<str>> = []
+    for word in a.packages {
+        let .Some(dep) = installed_name(project.manifest, word) else { fail not_installed(project.manifest, word) }
+        let args = base.clone()
+        args.push(dep.name.clone())
+        runs.push(args)
+    }
+    if runs.is_empty() { runs.push(base) }
+    change_project(c, project, runs, a.dry_run, "updated")?
+}
+
+/// One line of `cells outdated`.
+@derive(Eq, Show)
+pub struct Behind { pub name: str, pub current: str, pub latest: str, pub official: bool }
+
+/// The direct dependencies that the index has a newer version of.
+pub fn find_outdated(m: Manifest, locked: Vec<Locked>, records: Vec<Record>) -> Vec<Behind> {
+    let out: Vec<Behind> = []
+    for dep in m.deps {
+        for l in locked {
+            if l.name != dep.name || l.tag.is_empty() { continue }
+            let repo = github_repo(l.url) ?? ""
+            for r in records {
+                if std.text.ascii_lower_str(r.source) != repo || r.path != l.path || r.name != l.name { continue }
+                let latest = r.latest().version.clone()
+                if is_older(l.shown_version(), latest) {
+                    out.push(Behind { name: r.id.clone(), current: l.shown_version(), latest, official: r.official })
+                }
+            }
+            break
+        }
+    }
+    out
+}
+
+pub fn show_outdated(c: Context, a: Outdated) -> u8 needs { std.sys.Clock, std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio, std.Log } fails { Failure } {
+    let project = open_project()?
+    let locked = read_lock(project.lock_path())?
+    if locked.is_empty() && !project.manifest.deps.is_empty() {
+        fail Failure { why: "there is no package.lock to compare", hint: "Make one with: cells install" }
+    }
+    let behind = find_outdated(project.manifest, locked, open_index(a.offline)?.load()?)
+    if behind.is_empty() {
+        c.finish("everything is up to date")
+        return 0
+    }
+    let wide: u64 = 7
+    let mid: u64 = 7
+    for b in behind {
+        wide = std.num.max(wide, b.name.len())
+        mid = std.num.max(mid, b.current.len())
+    }
+    say(c.paint.dim("${padded("Package", wide)}  ${padded("Current", mid)}  Latest"))
+    for b in behind { say("${c.paint.bold(padded(b.name, wide))}  ${padded(b.current, mid)}  ${c.paint.green(b.latest)}") }
+    say("")
+    for b in behind {
+        if !b.official { say("Update ${b.name} with: cells add ${b.name}@${b.latest}") }
+    }
+    for b in behind {
+        if b.official {
+            say("Blood's own packages follow the compiler: blood toolchain use ${b.latest}, then cells update")
+            break
+        }
+    }
+    c.finish("${counted(behind.len(), "package")} behind")
+    0
+}
+
+pub fn show_search(c: Context, a: Search) -> u8 needs { std.sys.Clock, std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio, std.Log } fails { Failure } {
+    if a.words.is_empty() { fail Failure { why: "cells search needs a word to look for", hint: "For example: cells search http", code: 2 } }
+    let records = open_index(a.offline)?.load()?
+    let found = search_records(records, a.words)
+    let shown = std.num.min(found.len(), a.limit)
+    for k in 0..shown {
+        let r = records[found[k]]
+        let marks = ""
+        if r.early { marks.push(" ${c.paint.yellow("early")}") }
+        if r.unaudited { marks.push(" ${c.paint.yellow("unaudited")}") }
+        if r.removed_in is .Some(gone) { marks.push(" ${c.paint.red("gone since $gone")}") }
+        say("${c.paint.release(r.id, r.latest().version)}$marks")
+        if !r.description.is_empty() { say("  ${r.description}") }
+    }
+    if found.is_empty() {
+        say("No package matches \"${clean(std.text.join(a.words, " "))}\".")
+        return 1
+    }
+    say("")
+    c.finish(if shown < found.len() { "$shown of ${found.len()} packages; show more with -n" } else { counted(found.len(), "package") })
+    0
+}
+
+pub fn show_info(c: Context, a: Info) -> u8 needs { std.sys.Clock, std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Stdio, std.Log } fails { Failure } {
+    let .Indexed { id, version } = read_target(a.package)? else {
+        fail Failure { why: "only packages in the index can be shown: name or @owner/name", code: 2 }
+    }
+    let r = find_record(open_index(a.offline)?, id)?
+    let wanted = version ?? r.latest().version.clone()
+    let .Some(release) = r.find_release(wanted) else {
+        fail Failure { why: "the index has no $id@$wanted", hint: "It has ${versions_text(r)}" }
+    }
+    show(render_info(r, release, c.paint))
+    0
+}
+
+pub fn render_info(r: Record, release: Release, paint: Paint) -> str {
+    let facts: Vec<str> = [if r.official { "official" } else { "community" }]
+    if !r.license.is_empty() { facts.push(r.license.clone()) }
+    if !r.category.is_empty() { facts.push(r.category.clone()) }
+    let out = "${paint.release(r.id, release.version)} ${paint.dim("| ${std.text.join(facts, " | ")}")}\n"
+    if !r.description.is_empty() { out.push("${r.description}\n") }
+    let folder = if r.path.is_empty() { "" } else { "/${r.path}" }
+    out.push("${paint.cyan("https://github.com/${r.source}/tree/${release.commit}$folder")}\n\n")
+    out.push(render_access(r, release, paint))
+    out.push("  ${padded("size", 10)}${size_text(release.bytes)}\n")
+    if release.published_at.len() >= 10 { out.push("  ${padded("published", 10)}${release.published_at[..release.published_at.floor_char_boundary(10)]}\n") }
+    out.push("  ${padded("needs", 10)}${if release.deps.is_empty() { "no other package" } else { std.text.join(release.deps, ", ") }}\n")
+    out.push("  ${padded("versions", 10)}${versions_text(r)}\n")
+    if r.removed_in is .Some(gone) { out.push("  ${paint.red("gone")}      Blood no longer has it since $gone\n") }
+    let newest = release.version == r.latest().version && r.removed_in is .None
+    let suffix = if newest { "" } else { "@${release.version}" }
+    if r.official && !newest {
+        out.push("\n${paint.dim("blood toolchain use ${release.version}, then cells add ${r.id}")}\n")
+    } else {
+        out.push("\n${paint.dim("cells add ${r.id}$suffix")}\n")
+    }
+    out
+}
+
+/// The manifests under `root`, skipping what `.gitignore` names.
+pub fn find_manifests(root: str) -> Vec<str> needs { std.sys.Fs, std.Log } {
+    let options = walk.Options { gitignore: walk.GitIgnorePolicy.Always, ..walk.Options.new([root.clone()]) }
+    let w = walk.Walk.new(options)
+    let found: Vec<str> = []
+    while w.next() is .Some(entry) {
+        if entry.kind is .File && entry.name == "package.blood" { found.push(with_slashes(entry.path)) }
+    }
+    for path in w.all_errors() { std.Log.warn("could not read $path") }
+    found
+}
+
+/// A package and its dependencies, drawn as a tree.
+pub fn render_tree(m: Manifest, locked: Vec<Locked>, folder: str, paint: Paint) -> str {
+    let version = if m.version is .Some(v) { "@${clean(v)}" } else { "" }
+    let out = "${paint.bold(m.name)}${paint.dim(version)}${if folder.is_empty() { "" } else { " ${paint.dim(folder)}" }}\n"
+    for i in 0..m.deps.len() {
+        let dep = m.deps[i]
+        let branch = if i + 1 == m.deps.len() { "└── " } else { "├── " }
+        let kind = if dep.scope is .Tests { " ${paint.dim("(test)")}" } else { "" }
+        out.push("$branch${dep.name}${paint.dim(origin_text(dep, locked))}$kind\n")
+    }
+    out
+}
+
+priv fn origin_text(dep: Dependency, locked: Vec<Locked>) -> str {
+    if dep.origin is .Folder(path) { return if path.is_empty() { " (workspace)" } else { " (${clean(path)})" } }
+    for l in locked {
+        if l.name == dep.name { return "@${l.shown_version()}" }
+    }
+    " (not installed)"
+}
+
+pub fn show_list(c: Context, a: List) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.Log } fails { Failure } {
+    let project = open_project_or_workspace()?
+    let locked = read_lock(std.path.join(project.root, "package.lock"))?
+    if project.manifests.is_empty() { say("This workspace has no packages yet. Add one with: cells init NAME, then name it in workspace.blood") }
+    for path in project.manifests {
+        let text = read_optional(path)? ?? ""
+        let m = try { parse_manifest(text)? } catch {
+            Literal.Error { line, why } => {
+                std.sys.Stdio.eprintln("warn: $path:$line: $why")
+                continue
+            }
+        }
+        let folder = path_within(project.root, std.path.parent(path) ?? project.root)
+        show(render_tree(m, locked, folder, c.paint))
+    }
+    if a.all {
+        say("")
+        say(c.paint.bold("package.lock"))
+        for l in locked { say("  ${clean(l.name)}${c.paint.dim("@${l.shown_version()}")}") }
+    }
+    0
+}
+
+priv struct Listing { root: str, manifests: Vec<str> }
+
+/// The package around the current folder, or every package when a workspace is around it.
+priv fn open_project_or_workspace() -> Listing needs { std.sys.Fs, std.Log } fails { Failure } {
+    let here = current_folder()?
+    if find_upward(here, "workspace.blood") is .Some(root) {
+        return Listing { root, manifests: find_manifests(root) }
+    }
+    let project = open_project()?
+    Listing { root: project.dir, manifests: [std.path.join(project.dir, "package.blood")] }
+}
+
+pub fn explain_why(a: Why) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.Log } fails { Failure } {
+    let project = open_project()?
+    // It may be a dependency of a dependency, which only package.lock knows.
+    let parts = std.text.split(a.package, "/")
+    let name = parts[parts.len() - 1].clone()
+    let known = if installed_name(project.manifest, a.package) is .Some(dep) { dep.name.clone() } else { name }
+    if !is_name(known) { fail Failure { why: "\"${clean(a.package)}\" is not a package name", code: 2 } }
+    run_attached("blood", ["pkg", "why", known])?
+}
+
+pub fn init_project(a: Init) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.Log } fails { Failure } {
+    let args: Vec<str> = ["new"]
+    if a.name is .Some(name) {
+        if name.starts_with("-") { fail Failure { why: "\"${clean(name)}\" is not a folder name", code: 2 } }
+        args.push(name.clone())
+    }
+    if a.lib { args.push("--lib") }
+    if a.workspace { args.push("--workspace") }
+    run_attached("blood", args)?
+}
+
+/// `run`, `test`, `build` and `check`.
+pub fn forward_words(verb: str, f: Forward) -> Vec<str> {
+    let args: Vec<str> = [verb.clone()]
+    args.append_cloned(f.args)
+    args
+}

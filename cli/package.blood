@@ -1,0 +1,21 @@
+/// `cells`: a package manager for Blood with the feel of Bun's CLI, on top of `blood pkg`.
+Package {
+    name: "cells"
+    version: "0.1.0"
+    entry: "cells.main"
+    toolchain: "0.0.23"
+    caps: [.Clock, .Env, .Fs, .Process, .Stdio]
+    // No C code. An `ffi` entry is what lets `main` provide `std.os.Libc`, which
+    // `watch.Watch.next_batch` and `std.sys.ColorMode.is_enabled` ask for.
+    ffi: Ffi { symbols: [] }
+    deps: [
+        Dep { name: "diff", source: .Blood, allow_ffi: true, allow_callbacks: ["blood_diff_abi_version", "blood_diff_lines", "blood_diff_patch", "blood_diff_unified", "blood_differ_free", "blood_differ_lines", "blood_differ_new", "blood_differ_unified", "blood_edit_find", "blood_edit_replace"] }
+        Dep { name: "fuzzy", source: .Blood }
+        Dep { name: "git", source: .Blood, caps: [.Env, .Fs] }
+        Dep { name: "log", source: .Blood, caps: [.Clock, .Env, .Fs, .Stdio] }
+        Dep { name: "semver", source: .Blood }
+        Dep { name: "walk", source: .Blood, caps: [.Env, .Fs], allow_ffi: true }
+        Dep { name: "watch", source: .Blood, caps: [.Clock, .Env, .Fs], allow_ffi: true }
+    ]
+    test_deps: [Dep { name: "verify", source: .Blood }]
+}

@@ -1,0 +1,156 @@
+/// `index/packages/<id>.json`, read and checked. Nothing in the index is trusted: a record with a
+/// name, tag, path or version that is not what it should be is refused as a whole, so its text can
+/// go into a command line.
+namespace cells
+
+/// One tagged version of a package.
+@derive(Eq, Show)
+pub struct Release {
+    pub version: str
+    pub tag: str
+    pub commit: str
+    pub published_at: str
+    /// `.None` when the manifest sets no limit, so the package may ask for anything.
+    pub caps: Option<Vec<str>>
+    pub deps: Vec<str>
+    /// Links C code.
+    pub ffi: bool
+    pub bytes: u64
+}
+
+@derive(Eq, Show)
+pub struct Record {
+    pub id: str
+    /// The name in the manifest, which is also the namespace.
+    pub name: str
+    /// GitHub `owner/name`.
+    pub source: str
+    pub official: bool
+    /// Its folder in the repository, `""` for the root.
+    pub path: str
+    pub description: str
+    pub category: str
+    pub license: str
+    pub early: bool
+    pub unaudited: bool
+    /// A test fixture or example: found by its full name only.
+    pub internal: bool
+    /// The first version of Blood that no longer has it.
+    pub removed_in: Option<str>
+    /// Newest first, never empty.
+    pub releases: Vec<Release>
+}
+
+@derive(Eq, Show)
+pub struct Record.Error { pub why: str }
+
+priv const MAX_TEXT: u64 = 2000
+
+priv fn refuse(ok: bool, what: str) fails { Record.Error } {
+    if !ok { fail Record.Error { why: "it has a bad $what" } }
+}
+
+priv fn read_caps(c: std.json.Cursor) -> Option<Vec<str>> fails { std.json.Bad, Record.Error } {
+    let .Some(list) = c.opt_field("caps")? else { return .None }
+    let caps: Vec<str> = []
+    while list.next_elem()? is .Some(item) {
+        let cap = item.as_str()?
+        refuse(is_cap(cap), "capability")?
+        caps.push(cap)
+    }
+    .Some(caps)
+}
+
+priv fn read_deps(c: std.json.Cursor) -> Vec<str> fails { std.json.Bad, Record.Error } {
+    let deps: Vec<str> = []
+    let .Some(list) = c.opt_field("deps")? else { return deps }
+    while list.next_elem()? is .Some(item) {
+        let name = item.field("name")?.as_str()?
+        refuse(is_name(name), "dependency")?
+        deps.push(name)
+    }
+    deps
+}
+
+priv fn read_release(c: std.json.Cursor) -> Release fails { std.json.Bad, Record.Error } {
+    let version = c.field("version")?.as_str()?
+    let tag = c.field("tag")?.as_str()?
+    let commit = c.field("commit")?.as_str()?
+    refuse(is_version(version), "version")?
+    refuse(is_tag(tag), "tag")?
+    refuse(is_commit(commit), "commit")?
+    Release {
+        version, tag, commit,
+        published_at: clean(c.str_or("publishedAt", "")?),
+        caps: read_caps(c)?,
+        deps: read_deps(c)?,
+        ffi: c.field("ffi")?.as_bool()?,
+        bytes: c.u64_or("bytes", 0)?,
+    }
+}
+
+priv fn read_line(c: std.json.Cursor, key: str) -> str fails { std.json.Bad } {
+    let text = clean(c.opt_str(key)? ?? "")
+    if text.len() <= MAX_TEXT { text } else { text[..text.floor_char_boundary(MAX_TEXT)].clone() }
+}
+
+priv fn read_record(c: std.json.Cursor) -> Record fails { std.json.Bad, Record.Error } {
+    let id = c.field("id")?.as_str()?
+    let name = c.field("name")?.as_str()?
+    let source = c.field("source")?.as_str()?
+    let path = c.str_or("path", "")?
+    let official = c.field("official")?.as_bool()?
+    let removed_in = c.opt_str("removedIn")?
+    refuse(is_id(id) && official == !id.starts_with("@"), "id")?
+    refuse(is_name(name), "name")?
+    refuse(is_repo(source), "repository")?
+    refuse(is_folder(path), "path")?
+    if removed_in is .Some(v) { refuse(is_version(v), "version")? }
+    let releases: Vec<Release> = []
+    let list = c.field("versions")?
+    while list.next_elem()? is .Some(item) { releases.push(read_release(item)?) }
+    refuse(releases.len() > 0, "list of versions")?
+    Record {
+        id, name, source, official, path,
+        description: read_line(c, "description")?,
+        category: read_line(c, "category")?,
+        license: read_line(c, "license")?,
+        early: c.bool_or("early", false)?,
+        unaudited: c.bool_or("unaudited", false)?,
+        internal: c.bool_or("internal", false)?,
+        removed_in, releases,
+    }
+}
+
+pub fn parse_record(json: [u8]) -> Record fails { Record.Error } {
+    try {
+        read_record(std.json.Cursor.new(json))?
+    } catch {
+        Record.Error { why } => fail Record.Error { why }
+        std.json.Bad { .. } => fail Record.Error { why: "it is not the JSON it should be" }
+    }
+}
+
+/// The newest stable release, or the newest pre-release when there is nothing else.
+pub fn Record.latest(r: Record) -> view Release {
+    for i in 0..r.releases.len() {
+        if !r.releases[i].version.contains("-") { return r.releases[i] }
+    }
+    r.releases[0]
+}
+
+pub fn Record.find_release(r: Record, version: str) -> Option<view Release> {
+    for i in 0..r.releases.len() {
+        if r.releases[i].version == version { return .Some(r.releases[i]) }
+    }
+    .None
+}
+
+/// Whether version `a` comes before `b`. A text that is no version comes before nothing.
+pub fn is_older(a: str, b: str) -> bool {
+    try {
+        semver.Version.parse(a)?.cmp_precedence(semver.Version.parse(b)?) is .Less
+    } catch {
+        semver.Error { .. } => false
+    }
+}
