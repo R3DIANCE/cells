@@ -30,7 +30,9 @@ It has to be built from source, see its README.
 
 ## Add a package
 
-Tag a version (`v0.1.0`), then add the repository to [`index/sources.json`](index/sources.json) in a pull request, or run:
+Tag a version (`v0.1.0`), then add the repository to [`index/sources.json`](index/sources.json) in a pull request. That is all an author has to do.
+
+Maintainers can do the same from a checkout, which also reads the tags right away:
 
 ```sh
 bun run index add owner/repo          # every package.blood in the repository

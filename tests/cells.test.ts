@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import path from "node:path";
 import { highlight, renderReadme } from "../src/build/readme";
 import { installCommands, NO_METRICS, Registry } from "../src/build/registry";
+import { pulse, shade } from "../src/lib/cell";
 import { parseCatalog, summarize } from "../src/shared/catalog";
 import { digest, latest, ownFiles } from "../src/shared/github";
 import { countUses, parseLock } from "../src/shared/lock";
@@ -204,4 +205,16 @@ test("the committed index is consistent", async () => {
     }
   }
   expect(problems).toEqual([]);
+});
+
+test("the logo's cell is a disc with a dimple, whole at every angle", () => {
+  expect(shade(1.2, 0, 0.5, 0)).toBe(-1);
+  expect(shade(0, 0, 0, 0)).toBeGreaterThan(0);
+  // Seen edge-on it is thin, seen flat it is round.
+  expect(shade(0, 0.8, 0, 0)).toBeGreaterThanOrEqual(0);
+  expect(shade(0, 0.8, Math.PI / 2, 0)).toBe(-1);
+  for (let a = 0; a < 7; a += 0.3) expect(shade(0, 0, a, a * 2)).toBeGreaterThanOrEqual(0);
+  expect(pulse(0)).toBe(0);
+  expect(pulse(0.03)).toBeGreaterThan(0.5);
+  expect(pulse(1.8)).toBeLessThan(0.01);
 });

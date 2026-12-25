@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
+import { startCell } from "@/lib/cell";
 import { ago, count, date, plural } from "@/lib/format";
 import { navigate, useLocation, to } from "@/lib/router";
 import type { PackageSummary } from "@/shared/types";
@@ -24,12 +25,25 @@ export function InkFilters() {
 }
 
 export function Lockup({ size }: { size: number }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const word = useRef<HTMLSpanElement>(null);
+  const cell = useRef<ReturnType<typeof startCell>>(null);
+  useEffect(() => {
+    cell.current = startCell(canvas.current!, size, (swell) => {
+      word.current!.style.transform = swell > 0.01 ? `scale(${1 + 0.02 * swell})` : "";
+    });
+    return () => cell.current?.stop();
+  }, [size]);
   return (
-    <a href={to("/")} className="lockup" style={{ "--cap": `${size}px` } as React.CSSProperties} aria-label="Cells home">
-      <svg viewBox="0 0 22 22" fill="currentColor" aria-hidden="true">
-        <path fillRule="evenodd" d="M11 0a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm.6 6.6a4.6 4.6 0 1 1-1.2 9.1 4.6 4.6 0 0 1 1.2-9.1Z" />
-      </svg>
-      <span aria-hidden="true">CELLS</span>
+    <a
+      href={to("/")}
+      className="lockup"
+      style={{ "--cap": `${size}px` } as React.CSSProperties}
+      aria-label="Cells home"
+      onPointerDown={() => cell.current?.kick()}
+    >
+      <span className="mark" aria-hidden="true"><canvas ref={canvas} /></span>
+      <span className="word" ref={word} aria-hidden="true">CELLS</span>
     </a>
   );
 }
