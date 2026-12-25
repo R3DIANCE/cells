@@ -1,0 +1,149 @@
+name: cli release
+# A tag such as cli-v0.1.0 builds the command line, tries the installer, and publishes a release.
+# Started by hand, it does the same without publishing.
+on:
+  push:
+    tags: ["cli-v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  BLOOD: 0.0.23
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: windows-x86_64, os: windows-latest }
+          # The oldest images, so that the program starts on older systems too.
+          - { target: linux-x86_64, os: ubuntu-22.04 }
+          - { target: linux-arm64, os: ubuntu-22.04-arm }
+          - { target: macos-arm64, os: macos-14 }
+    name: ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: cli
+    steps:
+      - uses: actions/checkout@v4
+      # Blood's own installers, from the tag they install. They check the archive against SHA256SUMS.txt.
+      - name: Install Blood
+        if: runner.os != 'Windows'
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/anomalyco/blood/v$BLOOD/tools/install/install.sh" -o "$RUNNER_TEMP/install.sh"
+          sh "$RUNNER_TEMP/install.sh" --version "$BLOOD"
+          echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
+      - name: Install Blood on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Invoke-WebRequest "https://raw.githubusercontent.com/anomalyco/blood/v$env:BLOOD/tools/install/install.ps1" -OutFile "$env:RUNNER_TEMP\install.ps1"
+          & "$env:RUNNER_TEMP\install.ps1" -Version $env:BLOOD
+          "$env:LOCALAPPDATA\Programs\Blood\bin" >> $env:GITHUB_PATH
+      - run: blood pkg fetch
+      - run: blood test
+      - name: Build
+        run: |
+          mkdir out
+          exe=out/cells
+          if [ "$RUNNER_OS" = Windows ]; then exe=out/cells.exe; fi
+          blood build cells.main --release -o "$exe"
+          version=$("$exe" --version)
+          echo "$version"
+          if [ "$GITHUB_REF_TYPE" = tag ]; then [ "$version" = "cells ${GITHUB_REF_NAME#cli-v}" ]; fi
+      - name: Use it
+        run: |
+          export PATH="$PWD/out:$PATH"
+          cd "$RUNNER_TEMP"
+          cells init demo
+          cd demo
+          cells add csv
+          cells list
+          cells check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          path: cli/out/cells*
+
+  package:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: built
+      - name: Pack
+        run: |
+          mkdir dist
+          # Blood's standard library and packages are part of the program, so their licenses go with it.
+          for f in LICENSE THIRD-PARTY-NOTICES.md UNICODE-LICENSE.txt; do
+            curl -fsSL "https://raw.githubusercontent.com/anomalyco/blood/v$BLOOD/$f" -o "BLOOD-$f"
+          done
+          for dir in built/*; do
+            target=$(basename "$dir")
+            rm -f "$dir"/*.pdb
+            cp BLOOD-* "$dir"
+            if [ -f "$dir/cells.exe" ]; then
+              (cd "$dir" && zip -q "$GITHUB_WORKSPACE/dist/cells-$target.zip" *)
+            else
+              chmod +x "$dir/cells"
+              tar -czf "dist/cells-$target.tar.gz" --owner=0 --group=0 -C "$dir" $(ls "$dir")
+            fi
+          done
+          cd dist
+          sha256sum * | tee SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+  installer:
+    needs: package
+    runs-on: windows-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        shell: [powershell, pwsh]
+    name: installer (${{ matrix.shell }})
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - run: ${{ matrix.shell }} -NoProfile -ExecutionPolicy Bypass -File cli/install_test.ps1 dist
+        shell: cmd
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: installer
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: Publish
+        run: |
+          cat > notes.md <<'EOF'
+          A package manager for Blood, written in Blood.
+
+          Windows, in PowerShell:
+
+          ```powershell
+          irm https://r3diance.github.io/cells/install.ps1 | iex
+          ```
+
+          Linux and macOS: unpack the archive for your system and move `cells` to a folder on your PATH.
+
+          It needs Blood and Git. Commands and details: https://r3diance.github.io/cells/cli
+          EOF
+          gh release create "$GITHUB_REF_NAME" dist/* -R "$GITHUB_REPOSITORY" --verify-tag --latest --title "cells ${GITHUB_REF_NAME#cli-v}" --notes-file notes.md
