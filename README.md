@@ -37,9 +37,16 @@ bun test
 ```sh
 cells search http
 cells add csv
+cells upgrade    # cells itself
 ```
 
-It has to be built from source: see [the instructions](https://r3diance.github.io/cells/cli).
+Install it on Windows, in PowerShell:
+
+```powershell
+irm https://r3diance.github.io/cells/install.ps1 | iex
+```
+
+Linux archives are in [the latest release](https://github.com/R3DIANCE/cells/releases/latest). On macOS, or if you prefer, [build it from source](cli/README.md#build-from-source).
 
 ## Add a package
 

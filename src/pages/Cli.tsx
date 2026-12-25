@@ -1,7 +1,13 @@
 import { useEffect } from "react";
 import { Command, Out } from "@/components/bits";
-import { Terminal } from "@/components/cli";
+import { INSTALL, Terminal } from "@/components/cli";
 import { Step } from "@/pages/Publish";
+
+const REPO = "https://github.com/R3DIANCE/cells";
+const ARCHIVES = [
+  ["Linux x64", "cells-linux-x86_64.tar.gz"],
+  ["Linux arm64", "cells-linux-arm64.tar.gz"],
+] as const;
 
 const COMMANDS = [
   ["init [name]", "create a project"],
@@ -9,6 +15,7 @@ const COMMANDS = [
   ["remove <pkg>...", "remove packages"],
   ["install", "fetch what package.blood asks for"],
   ["update [pkg]...", "resolve versions again"],
+  ["upgrade", "replace cells itself with the latest release"],
   ["outdated", "list what has a newer version"],
   ["search <word>...", "search this index"],
   ["info <pkg>", "versions, access, size and dependencies"],
@@ -30,20 +37,45 @@ export function Cli() {
         a package manager for Blood, written in Blood. it searches this index and hands the work to <code>blood pkg</code>, so your project works the same without it.
       </p>
       <div className="max-w-[810px]"><Terminal /></div>
-      <Step title="1. what you need" note="there is no ready-made download yet, so you build it once.">
-        <p>
-          <Out href="https://blood-lang.org/">Blood 0.0.23</Out>, Git, and clang for linking. if clang is not on your PATH, name it in <code>BLOOD_CC</code>.
+      <div id="install" className="scroll-mt-4">
+      <Step title="1. install it" note={<>needs <Out href="https://blood-lang.org/">Blood</Out> and Git.</>}>
+        <h3 className="mb-2 text-muted-foreground">Windows, in PowerShell</h3>
+        <Command lines={[INSTALL]} />
+        <p className="mt-3 text-muted-foreground">
+          checks the download, needs no administrator rights, and adds cells to your PATH. <Out href={`${REPO}/blob/main/cli/install.ps1`}>read the script</Out>
         </p>
-        <p className="mt-3 text-muted-foreground">tested on Windows and Linux. it has not been tried on macOS.</p>
+        <h3 className="mt-8 mb-2 text-muted-foreground">Linux</h3>
+        <p>download an archive, unpack it, and move <code>cells</code> to a folder on your PATH.</p>
+        <p className="mt-3 flex flex-wrap gap-x-7 gap-y-2">
+          {ARCHIVES.map(([label, file]) => (
+            <a key={file} className="text-primary hover:text-white" href={`${REPO}/releases/latest/download/${file}`}>{label}</a>
+          ))}
+          <Out href={`${REPO}/releases/latest`}>all files</Out>
+        </p>
+        <details className="group mt-8 border">
+          <summary className="flex cursor-pointer list-none items-center gap-3 px-5 py-3 text-muted-foreground hover:text-white [&::-webkit-details-marker]:hidden">
+            <span className="text-primary group-open:rotate-90" aria-hidden="true">&gt;</span>build it from source, on macOS too
+          </summary>
+          <div className="px-5 pt-1 pb-5">
+            <p className="mb-3 text-muted-foreground">
+              needs Blood 0.0.23, Git, and clang 16 or newer. if clang is not on your PATH, name it in <code>BLOOD_CC</code>. on Windows, end the last line with <code>cells.exe</code>.
+            </p>
+            <Command lines={["git clone https://github.com/R3DIANCE/cells", "cd cells/cli", "blood build cells.main --release -o cells"]} />
+          </div>
+        </details>
       </Step>
-      <Step title="2. build it" note={<>on Windows, end the last line with <code>cells.exe</code>.</>}>
-        <Command lines={["git clone https://github.com/R3DIANCE/cells", "cd cells/cli", "blood build cells.main --release -o cells"]} />
-      </Step>
-      <Step title="3. use it" note="first move the program to a folder on your PATH.">
+      </div>
+      <Step title="2. use it" note="in any Blood project.">
         <Command lines={["cells add csv"]} />
       </Step>
+      <Step title="3. keep it current" note="cells tells you when a newer version is out.">
+        <Command lines={["cells upgrade"]} />
+        <p className="mt-3 text-muted-foreground">
+          <code>cells upgrade --check</code> only compares: your cells, your Blood, and the version your project asks for.
+        </p>
+      </Step>
       <div id="commands" className="scroll-mt-4">
-        <Step title="commands" note={<Out href="https://github.com/R3DIANCE/cells/tree/main/cli">source and full manual</Out>}>
+        <Step title="commands" note={<Out href={`${REPO}/tree/main/cli`}>manual and source</Out>}>
           <dl>
             {COMMANDS.map(([name, does]) => (
               <div key={name} className="grid gap-x-8 border-b py-2.5 sm:grid-cols-[15rem_minmax(0,1fr)]">

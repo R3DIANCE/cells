@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { copyFile, readFile } from "node:fs/promises";
 import path from "node:path";
 import { build } from "vite";
 import { write } from "./src/build/files.ts";
@@ -33,6 +33,9 @@ async function page(file: string, title: string, description?: string): Promise<
   }
   await write(path.join(outdir, file), html);
 }
+// Served next to the pages, for `irm <site>/install.ps1 | iex`.
+await copyFile(path.join(import.meta.dirname, "cli/install.ps1"), path.join(outdir, "install.ps1"));
+
 const records = registry.all();
 await Promise.all([
   page("index.html", "Cells: packages for Blood"),

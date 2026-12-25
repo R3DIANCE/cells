@@ -16,7 +16,7 @@
     $ProgressPreference = 'SilentlyContinue'
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
-    if ([Environment]::OSVersion.Platform -ne 'Win32NT') { throw 'This installer is for Windows. For Linux and macOS see https://r3diance.github.io/cells/cli' }
+    if ([Environment]::OSVersion.Platform -ne 'Win32NT') { throw 'This installer is for Windows. For other systems see https://r3diance.github.io/cells/cli' }
     if (-not [Environment]::Is64BitOperatingSystem) { throw 'cells needs 64-bit Windows.' }
 
     $releases = 'https://github.com/R3DIANCE/cells/releases'

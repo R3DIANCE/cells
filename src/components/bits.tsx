@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { startCell } from "@/lib/cell";
 import { ago, count, date, plural } from "@/lib/format";
+import { cn } from "@/lib/utils";
 import { navigate, useLocation, to } from "@/lib/router";
 import type { PackageSummary } from "@/shared/types";
 
@@ -59,8 +60,8 @@ export function Out({ href, children }: { href: string; children: React.ReactNod
   );
 }
 
-/** Command that copies itself when clicked. */
-export function Command({ lines }: { lines: string[] }) {
+/** Command that copies itself when clicked. `compact` keeps each line on one row, cut off where it does not fit. */
+export function Command({ lines, compact = false }: { lines: string[]; compact?: boolean }) {
   const [state, setState] = useState<"copy" | "copied" | "failed">("copy");
   useEffect(() => {
     if (state === "copy") return;
@@ -71,12 +72,12 @@ export function Command({ lines }: { lines: string[] }) {
     <button
       type="button"
       aria-label={`Copy: ${lines.join(" && ")}`}
-      className="group flex w-full items-end justify-between gap-6 bg-secondary px-5 py-4 text-left transition-colors hover:bg-accent"
+      className={cn("group flex w-full items-end justify-between bg-secondary text-left transition-colors hover:bg-accent", compact ? "gap-2 border bg-background px-3 py-2.5 text-[12px]" : "gap-6 px-5 py-4")}
       onClick={() => navigator.clipboard.writeText(lines.join("\n")).then(() => setState("copied"), () => setState("failed"))}
     >
       <span className="min-w-0">
         {lines.map((l) => (
-          <span key={l} className="block [overflow-wrap:anywhere]">{l}</span>
+          <span key={l} className={cn("block", compact ? "truncate" : "[overflow-wrap:anywhere]")}>{l}</span>
         ))}
       </span>
       <span aria-live="polite" className="shrink-0 text-faint group-hover:text-white">{state}</span>

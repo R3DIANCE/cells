@@ -11,8 +11,7 @@ test "the newest stable tag wins" {
 test "each machine gets its own archive" {
     assert archive_name(.Windows, "x86_64") == .Some("cells-windows-x86_64.zip")
     assert archive_name(.Linux, "aarch64") == .Some("cells-linux-arm64.tar.gz")
-    assert archive_name(.MacOs, "arm64") == .Some("cells-macos-arm64.tar.gz")
-    assert archive_name(.MacOs, "x86_64") == .None && archive_name(.Linux, "riscv64") == .None
+    assert archive_name(.MacOs, "arm64") == .None && archive_name(.Linux, "riscv64") == .None
 }
 
 test "a checksum is found by the whole file name" {

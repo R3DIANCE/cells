@@ -19,7 +19,6 @@ jobs:
           # The oldest images, so that the program starts on older systems too.
           - { target: linux-x86_64, os: ubuntu-22.04 }
           - { target: linux-arm64, os: ubuntu-22.04-arm }
-          - { target: macos-arm64, os: macos-15 }
     name: ${{ matrix.target }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
@@ -150,7 +149,7 @@ jobs:
           irm https://r3diance.github.io/cells/install.ps1 | iex
           ```
 
-          Linux and macOS: unpack the archive for your system and move `cells` to a folder on your PATH.
+          Linux: unpack the archive for your machine and move `cells` to a folder on your PATH. macOS: build it from source.
 
           It needs Blood and Git. Commands and details: https://r3diance.github.io/cells/cli
           EOF
@@ -166,7 +165,6 @@ jobs:
           - { target: windows-x86_64.zip, os: windows-latest }
           - { target: linux-x86_64.tar.gz, os: ubuntu-latest }
           - { target: linux-arm64.tar.gz, os: ubuntu-24.04-arm }
-          - { target: macos-arm64.tar.gz, os: macos-latest }
     name: upgrade (${{ matrix.target }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10

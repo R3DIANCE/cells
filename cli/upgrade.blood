@@ -25,8 +25,7 @@ pub fn archive_name(os: std.os.Os, machine: str) -> Option<str> {
     match os {
         .Windows => .Some("cells-windows-x86_64.zip")
         .Linux => if arm { .Some("cells-linux-arm64.tar.gz") } else if machine == "x86_64" { .Some("cells-linux-x86_64.tar.gz") } else { .None }
-        .MacOs => if arm { .Some("cells-macos-arm64.tar.gz") } else { .None }
-        .Wasm => .None
+        .MacOs | .Wasm => .None
     }
 }
 

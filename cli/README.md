@@ -12,13 +12,13 @@ irm https://r3diance.github.io/cells/install.ps1 | iex
 
 It needs no administrator rights: `cells.exe` goes to `%LOCALAPPDATA%\Programs\cells`, which is added to your PATH. The options are at the top of [the script](install.ps1).
 
-Linux and macOS: unpack the archive for your system from [the latest release](https://github.com/R3DIANCE/cells/releases/latest) and move `cells` to a folder on your PATH.
+Linux: unpack the archive for your machine from [the latest release](https://github.com/R3DIANCE/cells/releases/latest) and move `cells` to a folder on your PATH. On macOS, [build it from source](#build-from-source).
 
 `cells` needs Blood and Git. From then on, `cells upgrade` keeps it current.
 
-## Build
+## Build from source
 
-You need Blood 0.0.23, a C compiler (clang) for the linker step, and Git. In this folder:
+Only if you prefer it to the installer. You need Blood 0.0.23, clang 16 or newer for the linker step, and Git. In this folder:
 
 ```sh
 blood build cells.main --release -o cells        # cells.exe on Windows

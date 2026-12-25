@@ -55,7 +55,7 @@
   .cli-box::before {
     content: ""; @apply pointer-events-none absolute inset-0 -z-10;
     background: radial-gradient(circle, var(--primary) 1px, transparent 1.4px) 0 0 / 6px 6px;
-    mask-image: radial-gradient(circle at 0 100%, #000a, transparent min(16rem, 70%));
+    mask-image: radial-gradient(circle at 0 100%, #0008, transparent min(11rem, 60%));
   }
   .caret { @apply ml-1 inline-block h-[1.1em] w-[.55em] translate-y-[.2em] bg-primary; animation: caret 1.1s steps(1) infinite; }
 

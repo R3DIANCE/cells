@@ -3,6 +3,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { to } from "@/lib/router";
 import type { PackageDetail } from "@/shared/types";
 
+/** Installs the latest release on Windows. */
+export const INSTALL = "irm https://r3diance.github.io/cells/install.ps1 | iex";
+
 const Dim = ({ children }: { children: React.ReactNode }) => <span className="text-faint">{children}</span>;
 const Plus = ({ children }: { children: React.ReactNode }) => <span className="text-white"><span className="text-primary">+</span> {children}</span>;
 
@@ -71,14 +74,11 @@ export function CliBox() {
           <a className="bg-primary px-2.5 py-1 font-bold text-[#0a0a0a] transition-colors hover:bg-[#f23652]" href={to("/cli")}>get the cli</a>
         </p>
       </div>
-      <pre className="mt-4 border bg-background px-4 py-3 font-sans text-[14px] leading-[1.65] whitespace-pre-wrap text-[#d0d0d0]">
-        <span className="text-primary">&gt;</span> <span className="text-white">cells add csv</span><span className="caret" aria-hidden="true" />
-        <span className="hidden sm:block">
-          <b>csv</b><Dim>@0.0.23</Dim> CSV and TSV reading and writing{"\n"}
-          {"  "}<Dim>access</Dim>    nothing{"\n"}
-          <Dim>[1.61s]</Dim> 1 package added
-        </span>
-      </pre>
+      <div className="mt-4"><Command compact lines={[INSTALL]} /></div>
+      <p className="mt-3 flex flex-wrap justify-between gap-x-6 text-[14px] text-muted-foreground">
+        <span>paste it into PowerShell</span>
+        <a className="text-primary hover:text-white" href={to("/cli#install")}>other ways to install</a>
+      </p>
     </section>
   );
 }
