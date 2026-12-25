@@ -78,7 +78,6 @@ export function shade(x: number, y: number, tilt: number, turn: number): number 
 export function startCell(canvas: HTMLCanvasElement, height: number, onBeat: (size: number) => void) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return { kick() {}, stop() {} };
-  const still = matchMedia("(prefers-reduced-motion: reduce)");
   // Whole device pixels per dot keep the pattern crisp at any zoom.
   const dot = Math.max(1, Math.round((height * devicePixelRatio) / 38));
   const n = Math.ceil((height * SPAN * devicePixelRatio) / dot);
@@ -92,11 +91,11 @@ export function startCell(canvas: HTMLCanvasElement, height: number, onBeat: (si
   const draw = (now: number) => {
     const t = now / 1000;
     const age = t - ringAt;
-    if (!still.matches && t - beatAt > BEAT) beatAt = t;
-    const swell = still.matches ? pulse(age) : pulse(t - beatAt);
+    if (t - beatAt > BEAT) beatAt = t;
+    const swell = pulse(t - beatAt);
     const r = radius * (0.93 + 0.07 * swell);
-    const tilt = still.matches ? 0.5 : 0.62 + 0.42 * Math.sin(t * 0.7);
-    const turn = still.matches ? 0.5 : t * 0.55;
+    const tilt = 0.62 + 0.42 * Math.sin(t * 0.7);
+    const turn = t * 0.55;
     const front = radius * (1 + (SPAN - 1) * (1 - (1 - Math.min(1, age / RING)) ** 2));
     const fade = age < RING ? 1 - age / RING : 0;
     const data = image.data;
@@ -136,22 +135,18 @@ export function startCell(canvas: HTMLCanvasElement, height: number, onBeat: (si
     schedule();
   };
   const schedule = () => {
-    if (!frame && visible && (!still.matches || performance.now() / 1000 - ringAt < BEAT)) frame = requestAnimationFrame(loop);
+    if (!frame && visible) frame = requestAnimationFrame(loop);
   };
   const seen = new IntersectionObserver(([entry]) => {
     visible = entry!.isIntersecting;
     schedule();
   });
-  const motion = () => {
-    draw(performance.now());
-    schedule();
-  };
 
   seen.observe(canvas);
-  still.addEventListener("change", motion);
-  motion();
+  draw(performance.now());
+  schedule();
   return {
-    /** One extra beat, with a ring. Asked for, so it plays even where the logo otherwise holds still. */
+    /** One extra beat, with a ring. */
     kick() {
       beatAt = ringAt = performance.now() / 1000;
       schedule();
@@ -160,7 +155,6 @@ export function startCell(canvas: HTMLCanvasElement, height: number, onBeat: (si
       cancelAnimationFrame(frame);
       visible = false;
       seen.disconnect();
-      still.removeEventListener("change", motion);
     },
   };
 }

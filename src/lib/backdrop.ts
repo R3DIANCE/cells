@@ -125,7 +125,6 @@ export function scene(width: number, height: number, seconds: number, scroll = 0
 /** Animates `canvas` until the returned function is called. */
 export function startBackdrop(canvas: HTMLCanvasElement): () => void {
   const context = canvas.getContext("2d")!;
-  const still = matchMedia("(prefers-reduced-motion: reduce)");
   let frame = 0;
   let last = 0;
 
@@ -156,15 +155,12 @@ export function startBackdrop(canvas: HTMLCanvasElement): () => void {
   const start = () => {
     cancelAnimationFrame(frame);
     resize();
-    if (still.matches) draw(8, 0);
-    else frame = requestAnimationFrame(tick);
+    frame = requestAnimationFrame(tick);
   };
   start();
   addEventListener("resize", start);
-  still.addEventListener("change", start);
   return () => {
     cancelAnimationFrame(frame);
     removeEventListener("resize", start);
-    still.removeEventListener("change", start);
   };
 }
