@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import type { SiteIndex } from "@/shared/types";
+import { to } from "./router";
 
 const cache = new Map<string, unknown>();
 
@@ -13,11 +15,11 @@ export function useApi<T>(url: string): Loaded<T> {
   useEffect(() => {
     const abort = new AbortController();
     const hit = cache.get(url) as T | undefined;
-    if (hit) setState({ data: hit, error: null, status: 200 });
+    if (hit) return setState({ data: hit, error: null, status: 200 });
     (async () => {
       const res = await fetch(url, { signal: abort.signal });
+      if (!res.ok) return setState({ data: null, error: `the server answered ${res.status}`, status: res.status });
       const body = await res.json();
-      if (!res.ok) return setState({ data: null, error: body.error ?? "something went wrong", status: res.status });
       cache.set(url, body);
       setState({ data: body, error: null, status: 200 });
     })().catch(() => {
@@ -27,3 +29,6 @@ export function useApi<T>(url: string): Loaded<T> {
   }, [url, attempt]);
   return { ...state, retry: () => setAttempt((n) => n + 1) };
 }
+
+/** Every package in brief. Loaded once, then searched in the browser. */
+export const useIndex = () => useApi<SiteIndex>(to("/data/index.json"));

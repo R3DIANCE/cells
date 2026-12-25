@@ -49,7 +49,7 @@
   .lockup svg { height: .86em; width: .86em; }
 
   /* Package lists read as tables without rules, like the benchmark rows. */
-  .cols { @apply grid grid-cols-[minmax(0,1fr)_auto] gap-x-7 md:grid-cols-[minmax(0,1fr)_5.5rem_5rem_5rem_7.5rem]; }
+  .cols { @apply grid grid-cols-[minmax(0,1fr)_auto] gap-x-7 md:grid-cols-[minmax(0,1fr)_5.5rem_5.5rem_7.5rem]; }
 
   .prose { @apply min-w-0 text-[#d0d0d0]; overflow-wrap: anywhere; }
   .prose > :first-child { margin-top: 0; }

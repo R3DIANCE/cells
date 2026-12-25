@@ -33,5 +33,5 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 # Finder (MacOS) folder config
 .DS_Store
 
-# download counts, visit counts and built archives
+# numbers read from GitHub at build time
 data

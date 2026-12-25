@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
-import { ago, count, date } from "@/lib/format";
-import { navigate, useLocation } from "@/lib/router";
+import { ago, count, date, plural } from "@/lib/format";
+import { navigate, useLocation, to } from "@/lib/router";
 import type { PackageSummary } from "@/shared/types";
 
 /** Displacement filters behind the rough ink edges. */
@@ -25,7 +25,7 @@ export function InkFilters() {
 
 export function Lockup({ size }: { size: number }) {
   return (
-    <a href="/" className="lockup" style={{ "--cap": `${size}px` } as React.CSSProperties} aria-label="Cells home">
+    <a href={to("/")} className="lockup" style={{ "--cap": `${size}px` } as React.CSSProperties} aria-label="Cells home">
       <svg viewBox="0 0 22 22" fill="currentColor" aria-hidden="true">
         <path fillRule="evenodd" d="M11 0a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm.6 6.6a4.6 4.6 0 1 1-1.2 9.1 4.6 4.6 0 0 1 1.2-9.1Z" />
       </svg>
@@ -152,15 +152,14 @@ export function PackageList({ items, when = "updatedAt" }: { items: PackageSumma
     <div>
       <div className="cols pb-3 text-faint" aria-hidden="true">
         <span>package</span>
+                <span className="hidden text-right md:block">used by</span>
         <span className="hidden text-right md:block">downloads</span>
-        <span className="hidden text-right md:block">visits</span>
-        <span className="hidden text-right md:block">used by</span>
         <span className="text-right">{when === "updatedAt" ? "updated" : "added"}</span>
       </div>
       <ul>
         {items.map((p) => (
           <li key={p.id}>
-            <a href={`/p/${p.id}`} className="cols group -mx-4 px-4 py-3 transition-colors hover:bg-secondary">
+            <a href={to(`/p/${p.id}`)} className="cols group -mx-4 px-4 py-3 transition-colors hover:bg-secondary">
               <span className="min-w-0">
                 <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   <span className="font-bold [overflow-wrap:anywhere] group-hover:text-destructive">{p.id}</span>
@@ -169,9 +168,8 @@ export function PackageList({ items, when = "updatedAt" }: { items: PackageSumma
                 </span>
                 <span className="mt-0.5 line-clamp-2 text-muted-foreground">{p.description}</span>
               </span>
+              <span className="hidden text-right md:block"><span className="sr-only">used by </span>{plural(p.uses, "repo")}</span>
               <span className="hidden text-right md:block"><span className="sr-only">downloads </span>{count(p.downloads)}</span>
-              <span className="hidden text-right md:block"><span className="sr-only">visits </span>{count(p.visits)}</span>
-              <span className="hidden text-right md:block"><span className="sr-only">used by </span>{p.dependents}</span>
               <span className="text-right text-muted-foreground"><When iso={p[when]} /></span>
             </a>
           </li>

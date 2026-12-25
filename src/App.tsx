@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { InkFilters, Lockup, Out, SearchBox } from "@/components/bits";
-import { interceptLinks, useLocation } from "@/lib/router";
+import { interceptLinks, useLocation, to } from "@/lib/router";
 import { Home } from "@/pages/Home";
 import { Package } from "@/pages/Package";
 import { Packages } from "@/pages/Packages";
@@ -9,8 +9,8 @@ import { Publish } from "@/pages/Publish";
 function Nav() {
   return (
     <nav aria-label="Main" className="flex flex-wrap gap-x-6 gap-y-1 text-[#8f8f8f] [&_a:hover]:text-white">
-      <a href="/packages">packages</a>
-      <a href="/publish">publish</a>
+      <a href={to("/packages")}>packages</a>
+      <a href={to("/publish")}>publish</a>
       <a href="https://blood-lang.org/">blood-lang.org</a>
     </nav>
   );
@@ -70,7 +70,7 @@ export function NotFound({ what = "page" }: { what?: string }) {
     <div className="py-20">
       <h1 className="head">no such {what}</h1>
       <p className="mt-4 text-muted-foreground">
-        <a className="text-primary hover:text-white" href="/packages">browse every package</a>
+        <a className="text-primary hover:text-white" href={to("/packages")}>browse every package</a>
       </p>
     </div>
   );

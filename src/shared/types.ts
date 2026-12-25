@@ -67,14 +67,21 @@ export interface PackageRecord {
   versions: PackageVersion[];
 }
 
-export interface Counts {
-  downloads: number;
-  downloads30: number;
-  visits: number;
-  visits30: number;
+/** `data/metrics.json`: numbers read from GitHub when the site is built. */
+export interface Metrics {
+  capturedAt: string | null;
+  /** Public Blood repositories that commit a `package.lock`. */
+  lockfiles: number;
+  /** How many of them lock each package, by id and version. */
+  uses: Record<string, { total: number; versions: Record<string, number> }>;
+  /** Archives in this repository's GitHub releases. */
+  archives: Record<string, Record<string, { url: string; downloads: number }>>;
 }
 
-export interface PackageSummary extends Counts {
+export interface PackageSummary {
+  /** Public repositories whose lockfile has it, directly or through another package. */
+  uses: number;
+  downloads: number;
   id: string;
   name: string;
   source: string;
@@ -96,13 +103,12 @@ export interface PackageSummary extends Counts {
 }
 
 export const SORTS = {
-  relevance: "relevance",
+  relevance: "best match",
   popular: "popular",
-  downloads: "downloads",
-  visits: "visits",
+  uses: "most used",
+  downloads: "most downloads",
   newest: "newest",
-  updated: "updated",
-  dependents: "dependents",
+  updated: "recently updated",
   name: "name",
 } as const;
 export type Sort = keyof typeof SORTS;
@@ -135,15 +141,15 @@ export interface PackageDetail {
   dependents: { id: string; description: string }[];
   readmeHtml: string | null;
   install: string[];
+  /** Uses and archive of each version. */
+  usage: Record<string, { uses: number; downloads: number; archive: string | null }>;
   links: { repository: string; source: string; manifest: string };
 }
 
-export interface RegistryStats {
-  packages: number;
+/** `data/index.json` */
+export interface SiteIndex {
   versions: number;
-  sources: number;
-  downloads: number;
-  visits: number;
-  updatedAt: string;
-  categories: Facet[];
+  lockfiles: number;
+  capturedAt: string | null;
+  packages: PackageSummary[];
 }

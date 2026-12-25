@@ -1,0 +1,64 @@
+name: site
+on:
+  schedule:
+    - cron: "17 * * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      releases:
+        description: How many source versions to publish archives for
+        default: "1"
+concurrency: site
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      # One unreachable repository must not stop the others from being published.
+      - name: Index new tags
+        run: bun run index
+        continue-on-error: true
+      - run: bun run typecheck
+      - run: bun test
+      - name: Commit new versions
+        run: |
+          git add index
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "index: new versions"
+          git pull --rebase
+          git push
+      - name: Publish archives
+        run: bun run release
+        continue-on-error: true
+        env:
+          RELEASE_LIMIT: ${{ inputs.releases || '1' }}
+      # If GitHub can't be read, the job stops here and the published site stays as it was.
+      - run: bun run metrics
+      - run: bun run build
+        env:
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

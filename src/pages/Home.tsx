@@ -1,28 +1,31 @@
 import { useEffect, useState } from "react";
 import { Command, Failure, Lockup, PackageList, SearchBox } from "@/components/bits";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useApi } from "@/lib/api";
-import { plural } from "@/lib/format";
-import type { RegistryStats, SearchResult } from "@/shared/types";
+import { useIndex } from "@/lib/api";
+import { ago, plural } from "@/lib/format";
+import { to } from "@/lib/router";
+import { parseQuery, search } from "@/shared/search";
 
-const LISTS = ["popular", "newest", "updated", "downloads", "visits"] as const;
+const LISTS = ["popular", "downloads", "newest", "updated"] as const;
 type List = (typeof LISTS)[number];
 
 function Top({ sort }: { sort: List }) {
-  const { data, error, retry } = useApi<SearchResult>(`/api/packages?sort=${sort}`);
+  const { data: index, error, retry } = useIndex();
   if (error) return <Failure message={error} retry={retry} />;
-  if (!data) return <div className="min-h-[640px]" aria-busy="true" />;
+  if (!index) return <div className="min-h-[640px]" aria-busy="true" />;
+  const data = search(index.packages, parseQuery(new URLSearchParams({ sort })));
   return (
     <>
       <PackageList items={data.items.slice(0, 8)} when={sort === "newest" ? "createdAt" : "updatedAt"} />
-      <p className="mt-6"><a className="text-primary hover:text-white" href={`/packages?sort=${sort}`}>all {data.total} packages</a></p>
+      <p className="mt-6"><a className="text-primary hover:text-white" href={to(`/packages?sort=${sort}`)}>all {data.total} packages</a></p>
     </>
   );
 }
 
 export function Home() {
   const [list, setList] = useState<List>("popular");
-  const { data: stats } = useApi<RegistryStats>("/api/stats");
+  const { data: index } = useIndex();
+  const categories = Map.groupBy(index?.packages ?? [], (p) => p.category ?? "Other");
   useEffect(() => { document.title = "Cells: packages for Blood"; }, []);
 
   return (
@@ -31,9 +34,9 @@ export function Home() {
         <Lockup size={64} />
         <h1 className="sr-only">Cells: packages for Blood</h1>
         <p className="mt-10 max-w-[68ch] leading-[1.75]">
-          <a className="stamp" href="/packages">{stats ? plural(stats.packages, "package") : "packages"}</a> for the Blood language.<br />
-          every version comes from a <a className="stamp" href="/publish">Git tag</a>.<br />
-          each one lists <a className="stamp" href="/packages?cap=None">what it can access</a> before you add it.
+          <a className="stamp" href={to("/packages")}>{index ? plural(index.packages.length, "package") : "packages"}</a> for the Blood language.<br />
+          every version comes from a <a className="stamp" href={to("/publish")}>Git tag</a>.<br />
+          each one lists <a className="stamp" href={to("/packages?cap=None")}>what it can access</a> before you add it.
         </p>
         <SearchBox className="mt-8 max-w-[810px]" />
       </section>
@@ -42,7 +45,8 @@ export function Home() {
         <div className="rail">
           <h2 className="head">packages</h2>
           <p className="text-muted-foreground">
-            popular ranks by downloads and visits over the last 30 days, then by how many packages depend on it.
+            popular ranks by use{index?.capturedAt && <>: how many of {index.lockfiles.toLocaleString("en")} public
+            lockfiles on GitHub include a package. counted {ago(index.capturedAt)}</>}.
           </p>
         </div>
         <Tabs value={list} onValueChange={(v) => setList(v as List)}>
@@ -59,10 +63,10 @@ export function Home() {
           <p className="text-muted-foreground">taken from Blood's own package list.</p>
         </div>
         <ul className="grid gap-x-14 sm:grid-cols-2">
-          {stats?.categories.toSorted((a, b) => b.count - a.count).map((c) => (
-            <li key={c.value}>
-              <a className="flex justify-between gap-6 border-b py-3 transition-colors hover:border-primary" href={`/packages?category=${encodeURIComponent(c.value)}`}>
-                <span>{c.value}</span><span className="text-faint">{c.count}</span>
+          {[...categories].sort((a, b) => b[1].length - a[1].length).map(([name, items]) => (
+            <li key={name}>
+              <a className="flex justify-between gap-6 border-b py-3 transition-colors hover:border-primary" href={to(`/packages?category=${encodeURIComponent(name)}`)}>
+                <span>{name}</span><span className="text-faint">{items.length}</span>
               </a>
             </li>
           ))}
@@ -73,7 +77,7 @@ export function Home() {
         <div className="rail">
           <h2 className="head">add your own</h2>
           <p className="text-muted-foreground">tag a release, then register the repository once. new tags are picked up every hour.</p>
-          <a className="text-primary hover:text-white" href="/publish">how to publish</a>
+          <a className="text-primary hover:text-white" href={to("/publish")}>how to publish</a>
         </div>
         <div className="max-w-[810px]"><Command lines={["git tag v0.1.0 && git push --tags"]} /></div>
       </section>

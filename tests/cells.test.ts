@@ -1,13 +1,12 @@
-import { afterAll, describe, expect, test } from "bun:test";
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { describe, expect, test } from "bun:test";
 import path from "node:path";
-import { highlight, renderReadme } from "../src/server/readme";
-import { installCommands, Registry, type Query } from "../src/server/registry";
-import { Stats } from "../src/server/stats";
+import { highlight, renderReadme } from "../src/build/readme";
+import { installCommands, NO_METRICS, Registry } from "../src/build/registry";
 import { parseCatalog, summarize } from "../src/shared/catalog";
 import { digest, latest, ownFiles } from "../src/shared/github";
+import { countUses, parseLock } from "../src/shared/lock";
 import { parseManifest } from "../src/shared/manifest";
+import { search, type Query } from "../src/shared/search";
 import type { PackageRecord, PackageVersion } from "../src/shared/types";
 
 const version = (over: Partial<PackageVersion> = {}): PackageVersion => ({
@@ -83,7 +82,7 @@ test("install commands", () => {
 
 describe("readme", () => {
   const render = (md: string) => renderReadme(md, {
-    title: "csv", repo: "o/r", commit: "abc", folder: "pkg/csv", packageAt: (f) => (f === "pkg/ui" ? "ui" : null),
+    title: "csv", repo: "o/r", commit: "abc", folder: "pkg/csv", packageAt: (f) => (f === "pkg/ui" ? "/cells/p/ui" : null),
   });
   test("lets no active content through", () => {
     const html = render(`<script>alert(1)</script>\n\n<img src=x onerror=alert(1)>\n\n[a](javascript:alert(1)) [b](JaVaScRiPt:alert(1)) [c](data:text/html,x) [d](//evil.test) ![i](javascript:x)\n\n[e](java&#115;cript:alert(1))`);
@@ -103,31 +102,34 @@ describe("readme", () => {
     const html = render("# csv\n\n[x](docs/a.md#top) [ui](../ui/README.md) [up](../../../../etc) ![p](p.png) [h](#use)");
     expect(html).not.toContain("<h1");
     expect(html).toContain("https://github.com/o/r/blob/abc/pkg/csv/docs/a.md#top");
-    expect(html).toContain('href="/p/ui"');
+    expect(html).toContain('href="/cells/p/ui"');
     expect(html).not.toContain("etc");
     expect(html).toContain("https://raw.githubusercontent.com/o/r/abc/pkg/csv/p.png");
     expect(html).toContain('href="#readme-use"');
   });
 });
 
-describe("stats", () => {
-  const a = { ip: "1.1.1.1", agent: "Mozilla/5.0" };
-  test("counts a visitor once a day and ignores bots", () => {
-    const s = new Stats(":memory:");
-    expect(s.record("visit", "csv", "", a)).toBe(true);
-    expect(s.record("visit", "csv", "", a)).toBe(false);
-    expect(s.record("visit", "csv", "", { ...a, ip: "2.2.2.2" })).toBe(true);
-    expect(s.record("visit", "csv", "", { ip: "3.3.3.3", agent: "Googlebot/2.1" })).toBe(false);
-    expect(s.record("download", "csv", "0.1.0", a)).toBe(true);
-    expect(s.record("download", "csv", "0.2.0", a)).toBe(true);
-    expect(s.counts().get("csv")).toEqual({ visits: 2, visits30: 2, downloads: 2, downloads30: 2 });
-    s.close();
+describe("usage", () => {
+  const dep = (name: string, path: string, ref: string, repo = "anomalyco/blood") =>
+    `    LockedDep {\n      name: "${name}"\n      url: "https://github.com/${repo}.git"\n      version: "9.9.9"\n      ref: "${ref}"\n      path: "${path}"\n      deps: ["x"]\n    }\n`;
+  const lock = (...deps: string[]) => `Lock {\n  deps: [\n${deps.join("")}  ]\n}`;
+  test("reads lockfiles", () => {
+    expect(parseLock(lock(dep("csv", "pkg/csv", "refs/tags/v0.1.0")))).toEqual([{ repo: "anomalyco/blood", path: "pkg/csv", tag: "v0.1.0" }]);
+    expect(parseLock("Lock { deps: [] }")).toEqual([]);
+  });
+  test("counts a repository once, by folder and tag, and never the package's own", () => {
+    const csv = dep("csv", "pkg/csv", "refs/tags/v0.1.0");
+    const uses = countUses([
+      { repo: "a/a", text: lock(csv, csv) },
+      { repo: "b/b", text: lock(dep("csv", "pkg/csv", "refs/heads/dev")) },
+      { repo: "c/c", text: lock(dep("csv", "pkg/csv", "refs/tags/v0.1.0", "evil/blood")) },
+      { repo: "Anomalyco/Blood", text: lock(csv) },
+    ], [record()]);
+    expect(uses).toEqual({ csv: { total: 2, versions: { "0.1.0": 1 } } });
   });
 });
 
 describe("registry", () => {
-  const dir = mkdtempSync(path.join(tmpdir(), "cells-"));
-  afterAll(() => rmSync(dir, { recursive: true, force: true }));
   const all = [
     record({ versions: [version({ version: "0.2.0", publishedAt: "2026-02-01T00:00:00.000Z", changed: false }), version()] }),
     record({ id: "http", name: "http", path: "pkg/http", description: "HTTP servers, also csv", category: "Networking", versions: [version({ caps: ["Net", "Fs"], deps: [{ name: "csv" }], publishedAt: "2026-03-01T00:00:00.000Z" })] }),
@@ -138,50 +140,52 @@ describe("registry", () => {
     }),
   ];
   const q = (over: Partial<Query> = {}): Query => ({ q: "", category: [], cap: [], status: [], source: [], sort: null, page: 1, ...over });
-  const load = async (counts = new Map()) => {
-    for (const r of all) await Bun.write(path.join(dir, "packages", `${r.id}.json`), JSON.stringify(r));
-    return Registry.load(dir, () => counts);
+  const load = (metrics = NO_METRICS) => {
+    const registry = new Registry(all, "", metrics);
+    return { registry, packages: registry.site().packages };
   };
-  const ids = (r: Registry, over: Partial<Query>) => r.search(q(over)).items.map((p) => p.id);
+  const ids = (r: ReturnType<typeof load>, over: Partial<Query>) => search(r.packages, q(over)).items.map((p) => p.id);
 
   test("search ranks names over descriptions and hides internal packages", async () => {
-    const r = await load();
+    const r = load();
     expect(ids(r, { q: "csv" })).toEqual(["csv", "@me/csv", "http"]);
     expect(ids(r, { q: "csv server" })).toEqual(["http"]);
     expect(ids(r, { q: "nope" })).toEqual([]);
     expect(ids(r, { q: "c+(" })).toEqual([]);
-    expect(r.search(q()).total).toBe(3);
+    expect(search(r.packages, q()).total).toBe(3);
   });
   test("ignores unknown sorts", async () => {
-    const r = await load();
-    expect(r.search(q({ sort: "constructor" as never })).sort).toBe("popular");
+    const r = load();
+    expect(search(r.packages, q({ sort: "constructor" as never })).sort).toBe("popular");
   });
   test("filters", async () => {
-    const r = await load();
+    const r = load();
     expect(ids(r, { cap: ["Net", "Fs"] })).toEqual(["http"]);
     expect(ids(r, { cap: ["Net", "Db"] })).toEqual([]);
     expect(ids(r, { cap: ["None"] })).toEqual(["csv"]);
     expect(ids(r, { cap: ["Unlimited"] })).toEqual(["@me/csv"]);
     expect(ids(r, { category: ["Networking", "Data formats"], sort: "name" })).toEqual(["csv", "http"]);
-    expect(r.search(q({ category: ["Networking"] })).facets.category).toHaveLength(3);
+    expect(search(r.packages, q({ category: ["Networking"] })).facets.category).toHaveLength(3);
   });
   test("sorting", async () => {
-    const none = { downloads: 0, downloads30: 0, visits: 0, visits30: 0 };
-    const r = await load(new Map([["@me/csv", { ...none, downloads: 9, downloads30: 9 }], ["http", { ...none, visits: 5, visits30: 5 }]]));
+    const r = load({
+      ...NO_METRICS,
+      uses: { http: { total: 5, versions: { "0.1.0": 5 } } },
+      archives: { "@me/csv": { "0.1.0": { url: "https://x.test/a", downloads: 9 } } },
+    });
     expect(ids(r, { sort: "downloads" })[0]).toBe("@me/csv");
-    expect(ids(r, { sort: "visits" })[0]).toBe("http");
+    expect(ids(r, { sort: "uses" })[0]).toBe("http");
     expect(ids(r, { sort: "newest" })[0]).toBe("http");
-    expect(ids(r, {})[0]).toBe("@me/csv");
+    expect(ids(r, {})).toEqual(["http", "@me/csv", "csv"]);
     // csv 0.2.0 has the same contents as 0.1.0, so it does not count as an update.
-    expect(r.search(q({ q: "csv" })).items.find((p) => p.id === "csv")!.updatedAt).toStartWith("2026-01-01");
+    expect(search(r.packages, q({ q: "csv" })).items.find((p) => p.id === "csv")!.updatedAt).toStartWith("2026-01-01");
   });
   test("links dependencies both ways, across repositories", async () => {
-    const r = await load();
-    const csv = r.get("CSV")!;
-    expect((await r.detail(csv, r.version(csv)!)).dependents.map((d) => d.id)).toEqual(["http"]);
-    const mine = r.get("@me/csv")!;
-    expect((await r.detail(mine, r.version(mine)!)).deps[0]!.id).toBe("http");
-    expect(r.version(csv, "9.9.9")).toBeUndefined();
+    const { registry } = load();
+    const csv = registry.get("CSV")!;
+    expect((await registry.detail(csv, csv.versions[0]!)).dependents.map((d) => d.id)).toEqual(["http"]);
+    const mine = registry.get("@me/csv")!;
+    expect((await registry.detail(mine, mine.versions[0]!)).deps[0]!.id).toBe("http");
   });
 });
 

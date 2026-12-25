@@ -16,18 +16,70 @@ function auth(): string | null {
   return token;
 }
 
-export async function api<T>(path: string): Promise<T> {
+/** Repository whose releases hold the package archives. */
+export const RELEASES_REPO = process.env.GITHUB_REPOSITORY || "R3DIANCE/cells";
+
+async function request(url: string, init: { method?: string; body?: BodyInit; type?: string } = {}): Promise<Response> {
   const key = auth();
-  const res = await fetch(`${API}/${path}`, {
+  const res = await fetch(url, {
+    method: init.method ?? "GET",
+    body: init.body,
     headers: {
       accept: "application/vnd.github+json",
       "user-agent": "cells",
+      ...(init.type && { "content-type": init.type }),
       ...(key && { authorization: `Bearer ${key}` }),
     },
-    signal: AbortSignal.timeout(30_000),
+    signal: AbortSignal.timeout(60_000),
   });
-  if (!res.ok) throw new Error(`GitHub ${res.status} for ${path}`);
-  return res.json() as Promise<T>;
+  if (!res.ok) throw new Error(`GitHub ${res.status} for ${url.replace(`${API}/`, "")}: ${(await res.text()).slice(0, 200)}`);
+  return res;
+}
+
+/** `all` follows pagination of a list. `body` makes it a POST. */
+export async function api<T>(path: string, options: { all?: boolean; body?: unknown } = {}): Promise<T> {
+  const post = options.body && { method: "POST", body: JSON.stringify(options.body), type: "application/json" };
+  let res = await request(`${API}/${path}`, post || {});
+  if (!options.all) return res.json() as Promise<T>;
+  const items = (await res.json()) as unknown[];
+  for (let next; (next = /<([^>]+)>;\s*rel="next"/.exec(res.headers.get("link") ?? "")?.[1]); ) {
+    res = await request(next);
+    items.push(...((await res.json()) as unknown[]));
+  }
+  return items as T;
+}
+
+export async function graphql<T>(query: string): Promise<T> {
+  const { data, errors } = await api<{ data?: T; errors?: { message: string }[] }>("graphql", { body: { query } });
+  if (!data) throw new Error(`GitHub: ${errors?.[0]?.message ?? "empty answer"}`);
+  return data;
+}
+
+/** `owner/repo` at `v1.0.0` becomes `owner/repo/v1.0.0`, which is a valid tag and unambiguous to read back. */
+export const releaseTag = (source: string, tag: string) => `${source}/${tag}`;
+
+export async function releases(): Promise<{ id: number; tag_name: string; tag: { source: string; version: string } }[]> {
+  const list = await api<{ id: number; tag_name: string }[]>(`repos/${RELEASES_REPO}/releases?per_page=100`, { all: true });
+  return list.flatMap((r) => {
+    const m = /^([^/]+\/[^/]+)\/v?([^/]+)$/.exec(r.tag_name);
+    return m ? [{ ...r, tag: { source: m[1]!, version: m[2]! } }] : [];
+  });
+}
+
+export async function upload(release: number, name: string, bytes: Uint8Array<ArrayBuffer>): Promise<void> {
+  const url = `https://uploads.github.com/repos/${RELEASES_REPO}/releases/${release}/assets?name=${encodeURIComponent(name)}`;
+  await request(url, { method: "POST", body: bytes, type: "application/gzip" });
+}
+
+/** Every file of a commit, in one download. */
+export async function tarball(repo: string, commit: string): Promise<Map<string, Uint8Array>> {
+  const res = await fetch(`https://codeload.github.com/${repo}/tar.gz/${commit}`, { signal: AbortSignal.timeout(120_000) });
+  if (!res.ok) throw new Error(`GitHub ${res.status} for the ${repo} tarball`);
+  const files = await new Bun.Archive(await res.bytes()).files();
+  const out = new Map<string, Uint8Array>();
+  // Paths start with a "repo-commit/" folder.
+  for (const [name, file] of files) out.set(name.slice(name.indexOf("/") + 1), await file.bytes());
+  return out;
 }
 
 export async function raw(repo: string, commit: string, path: string): Promise<Uint8Array> {

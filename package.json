@@ -6,8 +6,9 @@
   "scripts": {
     "dev": "bun --hot src/index.ts",
     "build": "bun run build.ts",
-    "start": "bun run build && NODE_ENV=production bun src/index.ts",
     "index": "bun scripts/index.ts",
+    "metrics": "bun scripts/metrics.ts",
+    "release": "bun scripts/release.ts",
     "test": "bun test",
     "typecheck": "bun check"
   },

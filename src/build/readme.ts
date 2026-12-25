@@ -6,7 +6,7 @@ export interface ReadmeContext {
   commit: string;
   /** Package folder in the repository. */
   folder: string;
-  /** Package indexed at a folder of the same repository. */
+  /** Page of the package indexed at a folder of the same repository. */
   packageAt(folder: string): string | null;
 }
 
@@ -60,9 +60,9 @@ export function renderReadme(markdown: string, ctx: ReadmeContext): string {
         if (/^https?:\/\//i.test(href)) return void el.setAttribute("rel", "nofollow noopener");
         const target = /^[a-z][\w+.-]*:|^\/\//i.test(href) ? null : relative(href);
         if (!target) return void el.removeAttribute("href");
-        const id = ctx.packageAt(target.full.replace(/\/?(README\.md)?$/i, ""));
-        el.setAttribute("href", id ? `/p/${id}` : `https://github.com/${ctx.repo}/blob/${ctx.commit}/${target.full}${target.hash}`);
-        if (!id) el.setAttribute("rel", "nofollow noopener");
+        const page = ctx.packageAt(target.full.replace(/\/?(README\.md)?$/i, ""));
+        el.setAttribute("href", page ?? `https://github.com/${ctx.repo}/blob/${ctx.commit}/${target.full}${target.hash}`);
+        if (!page) el.setAttribute("rel", "nofollow noopener");
       },
     })
     .on("img", {

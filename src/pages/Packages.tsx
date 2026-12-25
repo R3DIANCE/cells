@@ -1,11 +1,12 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { Failure, PackageList } from "@/components/bits";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useApi } from "@/lib/api";
+import { useIndex } from "@/lib/api";
 import { plural } from "@/lib/format";
-import { navigate, useLocation } from "@/lib/router";
-import { SORTS, type Facet, type SearchResult } from "@/shared/types";
+import { navigate, useLocation, to } from "@/lib/router";
+import { parseQuery, search } from "@/shared/search";
+import { SORTS, type Facet } from "@/shared/types";
 
 const GROUPS = [
   { key: "category", title: "category" },
@@ -13,17 +14,6 @@ const GROUPS = [
   { key: "status", title: "status" },
   { key: "source", title: "source" },
 ] as const;
-
-const SORT_LABELS: Record<keyof typeof SORTS, string> = {
-  relevance: "best match",
-  popular: "popular",
-  downloads: "most downloads",
-  visits: "most visits",
-  newest: "newest",
-  updated: "recently updated",
-  dependents: "most used",
-  name: "name",
-};
 
 const CAP_LABELS: Record<string, string> = {
   None: "nothing", Unlimited: "no limit set", Fs: "files", Net: "network", Process: "processes", Env: "environment",
@@ -56,7 +46,8 @@ function Filter({ group, facets, url }: { group: (typeof GROUPS)[number]; facets
 
 export function Packages() {
   const url = useLocation();
-  const { data, error, retry } = useApi<SearchResult>(`/api/packages${url.search}`);
+  const { data: index, error, retry } = useIndex();
+  const data = useMemo(() => index && search(index.packages, parseQuery(new URLSearchParams(url.search))), [index, url.search]);
   const q = url.searchParams.get("q");
   const active = GROUPS.reduce((n, g) => n + url.searchParams.getAll(g.key).length, 0);
   useEffect(() => { document.title = q ? `${q} · Cells` : "Packages · Cells"; }, [q]);
@@ -85,7 +76,7 @@ export function Packages() {
         <div className="mb-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
           <div className="flex flex-wrap items-baseline gap-x-5">
             <h1 className="head" aria-live="polite">{data ? plural(data.total, "package") : "packages"}</h1>
-            {active > 0 && <a data-keep-scroll className="text-primary hover:text-white" href={clear}>clear filters</a>}
+            {active > 0 && <a data-keep-scroll className="text-primary hover:text-white" href={to(clear)}>clear filters</a>}
           </div>
           <Select
             value={data?.sort ?? "popular"}
@@ -95,7 +86,7 @@ export function Packages() {
             <SelectContent align="end">
               {(Object.keys(SORTS) as (keyof typeof SORTS)[])
                 .filter((s) => s !== "relevance" || q)
-                .map((s) => <SelectItem key={s} value={s} className="text-[15px]">{SORT_LABELS[s]}</SelectItem>)}
+                .map((s) => <SelectItem key={s} value={s} className="text-[15px]">{SORTS[s]}</SelectItem>)}
             </SelectContent>
           </Select>
         </div>
@@ -103,7 +94,7 @@ export function Packages() {
           data.total === 0 ? (
             <p className="text-muted-foreground">
               nothing matches{q && <> <strong className="text-white">{q}</strong></>}.{" "}
-              <a className="text-primary hover:text-white" href="/packages">see every package</a>
+              <a className="text-primary hover:text-white" href={to("/packages")}>see every package</a>
             </p>
           ) : (
             <>
@@ -113,7 +104,7 @@ export function Packages() {
                   {Array.from({ length: data.pages }, (_, i) => i + 1).map((n) =>
                     n === data.page
                       ? <span key={n} aria-current="page" className="stamp">{n}</span>
-                      : <a key={n} className="px-[.5ch] text-muted-foreground hover:text-white" href={href((p) => p.set("page", String(n)))}>{n}</a>,
+                      : <a key={n} className="px-[.5ch] text-muted-foreground hover:text-white" href={to(href((p) => p.set("page", String(n))))}>{n}</a>,
                   )}
                 </nav>
               )}

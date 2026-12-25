@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useApi } from "@/lib/api";
 import { bytes, date, plural } from "@/lib/format";
-import { navigate, useLocation } from "@/lib/router";
+import { navigate, useLocation, to } from "@/lib/router";
 import type { PackageDetail, ResolvedDependency } from "@/shared/types";
 import { capLabel } from "./Packages";
 
@@ -28,7 +28,7 @@ function Deps({ title, items }: { title: string; items: ResolvedDependency[] }) 
       <ul>
         {items.map((d) => (
           <li key={d.name} className="border-b py-2.5">
-            {d.id ? <a className="hover:text-destructive" href={`/p/${d.id}`}>{d.id}</a>
+            {d.id ? <a className="hover:text-destructive" href={to(`/p/${d.id}`)}>{d.id}</a>
               : d.url ? <Out href={d.url}>{d.name}</Out> : d.name}
           </li>
         ))}
@@ -40,9 +40,9 @@ function Deps({ title, items }: { title: string; items: ResolvedDependency[] }) 
 function Versions({ d }: { d: PackageDetail }) {
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[560px] text-left">
+      <table className="w-full min-w-[700px] [&_:is(th,td)+:is(th,td)]:pl-5 text-left">
         <thead className="text-faint [&_th]:pb-3 [&_th]:font-normal">
-          <tr><th>version</th><th>published</th><th>contents</th><th className="text-right">size</th><th className="text-right">archive</th></tr>
+          <tr><th>version</th><th>published</th><th>contents</th><th className="text-right">used by</th><th className="text-right">downloads</th><th className="text-right">size</th><th className="text-right">archive</th></tr>
         </thead>
         <tbody className="[&_td]:border-b [&_td]:py-2.5">
           {d.record.versions.map((v, i, all) => (
@@ -51,15 +51,17 @@ function Versions({ d }: { d: PackageDetail }) {
                 <a
                   className={`hover:text-destructive ${v.version === d.current.version ? "font-bold" : ""}`}
                   aria-current={v.version === d.current.version ? "true" : undefined}
-                  href={`/p/${d.record.id}?v=${encodeURIComponent(v.version)}`}
+                  href={to(`/p/${d.record.id}?v=${encodeURIComponent(v.version)}`)}
                 >{v.version}</a>
                 {v.version === d.summary.version && <Badge variant="outline" className="ml-3">latest</Badge>}
               </td>
               <td className="text-muted-foreground"><When iso={v.publishedAt} /></td>
               <td className="text-muted-foreground">{!v.changed ? "same as before" : i === all.length - 1 ? "first indexed" : <span className="text-white">changed</span>}</td>
+              <td className="text-right">{plural(d.usage[v.version]?.uses ?? 0, "repo")}</td>
+              <td className="text-right">{d.usage[v.version]?.downloads ?? 0}</td>
               <td className="text-right">{bytes(v.bytes)}</td>
               <td className="text-right">
-                <a className="text-primary hover:text-white" download href={`/api/download/${d.record.id}?version=${encodeURIComponent(v.version)}`}>.tar.gz</a>
+                {d.usage[v.version]?.archive ? <a className="text-primary hover:text-white" href={d.usage[v.version]!.archive!}>.tar.gz</a> : <span className="text-faint">none</span>}
               </td>
             </tr>
           ))}
@@ -72,17 +74,14 @@ function Versions({ d }: { d: PackageDetail }) {
 export function Package({ id }: { id: string }) {
   const url = useLocation();
   const version = url.searchParams.get("v");
+  const name = id.toLowerCase();
   const { data, error, status, retry } = useApi<PackageDetail>(
-    `/api/packages/${id}${version ? `?version=${encodeURIComponent(version)}` : ""}`,
+    to(`/data/p/${encodeURI(name)}${version ? `/${encodeURIComponent(version)}` : ""}.json`),
   );
   // While another package loads, the previous one must not be shown under the new address.
-  const d = data && data.record.id === id.toLowerCase() ? data : null;
-  const found = d?.record.id;
+  const d = data && data.record.id === name && (!version || data.current.version === version) ? data : null;
 
   useEffect(() => { document.title = `${id} · Cells`; }, [id]);
-  useEffect(() => {
-    if (found) void fetch(`/api/visits/${found}`, { method: "POST", keepalive: true }).catch(() => {});
-  }, [found]);
 
   if (status === 404) return <NotFound what={version ? "version" : "package"} />;
   if (error) return <div className="py-20"><Failure message={error} retry={retry} /></div>;
@@ -112,7 +111,7 @@ export function Package({ id }: { id: string }) {
         )}
         {current.version !== summary.version && (
           <p className="mt-4 text-muted-foreground">
-            you are looking at {current.version}. <a className="text-primary hover:text-white" href={`/p/${record.id}`}>go to the latest, {summary.version}</a>
+            you are looking at {current.version}. <a className="text-primary hover:text-white" href={to(`/p/${record.id}`)}>go to the latest, {summary.version}</a>
           </p>
         )}
       </header>
@@ -121,9 +120,8 @@ export function Package({ id }: { id: string }) {
         <aside className="min-w-0 lg:order-last">
           <Command lines={d.install} />
           <dl className="mt-6">
+            <Fact label="used by">{plural(summary.uses, "public repo")}</Fact>
             <Fact label="downloads">{summary.downloads.toLocaleString("en")}</Fact>
-            <Fact label="last 30 days">{summary.downloads30.toLocaleString("en")}</Fact>
-            <Fact label="visits">{summary.visits.toLocaleString("en")}</Fact>
             <Fact label="published">{date(current.publishedAt)}</Fact>
             <Fact label="can access">
               {current.caps === null ? "no limit set" : current.caps.length === 0 ? "nothing" : current.caps.map(capLabel).join(", ")}
@@ -132,13 +130,13 @@ export function Package({ id }: { id: string }) {
             <Fact label="size">{bytes(current.bytes)}, {plural(current.files, "file")}</Fact>
             {record.license && <Fact label="license">{record.license}</Fact>}
             {record.category && (
-              <Fact label="category"><a className="hover:text-destructive" href={`/packages?category=${encodeURIComponent(record.category)}`}>{record.category}</a></Fact>
+              <Fact label="category"><a className="hover:text-destructive" href={to(`/packages?category=${encodeURIComponent(record.category)}`)}>{record.category}</a></Fact>
             )}
           </dl>
           <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
             <Out href={d.links.source}>source</Out>
             <Out href={d.links.manifest}>manifest</Out>
-            <a className="text-primary hover:text-white" download href={`/api/download/${record.id}?version=${encodeURIComponent(current.version)}`}>download .tar.gz</a>
+            {d.usage[current.version]?.archive && <a className="text-primary hover:text-white" href={d.usage[current.version]!.archive!}>download .tar.gz</a>}
           </p>
         </aside>
 
@@ -172,7 +170,7 @@ export function Package({ id }: { id: string }) {
             <ul>
               {d.dependents.map((x) => (
                 <li key={x.id} className="border-b py-2.5">
-                  <a className="group" href={`/p/${x.id}`}>
+                  <a className="group" href={to(`/p/${x.id}`)}>
                     <span className="group-hover:text-destructive">{x.id}</span>
                     <span className="block text-muted-foreground">{x.description}</span>
                   </a>
