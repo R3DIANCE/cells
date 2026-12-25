@@ -174,7 +174,7 @@ jobs:
     steps:
       - run: |
           curl -fsSL --retry 5 --retry-all-errors "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/cells-${{ matrix.target }}" -o "cells-${{ matrix.target }}"
-          if [ "$RUNNER_OS" = Windows ]; then unzip -q cells-*.zip; else tar xzf cells-*.tar.gz; fi
+          if [ "$RUNNER_OS" = Windows ]; then /c/Windows/System32/tar.exe xf cells-*.zip; else tar xzf cells-*.tar.gz; fi
           ./cells upgrade --force
           [ "$(./cells --version | tr -d '\r')" = "${GITHUB_REF_NAME#cli-v}" ]
           ./cells search csv
