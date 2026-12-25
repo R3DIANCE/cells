@@ -1,0 +1,31 @@
+{
+  "id": "@r3diance/cron",
+  "name": "cron",
+  "source": "R3DIANCE/blood-cron",
+  "official": false,
+  "path": "",
+  "description": "Cron expressions and a job queue: next and previous runs, seconds, L, W and #, daylight saving, descriptions and helpful errors",
+  "category": null,
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "commit": "dd797070e670dcde97e823b78b132f363e0a2c8e",
+      "publishedAt": "2026-12-25T19:26:33.000Z",
+      "digest": "c4a7082c3d6ad80a348c1f02af1ecdbdcdac2f00f566750de38a421868080ca7",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 15,
+      "bytes": 122272,
+      "readme": "c6d0178191238be331c57185ef04125cc7173c42"
+    }
+  ]
+}

@@ -9,5 +9,8 @@
   "R3DIANCE/blood-ecs": {
     "v0.1.0": "62f29816d5d164ca9bde7722b568c433383f4df5",
     "v0.1.1": "1bfc2aa4bd9c967d7431b617266f799cb12e72ea"
+  },
+  "R3DIANCE/blood-cron": {
+    "v0.1.0": "dd797070e670dcde97e823b78b132f363e0a2c8e"
   }
 }
