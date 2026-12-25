@@ -1,0 +1,35 @@
+{
+  "id": "@r3diance/eventemitter",
+  "name": "eventemitter",
+  "source": "R3DIANCE/blood-eventemitter",
+  "official": false,
+  "path": "eventemitter",
+  "description": "Event emitter, event bus and publish-subscribe: callbacks with priorities and groups, topics with wildcards, queues, debounce and throttle, replay, and derived state",
+  "category": null,
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "commit": "75d1080958109062f533dbe3e3ac564804e76d70",
+      "publishedAt": "2026-12-25T22:44:17.000Z",
+      "digest": "83cb80a132fc2db93a067bccee3bc93bf899adcff58b59e468e4bc22ffd787eb",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 16,
+      "bytes": 124484,
+      "readme": "4d25bbab8f8b10ccf29a0d6fe5abd6e7a77f417d"
+    }
+  ]
+}

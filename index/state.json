@@ -16,5 +16,8 @@
   },
   "R3DIANCE/exudate": {
     "v0.1.1": "42b6cfd47c7bd9711442ba841702775e71e8674e"
+  },
+  "R3DIANCE/blood-eventemitter": {
+    "v0.1.0": "75d1080958109062f533dbe3e3ac564804e76d70"
   }
 }
