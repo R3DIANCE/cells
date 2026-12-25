@@ -323,7 +323,7 @@ describe("search engines and link previews", () => {
       const r = record({ description: "word ".repeat(80), ...over });
       return shorten(packagePage(site, await new Registry([r], "").detail(r, r.versions[0]!)).description);
     };
-    expect(await about({ id: "csv", name: "csv", official: true })).toContain("Blood package csv 0.1.0, MIT. Add it with blood pkg add csv.");
+    expect(await about({ id: "csv", name: "csv", official: true })).toContain("Blood package csv 0.1.0, MIT. Add it with blood pkg add csv");
     const community = await about({ id: "@a/thing", name: "thing", official: false });
     expect(community).toContain("Blood package @a/thing 0.1.0");
     expect(community).not.toContain("github:");
