@@ -1,0 +1,39 @@
+{
+  "id": "@r3diance/eventemitter.shared",
+  "name": "eventemitter.shared",
+  "source": "R3DIANCE/blood-eventemitter",
+  "official": false,
+  "path": "shared",
+  "description": "Events that client and server share, on top of any connection: one contract for both sides, broadcasts and rooms, acknowledgements, requests with replies, and no lost events after…",
+  "category": null,
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.2.0",
+      "tag": "v0.2.0",
+      "commit": "8ed30c509201c41489c242980849ac15c60aa6c3",
+      "publishedAt": "2026-12-25T23:36:18.000Z",
+      "digest": "2d58283c1d635d9272ba04b53e10e1a85464d657ffbf242d8400b0ebeba9f93e",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "blood_core"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 14,
+      "bytes": 129474,
+      "readme": "288f2e8d08d497d6a5da51699fc5e6ad6efca8ed"
+    }
+  ]
+}
