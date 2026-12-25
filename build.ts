@@ -39,8 +39,6 @@ async function writePage(file: string, page: Page): Promise<void> {
     .replace("</body>", () => `  <noscript><main class="page prose">${page.body}</main></noscript>\n  </body>`);
   await write(path.join(outdir, file), html);
 }
-// Served next to the pages, for `irm <site>/install.ps1 | iex`.
-await copyFile(path.join(import.meta.dirname, "cli/install.ps1"), path.join(outdir, "install.ps1"));
 // Shows Google Search Console who owns the site. It has to stay for as long as the site is listed there.
 const GOOGLE = "google5728b6513feeb661.html";
 await copyFile(path.join(import.meta.dirname, "src", GOOGLE), path.join(outdir, GOOGLE));
@@ -57,7 +55,7 @@ await Promise.all([
   // Crawlers only read this one when the site has a domain of its own.
   write(path.join(outdir, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`),
   write(path.join(outdir, "sitemap.xml"), sitemap(site, [
-    ...["", "packages", "cli", "publish"].map((p) => ({ path: p })),
+    ...["", "packages", "publish"].map((p) => ({ path: p })),
     ...listed.map((p) => ({ path: `p/${p.id}`, changed: p.updatedAt })),
   ])),
 ]);

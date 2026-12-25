@@ -30,23 +30,7 @@ bun test
 
 `SITE_URL=https://you.github.io/cells npm run build` writes the site to `dist/`. The `site` workflow does all of this every hour and on each push, and deploys to GitHub Pages. There is no server or database: search runs in the browser, over JSON files written by the build.
 
-## Command line
-
-[`cli/`](cli/README.md) holds `cells`, a command line written in Blood that searches this index and adds packages through `blood pkg`:
-
-```sh
-cells search http
-cells add csv
-cells upgrade    # cells itself
-```
-
-Install it on Windows, in PowerShell:
-
-```powershell
-irm https://r3diance.github.io/cells/install.ps1 | iex
-```
-
-Linux archives are in [the latest release](https://github.com/R3DIANCE/cells/releases/latest). On macOS, or if you prefer, [build it from source](cli/README.md#build-from-source).
+Packages are added with Blood's own command, for example `blood pkg add csv`. Every package page shows the exact one.
 
 ## Add a package
 

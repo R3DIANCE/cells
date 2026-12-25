@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { NotFound } from "@/App";
 import { Command, Failure, Flags, Out, When } from "@/components/bits";
 import { Badge } from "@/components/ui/badge";
-import { CliInstall } from "@/components/cli";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useApi } from "@/lib/api";
 import { bytes, date, plural } from "@/lib/format";
@@ -121,7 +120,6 @@ export function Package({ id }: { id: string }) {
       <div className="mt-4 grid items-start gap-x-10 gap-y-5 lg:grid-cols-[minmax(0,1fr)_310px]">
         <aside className="min-w-0 lg:order-last">
           <Command lines={d.install} />
-          <CliInstall d={d} />
           <dl className="mt-3">
             <Fact label="used by">{plural(summary.uses, "public repo")}</Fact>
             <Fact label="downloads">{summary.downloads.toLocaleString("en")}</Fact>

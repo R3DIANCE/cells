@@ -3,7 +3,6 @@ import { Backdrop, InkFilters, Lockup, Out, Scrollbar, SearchBox } from "@/compo
 import { SoundButton } from "@/components/sound";
 import { interceptLinks, useLocation, to } from "@/lib/router";
 import { TITLES } from "@/shared/seo";
-import { Cli } from "@/pages/Cli";
 import { Home } from "@/pages/Home";
 import { Package } from "@/pages/Package";
 import { Packages } from "@/pages/Packages";
@@ -13,7 +12,6 @@ function Nav() {
   return (
     <nav aria-label="Main" className="flex flex-wrap gap-x-3.5 gap-y-1 text-[12.5px] text-[#8f8f8f] sm:gap-x-5 sm:text-[14px] [&_a:hover]:text-white">
       <a href={to("/packages")}>packages</a>
-      <a href={to("/cli")}>cells cli</a>
       <a href={to("/publish")}>publish</a>
       <a href="https://blood-lang.org/">blood-lang.org</a>
       <SoundButton />
@@ -56,7 +54,6 @@ export function App() {
       <main className="page">
         {home ? <Home />
           : pathname === "/packages" ? <Packages />
-          : pathname === "/cli" ? <Cli />
           : pathname === "/publish" ? <Publish />
           : pathname.startsWith("/p/") ? <Package id={decode(pathname.slice(3))} />
           : <NotFound />}

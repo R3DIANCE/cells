@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { Command, Failure, Lockup, PackageList, SearchBox } from "@/components/bits";
-import { CliBox } from "@/components/cli";
+import { Command, Failure, Lockup, Out, PackageList, SearchBox } from "@/components/bits";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useIndex } from "@/lib/api";
 import { ago, plural } from "@/lib/format";
@@ -24,6 +23,23 @@ function Top({ sort }: { sort: List }) {
   );
 }
 
+/** How to add a package, beside the logo. */
+function AddBox() {
+  return (
+    <section aria-labelledby="add-box" className="add-box">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2">
+        <h2 id="add-box" className="font-head text-[17px] leading-tight text-white">add with blood pkg</h2>
+        <a className="bg-primary px-2.5 py-0.5 text-[13px] font-bold text-[#0a0a0a] transition-colors hover:bg-[#f23652]" href="https://blood-lang.org/">get blood</a>
+      </div>
+      <div className="mt-2.5"><Command compact lines={["blood pkg add csv"]} /></div>
+      <p className="mt-2 flex flex-wrap justify-between gap-x-5 text-[13px] text-muted-foreground">
+        <span>each package page has its own command</span>
+        <Out href="https://github.com/anomalyco/blood/blob/dev/docs/guide/packages.md">all commands</Out>
+      </p>
+    </section>
+  );
+}
+
 export function Home() {
   const [list, setList] = useState<List>("popular");
   const { data: index } = useIndex();
@@ -43,7 +59,7 @@ export function Home() {
               each one lists <a className="stamp" href={to("/packages?cap=None")}>what it can access</a> before you add it.
             </p>
           </div>
-          <CliBox />
+          <AddBox />
         </div>
         <SearchBox className="mx-auto mt-5 max-w-[810px]" />
       </section>
