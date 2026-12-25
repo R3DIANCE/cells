@@ -39,8 +39,6 @@ async function writePage(file: string, page: Page): Promise<void> {
     .replace("</body>", () => `  <noscript><main class="page prose">${page.body}</main></noscript>\n  </body>`);
   await write(path.join(outdir, file), html);
 }
-// For `irm <site>/install.ps1 | iex`, which installs Blood.
-await copyFile(path.join(import.meta.dirname, "src/install.ps1"), path.join(outdir, "install.ps1"));
 // Shows Google Search Console who owns the site. It has to stay for as long as the site is listed there.
 const GOOGLE = "google5728b6513feeb661.html";
 await copyFile(path.join(import.meta.dirname, "src", GOOGLE), path.join(outdir, GOOGLE));

@@ -76,7 +76,7 @@ export function Out({ href, children }: { href: string; children: React.ReactNod
   );
 }
 
-/** Command that copies itself when clicked. `compact` keeps each line on one row, cut off where it does not fit. */
+/** Command that copies itself when clicked. `compact` is smaller, for boxes. */
 export function Command({ lines, compact = false }: { lines: string[]; compact?: boolean }) {
   const [state, setState] = useState<"copy" | "copied" | "failed">("copy");
   useEffect(() => {
@@ -93,7 +93,7 @@ export function Command({ lines, compact = false }: { lines: string[]; compact?:
     >
       <span className="min-w-0">
         {lines.map((l) => (
-          <span key={l} className={cn("block", compact ? "truncate" : "[overflow-wrap:anywhere]")}>{l}</span>
+          <span key={l} className={cn("block", compact ? "break-all" : "[overflow-wrap:anywhere]")}>{l}</span>
         ))}
       </span>
       <span aria-live="polite" className="shrink-0 text-faint group-hover:text-white">{state}</span>

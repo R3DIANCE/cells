@@ -23,8 +23,8 @@ function Top({ sort }: { sort: List }) {
   );
 }
 
-/** Installs Blood and puts it on PATH, see src/install.ps1. */
-const INSTALL = "irm https://r3diance.github.io/cells/install.ps1 | iex";
+/** Blood's own installer. It also puts blood.exe on PATH. */
+const INSTALL = "irm https://raw.githubusercontent.com/anomalyco/blood/HEAD/tools/install/install.ps1 | iex";
 
 /** How to get Blood and add a package, beside the logo. */
 function AddBox() {

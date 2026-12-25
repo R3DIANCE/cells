@@ -32,10 +32,10 @@ bun test
 
 Packages are added with Blood's own command, for example `blood pkg add csv`. Every package page shows the exact one.
 
-On Windows this installs Blood and puts `blood.exe` on your PATH, through [Blood's own installer](https://github.com/anomalyco/blood/blob/dev/tools/install/install.ps1):
+On Windows this installs Blood and puts `blood.exe` on your PATH, with Blood's own installer:
 
 ```powershell
-irm https://r3diance.github.io/cells/install.ps1 | iex
+irm https://raw.githubusercontent.com/anomalyco/blood/HEAD/tools/install/install.ps1 | iex
 ```
 
 ## Add a package
