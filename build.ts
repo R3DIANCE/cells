@@ -3,7 +3,9 @@ import path from "node:path";
 import { build } from "vite";
 import { write } from "./src/build/files.ts";
 import { escapeHtml } from "./src/build/readme.ts";
+import { head, mainPages, manifest, packagePage, sitemap, type Page } from "./src/build/seo.ts";
 import { writeData } from "./src/build/site.ts";
+import { latest } from "./src/shared/github.ts";
 
 /** Builds the static site into `dist/`. SITE_URL is where it will be served, such as https://you.github.io/cells */
 const site = (process.env.SITE_URL ?? "http://localhost").replace(/\/+$/, "");
@@ -26,27 +28,29 @@ if (!template.includes(`name="base" content="${base}"`) || !template.includes("C
 }
 
 /** One HTML file per page, so each has its own title, description and a 200 status. */
-async function page(file: string, title: string, description?: string): Promise<void> {
-  let html = template.replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHtml(title)}</title>`);
-  if (description) {
-    html = html.replace(/(<meta name="description" content=")[^"]*/, (_, tag: string) => tag + escapeHtml(description));
-  }
+async function writePage(file: string, page: Page): Promise<void> {
+  const html = template
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHtml(page.title)}</title>`)
+    .replace(/<meta name="description"[^>]*>/, () => head(page, site))
+    .replace("</head>", () => `  <link rel="manifest" href="${base}/site.webmanifest" />\n    <link rel="apple-touch-icon" href="${base}/icon-180.png" />\n  </head>`)
+    .replace("</body>", () => `  <noscript><main class="page prose">${page.body}</main></noscript>\n  </body>`);
   await write(path.join(outdir, file), html);
 }
 // Served next to the pages, for `irm <site>/install.ps1 | iex`.
 await copyFile(path.join(import.meta.dirname, "cli/install.ps1"), path.join(outdir, "install.ps1"));
 
 const records = registry.all();
+const listed = registry.site().packages;
 await Promise.all([
-  page("index.html", "Cells: packages for Blood"),
-  page("packages.html", "Packages · Cells"),
-  page("cli.html", "Command line · Cells", "A package manager for the Blood language, written in Blood. Search, add and update packages from the terminal."),
-  page("publish.html", "Publish · Cells"),
-  page("404.html", "Not found · Cells"),
-  ...records.map((r) => page(`p/${r.id}.html`, `${r.id} · Cells`, r.description)),
-  write(
-    path.join(outdir, "sitemap.txt"),
-    ["", "packages", "cli", "publish", ...records.filter((r) => !r.internal).map((r) => `p/${r.id}`)].map((p) => `${site}/${p}\n`).join(""),
-  ),
+  ...["og.png", "icon-180.png", "icon-192.png", "icon-512.png"].map((f) => copyFile(path.join(import.meta.dirname, "src/images", f), path.join(outdir, f))),
+  ...Object.entries(mainPages(site, listed)).map(([name, page]) => writePage(`${name}.html`, page)),
+  ...records.map(async (r) => writePage(`p/${r.id}.html`, packagePage(site, await registry.detail(r, latest(r.versions))))),
+  write(path.join(outdir, "site.webmanifest"), manifest(base)),
+  // Crawlers only read this one when the site has a domain of its own.
+  write(path.join(outdir, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`),
+  write(path.join(outdir, "sitemap.xml"), sitemap(site, [
+    ...["", "packages", "cli", "publish"].map((p) => ({ path: p })),
+    ...listed.map((p) => ({ path: `p/${p.id}`, changed: p.updatedAt })),
+  ])),
 ]);
 console.log(`built ${records.length} packages for ${site}`);

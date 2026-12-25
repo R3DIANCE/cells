@@ -5,6 +5,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useIndex } from "@/lib/api";
 import { plural } from "@/lib/format";
 import { navigate, useLocation, to } from "@/lib/router";
+import { TITLES } from "@/shared/seo";
 import { parseQuery, search } from "@/shared/search";
 import { SORTS, type Facet } from "@/shared/types";
 
@@ -50,7 +51,7 @@ export function Packages() {
   const data = useMemo(() => index && search(index.packages, parseQuery(new URLSearchParams(url.search))), [index, url.search]);
   const q = url.searchParams.get("q");
   const active = GROUPS.reduce((n, g) => n + url.searchParams.getAll(g.key).length, 0);
-  useEffect(() => { document.title = q ? `${q} · Cells` : "Packages · Cells"; }, [q]);
+  useEffect(() => { document.title = q ? `${q} · Cells` : TITLES.packages; }, [q]);
 
   const href = (change: (p: URLSearchParams) => void) => {
     const next = new URL(url);

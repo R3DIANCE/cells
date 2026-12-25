@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Command, Out } from "@/components/bits";
+import { TITLES } from "@/shared/seo";
 
 export function Step({ id, title, note, children }: { id?: string; title: string; note: React.ReactNode; children: React.ReactNode }) {
   return (
@@ -16,7 +17,7 @@ export function Step({ id, title, note, children }: { id?: string; title: string
 const pre = "overflow-x-auto bg-secondary px-4 py-2.5 text-[13px] leading-[1.65]";
 
 export function Publish() {
-  useEffect(() => { document.title = "Publish · Cells"; }, []);
+  useEffect(() => { document.title = TITLES.publish; }, []);
   return (
     <div className="pt-6">
       <h1 className="font-head text-[26px] leading-tight">publish a package</h1>

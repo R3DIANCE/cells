@@ -5,6 +5,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useIndex } from "@/lib/api";
 import { ago, plural } from "@/lib/format";
 import { to } from "@/lib/router";
+import { TITLES } from "@/shared/seo";
 import { parseQuery, search } from "@/shared/search";
 
 const LISTS = ["popular", "downloads", "newest", "updated"] as const;
@@ -27,7 +28,7 @@ export function Home() {
   const [list, setList] = useState<List>("popular");
   const { data: index } = useIndex();
   const categories = Map.groupBy(index?.packages ?? [], (p) => p.category ?? "Other");
-  useEffect(() => { document.title = "Cells: packages for Blood"; }, []);
+  useEffect(() => { document.title = TITLES.home; }, []);
 
   return (
     <>

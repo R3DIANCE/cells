@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import { Backdrop, InkFilters, Lockup, Out, Scrollbar, SearchBox } from "@/components/bits";
+import { SoundButton } from "@/components/sound";
 import { interceptLinks, useLocation, to } from "@/lib/router";
+import { TITLES } from "@/shared/seo";
 import { Cli } from "@/pages/Cli";
 import { Home } from "@/pages/Home";
 import { Package } from "@/pages/Package";
@@ -14,6 +16,7 @@ function Nav() {
       <a href={to("/cli")}>cells cli</a>
       <a href={to("/publish")}>publish</a>
       <a href="https://blood-lang.org/">blood-lang.org</a>
+      <SoundButton />
     </nav>
   );
 }
@@ -72,7 +75,7 @@ export function App() {
 }
 
 export function NotFound({ what = "page" }: { what?: string }) {
-  useEffect(() => { document.title = "Not found · Cells"; }, []);
+  useEffect(() => { document.title = TITLES.missing; }, []);
   return (
     <div className="py-10">
       <h1 className="head">no such {what}</h1>

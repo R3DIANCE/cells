@@ -3,8 +3,10 @@ import path from "node:path";
 import { jsonFiles, readJson, readText } from "../src/build/files.ts";
 import { highlight, renderReadme } from "../src/build/readme.ts";
 import { installCommands, NO_METRICS, Registry } from "../src/build/registry.ts";
+import { head, mainPages, packagePage, shorten, sitemap } from "../src/build/seo.ts";
 import { scene } from "../src/lib/backdrop.ts";
 import { scrollAt, thumbAt } from "../src/lib/scrollbar.ts";
+import { BANDS, Ear, SILENCE } from "../src/lib/sound.ts";
 import { pulse, shade } from "../src/lib/cell.ts";
 import { parseCatalog, summarize } from "../src/shared/catalog.ts";
 import { digest, latest, ownFiles } from "../src/shared/github.ts";
@@ -265,4 +267,67 @@ test("the scrollbar's thumb covers the whole track and leads back to the same pl
   }
   expect(thumbAt({ view: 900, total: 900 }, 0)).toBeNull();
   expect(scrollAt({ view: 900, total: 900 }, 10)).toBe(0);
+});
+
+describe("music", () => {
+  const HZ = 48_000 / 2048;
+  /** Ten seconds at two beats a second: a low thump that fades, over a steady high note. */
+  const play = (volume: number, thump = 1) => {
+    const ear = new Ear();
+    let beats = 0, before = 0;
+    for (let f = 0; f < 600; f++) {
+      const spectrum = new Float32Array(1024);
+      spectrum[Math.round(60 / HZ)] = volume * thump * Math.exp(-((f % 30) / 60) * 12);
+      spectrum[Math.round(5000 / HZ)] = volume * 0.2;
+      const { beat } = ear.hear(spectrum, HZ, 1 / 60);
+      if (beat === 1 && before < 1) beats++;
+      before = beat;
+    }
+    return { beats, sound: ear.sound };
+  };
+  test("finds each beat, however loud the music is", () => {
+    for (const volume of [0.02, 0.2, 1]) expect(Math.abs(play(volume).beats - 20)).toBeLessThanOrEqual(1);
+  });
+  test("a steady note is no beat, and silence moves nothing", () => {
+    expect(play(0.3, 0).beats).toBe(0);
+    const { sound } = play(0);
+    expect([sound.level, sound.bass, sound.beat]).toEqual([0, 0, 0]);
+  });
+  test("every number stays between 0 and 1, and the backdrop can draw it", () => {
+    const { sound } = play(1);
+    for (const n of [...sound.bands, sound.level, sound.bass, sound.beat]) expect(n >= 0 && n <= 1).toBe(true);
+    const loud = { on: true, level: 1, bass: 1, beat: 1, bands: new Float32Array(BANDS).fill(1) };
+    const glyphs = scene(1440, 900, 3, 0, loud);
+    expect(new Set(glyphs.map((g) => `${g.x},${g.y}`)).size).toBe(glyphs.length);
+    expect(glyphs.every((g) => g.alpha > 0 && g.alpha <= 1)).toBe(true);
+    expect(glyphs.length).toBeGreaterThan(scene(1440, 900, 3, 0, SILENCE).length);
+  });
+});
+
+describe("search engines and link previews", () => {
+  const site = "https://example.org/cells";
+  test("a package page describes itself, and nothing in it can break out of its tag", async () => {
+    const r = record({ description: 'Reads "CSV" </script><b>' });
+    const page = packagePage(site, await new Registry([r], "", NO_METRICS, "/cells").detail(r, r.versions[0]!));
+    const html = head(page, site);
+    expect(html).toContain(`<link rel="canonical" href="${site}/p/csv" />`);
+    expect(html).toContain(`content="${site}/og.png"`);
+    expect(html).not.toContain("<b>");
+    const data = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]!));
+    expect(data.map((d) => d["@type"])).toEqual(["SoftwareSourceCode", "BreadcrumbList"]);
+    expect(data[0]).toMatchObject({ description: r.description, version: "0.1.0", license: "https://spdx.org/licenses/MIT.html" });
+    expect(html).toContain("index, follow, max-image");
+  });
+  test("internal packages and missing pages stay out of results", async () => {
+    const r = record({ internal: true });
+    expect(head(packagePage(site, await new Registry([r], "").detail(r, r.versions[0]!)), site)).toContain("noindex");
+    const missing = head(mainPages(site, [])[404], site);
+    expect(missing).toContain("noindex");
+    expect(missing).not.toContain("canonical");
+  });
+  test("descriptions fit, and the sitemap escapes its addresses", () => {
+    expect(shorten("word ".repeat(80)).length).toBeLessThanOrEqual(160);
+    expect(shorten(" two\n lines ")).toBe("two lines");
+    expect(sitemap(site, [{ path: "p/@a/b&c", changed: "2026-01-02T03:04:05Z" }])).toContain("<loc>https://example.org/cells/p/@a/b&amp;c</loc><lastmod>2026-01-02</lastmod>");
+  });
 });

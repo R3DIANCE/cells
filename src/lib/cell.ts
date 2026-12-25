@@ -3,6 +3,8 @@
  * Drawn on a 2D canvas, a few thousand dots at a time.
  */
 
+import { sound } from "./sound.ts";
+
 /** Side of the canvas in logo heights. The room around the cell is for the ring a click sends out. */
 export const SPAN = 5;
 const FPS = 24;
@@ -92,7 +94,8 @@ export function startCell(canvas: HTMLCanvasElement, height: number, onBeat: (si
     const t = now / 1000;
     const age = t - ringAt;
     if (t - beatAt > BEAT) beatAt = t;
-    const swell = pulse(t - beatAt);
+    // With music on, the heart beats to it.
+    const swell = sound.on ? Math.max(sound.beat, pulse(age)) : pulse(t - beatAt);
     const r = radius * (0.93 + 0.07 * swell);
     const tilt = 0.62 + 0.42 * Math.sin(t * 0.7);
     const turn = t * 0.55;

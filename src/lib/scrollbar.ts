@@ -1,5 +1,6 @@
 /** The page's scrollbar: a strand of DNA that turns, with blood drifting along its track. The page itself still scrolls natively. */
 import { TONES } from "./backdrop.ts";
+import { BANDS, sound } from "./sound.ts";
 
 /** Width of the track in CSS pixels, and the shortest thumb. */
 export const TRACK = 14;
@@ -72,12 +73,15 @@ export function startScrollbar(canvas: HTMLCanvasElement): () => void {
     context.fillStyle = glow;
     context.fillRect(0, thumb.top, TRACK, thumb.length);
 
-    const lit = Math.max(open * 0.7, heat);
+    const base = Math.max(open * 0.7, heat);
     for (let y = 0; y < thumb.length; y += BLOCK) {
       // Both ends taper to a point.
       const end = Math.min(1, Math.min(y + BLOCK, thumb.length - y) / 14);
       const angle = (y / PITCH) * TAU + turn;
-      const side = Math.sin(angle) * reach * end;
+      // With music on, the strand is its spectrum, from bass at the top to treble.
+      const loud = sound.bands[Math.floor((y / thumb.length) * BANDS)]!;
+      const side = Math.sin(angle) * Math.min(5.4, reach + loud * 3) * end;
+      const lit = Math.max(base, loud * 0.8);
       const top = Math.round(thumb.top) + y;
       if (y % 8 === 4 && Math.abs(side) > 1.6) block(middle - Math.abs(side), top, Math.abs(side) * 2, TONES.bone, 0.28 + lit * 0.3);
       const front = Math.cos(angle) >= 0 ? 1 : -1;
@@ -102,9 +106,9 @@ export function startScrollbar(canvas: HTMLCanvasElement): () => void {
     const moved = scrollY - scrolled;
     scrolled = scrollY;
     const ease = 1 - Math.exp(-seconds * 11);
-    heat = Math.max(heat * Math.exp(-seconds * 3), Math.min(1, Math.abs(moved) / 70));
+    heat = Math.max(heat * Math.exp(-seconds * 3), Math.min(1, Math.abs(moved) / 70), sound.beat * 0.6);
     open += ((hover || held !== null ? 1 : 0) - open) * ease;
-    turn -= seconds * (1.7 + open * 2) + moved * 0.012;
+    turn -= seconds * (1.7 + open * 2 + sound.level * 5) + moved * 0.012;
     drift -= seconds * 9 + moved * 0.05;
     draw(at.view, thumb);
   };

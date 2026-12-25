@@ -7,6 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useApi } from "@/lib/api";
 import { bytes, date, plural } from "@/lib/format";
 import { navigate, useLocation, to } from "@/lib/router";
+import { packageTitle } from "@/shared/seo";
 import type { PackageDetail, ResolvedDependency } from "@/shared/types";
 import { capLabel } from "./Packages";
 
@@ -82,7 +83,7 @@ export function Package({ id }: { id: string }) {
   // While another package loads, the previous one must not be shown under the new address.
   const d = data && data.record.id === name && (!version || data.current.version === version) ? data : null;
 
-  useEffect(() => { document.title = `${id} · Cells`; }, [id]);
+  useEffect(() => { document.title = packageTitle(id); }, [id]);
 
   if (status === 404) return <NotFound what={version ? "version" : "package"} />;
   if (error) return <div className="py-10"><Failure message={error} retry={retry} /></div>;

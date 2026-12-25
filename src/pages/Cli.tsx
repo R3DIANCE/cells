@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Command, Out } from "@/components/bits";
 import { INSTALL, Terminal } from "@/components/cli";
 import { Step } from "@/pages/Publish";
+import { TITLES } from "@/shared/seo";
 
 const REPO = "https://github.com/R3DIANCE/cells";
 const ARCHIVES = [
@@ -27,7 +28,7 @@ const COMMANDS = [
 
 export function Cli() {
   useEffect(() => {
-    document.title = "Command line · Cells";
+    document.title = TITLES.cli;
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }, []);
   return (
