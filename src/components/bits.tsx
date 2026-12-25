@@ -80,7 +80,7 @@ export function Command({ lines, compact = false }: { lines: string[]; compact?:
     <button
       type="button"
       aria-label={`Copy: ${lines.join(" && ")}`}
-      className={cn("group flex w-full items-end justify-between bg-secondary text-left transition-colors hover:bg-accent", compact ? "gap-2 border bg-background px-3 py-2.5 text-[12px]" : "gap-6 px-5 py-4")}
+      className={cn("group flex w-full items-end justify-between bg-secondary text-left transition-colors hover:bg-accent", compact ? "gap-2 border bg-background px-3 py-2 text-[12px]" : "gap-5 px-4 py-2.5")}
       onClick={() => navigator.clipboard.writeText(lines.join("\n")).then(() => setState("copied"), () => setState("failed"))}
     >
       <span className="min-w-0">
@@ -132,7 +132,7 @@ export function SearchBox({ className }: { className?: string }) {
 
   return (
     <form role="search" className={className} onSubmit={(e) => { e.preventDefault(); go(value, onList); }}>
-      <label className="flex items-center gap-3 bg-secondary px-5 py-3.5 outline-2 outline-transparent transition-colors focus-within:outline-primary">
+      <label className="flex items-center gap-3 bg-secondary px-4 py-2 outline-2 outline-transparent transition-colors focus-within:outline-primary">
         <span className="text-primary" aria-hidden="true">&gt;</span>
         <input
           ref={input}
@@ -173,23 +173,23 @@ export function When({ iso }: { iso: string }) {
 export function PackageList({ items, when = "updatedAt" }: { items: PackageSummary[]; when?: "updatedAt" | "createdAt" }) {
   return (
     <div>
-      <div className="cols pb-3 text-faint" aria-hidden="true">
+      <div className="cols pb-1.5 text-faint" aria-hidden="true">
         <span>package</span>
-                <span className="hidden text-right md:block">used by</span>
+        <span className="hidden text-right md:block">used by</span>
         <span className="hidden text-right md:block">downloads</span>
         <span className="text-right">{when === "updatedAt" ? "updated" : "added"}</span>
       </div>
       <ul>
         {items.map((p) => (
           <li key={p.id}>
-            <a href={to(`/p/${p.id}`)} className="cols group -mx-4 px-4 py-3 transition-colors hover:bg-secondary">
+            <a href={to(`/p/${p.id}`)} className="cols group -mx-3 px-3 py-1.5 transition-colors hover:bg-secondary">
               <span className="min-w-0">
-                <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
                   <span className="font-bold [overflow-wrap:anywhere] group-hover:text-destructive">{p.id}</span>
                   <span className="text-faint">{p.version}</span>
                   <Flags p={p} />
                 </span>
-                <span className="mt-0.5 line-clamp-2 text-muted-foreground">{p.description}</span>
+                <span className="line-clamp-2 text-muted-foreground">{p.description}</span>
               </span>
               <span className="hidden text-right md:block"><span className="sr-only">used by </span>{plural(p.uses, "repo")}</span>
               <span className="hidden text-right md:block"><span className="sr-only">downloads </span>{count(p.downloads)}</span>

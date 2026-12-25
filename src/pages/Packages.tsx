@@ -32,9 +32,9 @@ function Filter({ group, facets, url }: { group: (typeof GROUPS)[number]; facets
   };
   return (
     <fieldset>
-      <legend className="mb-2 text-faint">{group.title}</legend>
+      <legend className="mb-1 text-faint">{group.title}</legend>
       {facets.map((f) => (
-        <label key={f.value} className="group flex cursor-pointer items-center gap-3 py-1 text-[#c8c8c8] hover:text-white has-data-[state=checked]:text-white">
+        <label key={f.value} className="group flex cursor-pointer items-center gap-2.5 py-0.5 text-[#c8c8c8] hover:text-white has-data-[state=checked]:text-white">
           <Checkbox checked={on.includes(f.value)} onCheckedChange={(c) => toggle(f.value, c === true)} />
           <span className="min-w-0 flex-1">{group.key === "cap" ? capLabel(f.value) : f.value}</span>
           <span className="text-faint">{f.count}</span>
@@ -68,12 +68,12 @@ export function Packages() {
       <aside aria-label="Filters">
         <details className="lg:hidden">
           <summary className="cursor-pointer text-primary">filters{active > 0 && ` (${active})`}</summary>
-          <div className="mt-5 grid gap-7 sm:grid-cols-2">{filters}</div>
+          <div className="mt-3 grid gap-4 sm:grid-cols-2">{filters}</div>
         </details>
-        <div className="hidden gap-8 lg:grid">{filters}</div>
+        <div className="hidden gap-4 lg:grid">{filters}</div>
       </aside>
       <section className="min-w-0" aria-busy={!data && !error}>
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
           <div className="flex flex-wrap items-baseline gap-x-5">
             <h1 className="head" aria-live="polite">{data ? plural(data.total, "package") : "packages"}</h1>
             {active > 0 && <a data-keep-scroll className="text-primary hover:text-white" href={to(clear)}>clear filters</a>}
@@ -82,11 +82,11 @@ export function Packages() {
             value={data?.sort ?? "popular"}
             onValueChange={(v) => navigate(href((p) => { p.set("sort", v); p.delete("page"); }), { keepScroll: true })}
           >
-            <SelectTrigger aria-label="Sort by" className="min-w-52 text-[15px]"><SelectValue /></SelectTrigger>
+            <SelectTrigger aria-label="Sort by" className="min-w-52 text-[14px]"><SelectValue /></SelectTrigger>
             <SelectContent align="end">
               {(Object.keys(SORTS) as (keyof typeof SORTS)[])
                 .filter((s) => s !== "relevance" || q)
-                .map((s) => <SelectItem key={s} value={s} className="text-[15px]">{SORTS[s]}</SelectItem>)}
+                .map((s) => <SelectItem key={s} value={s} className="text-[14px]">{SORTS[s]}</SelectItem>)}
             </SelectContent>
           </Select>
         </div>
@@ -100,7 +100,7 @@ export function Packages() {
             <>
               <PackageList items={data.items} when={data.sort === "newest" ? "createdAt" : "updatedAt"} />
               {data.pages > 1 && (
-                <nav aria-label="Pages" className="mt-9 flex flex-wrap gap-5">
+                <nav aria-label="Pages" className="mt-5 flex flex-wrap gap-5">
                   {Array.from({ length: data.pages }, (_, i) => i + 1).map((n) =>
                     n === data.page
                       ? <span key={n} aria-current="page" className="stamp">{n}</span>

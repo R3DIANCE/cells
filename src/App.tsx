@@ -9,7 +9,7 @@ import { Publish } from "@/pages/Publish";
 
 function Nav() {
   return (
-    <nav aria-label="Main" className="flex flex-wrap gap-x-6 gap-y-1 text-[#8f8f8f] [&_a:hover]:text-white">
+    <nav aria-label="Main" className="flex flex-wrap gap-x-3.5 gap-y-1 text-[12.5px] text-[#8f8f8f] sm:gap-x-5 sm:text-[14px] [&_a:hover]:text-white">
       <a href={to("/packages")}>packages</a>
       <a href={to("/cli")}>cells cli</a>
       <a href={to("/publish")}>publish</a>
@@ -40,10 +40,10 @@ export function App() {
       <InkFilters />
       <header className="page">
         {home ? (
-          <div className="flex justify-end pt-6"><Nav /></div>
+          <div className="flex justify-end pt-3"><Nav /></div>
         ) : (
-          <div className="flex flex-wrap items-center gap-x-10 gap-y-5 pt-8">
-            <Lockup size={34} />
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-3 pt-4">
+            <Lockup size={28} />
             <SearchBox className="order-last w-full lg:order-none lg:w-auto lg:flex-1" />
             <Nav />
           </div>
@@ -57,11 +57,11 @@ export function App() {
           : pathname.startsWith("/p/") ? <Package id={decode(pathname.slice(3))} />
           : <NotFound />}
       </main>
-      <footer className="page flex flex-wrap justify-between gap-x-10 gap-y-3 pt-10 pb-14 text-faint">
+      <footer className="page mt-2 flex flex-wrap justify-between gap-x-8 gap-y-1 border-t pt-4 pb-6 text-faint">
         <span>
           built by <Out href="https://github.com/R3DIANCE">R3DIANCE</Out>. packages belong to their authors.
         </span>
-        <span className="flex gap-6">
+        <span className="flex gap-5">
           <Out href="https://github.com/R3DIANCE/cells">index on GitHub</Out>
           <Out href="https://github.com/anomalyco/blood/blob/dev/docs/guide/packages.md">package docs</Out>
         </span>
@@ -73,9 +73,9 @@ export function App() {
 export function NotFound({ what = "page" }: { what?: string }) {
   useEffect(() => { document.title = "Not found · Cells"; }, []);
   return (
-    <div className="py-20">
+    <div className="py-10">
       <h1 className="head">no such {what}</h1>
-      <p className="mt-4 text-muted-foreground">
+      <p className="mt-2 text-muted-foreground">
         <a className="text-primary hover:text-white" href={to("/packages")}>browse every package</a>
       </p>
     </div>

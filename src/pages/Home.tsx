@@ -13,12 +13,12 @@ type List = (typeof LISTS)[number];
 function Top({ sort }: { sort: List }) {
   const { data: index, error, retry } = useIndex();
   if (error) return <Failure message={error} retry={retry} />;
-  if (!index) return <div className="min-h-[640px]" aria-busy="true" />;
+  if (!index) return <div className="min-h-[500px]" aria-busy="true" />;
   const data = search(index.packages, parseQuery(new URLSearchParams({ sort })));
   return (
     <>
       <PackageList items={data.items.slice(0, 8)} when={sort === "newest" ? "createdAt" : "updatedAt"} />
-      <p className="mt-6"><a className="text-primary hover:text-white" href={to(`/packages?sort=${sort}`)}>all {data.total} packages</a></p>
+      <p className="mt-3"><a className="text-primary hover:text-white" href={to(`/packages?sort=${sort}`)}>all {data.total} packages</a></p>
     </>
   );
 }
@@ -31,12 +31,12 @@ export function Home() {
 
   return (
     <>
-      <section className="pt-14 pb-10">
-        <div className="grid items-center gap-x-8 gap-y-8 lg:grid-cols-[minmax(0,1fr)_390px] xl:grid-cols-[minmax(0,1fr)_500px]">
+      <section className="pt-4 pb-5">
+        <div className="grid items-center gap-x-8 gap-y-5 lg:grid-cols-[minmax(0,1fr)_390px] xl:grid-cols-[minmax(0,1fr)_520px]">
           <div className="min-w-0">
-            <Lockup size={64} />
+            <Lockup size={50} />
             <h1 className="sr-only">Cells: packages for Blood</h1>
-            <p className="mt-10 max-w-[68ch] leading-[1.75]">
+            <p className="mt-4 max-w-[68ch] leading-[1.7]">
               <a className="stamp" href={to("/packages")}>{index ? plural(index.packages.length, "package") : "packages"}</a> for the Blood language.<br />
               every version comes from a <a className="stamp" href={to("/publish")}>Git tag</a>.<br />
               each one lists <a className="stamp" href={to("/packages?cap=None")}>what it can access</a> before you add it.
@@ -44,7 +44,7 @@ export function Home() {
           </div>
           <CliBox />
         </div>
-        <SearchBox className="mx-auto mt-10 max-w-[810px]" />
+        <SearchBox className="mx-auto mt-5 max-w-[810px]" />
       </section>
 
       <section className="band">
@@ -68,10 +68,10 @@ export function Home() {
           <h2 className="head">categories</h2>
           <p className="text-muted-foreground">taken from Blood's own package list.</p>
         </div>
-        <ul className="grid gap-x-14 sm:grid-cols-2">
+        <ul className="grid gap-x-8 sm:grid-cols-2 xl:grid-cols-3">
           {[...categories].sort((a, b) => b[1].length - a[1].length).map(([name, items]) => (
             <li key={name}>
-              <a className="flex justify-between gap-6 border-b py-3 transition-colors hover:border-primary" href={to(`/packages?category=${encodeURIComponent(name)}`)}>
+              <a className="flex justify-between gap-5 border-b py-1.5 transition-colors hover:border-primary" href={to(`/packages?category=${encodeURIComponent(name)}`)}>
                 <span>{name}</span><span className="text-faint">{items.length}</span>
               </a>
             </li>

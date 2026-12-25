@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 import { Command, Out } from "@/components/bits";
 
-export function Step({ title, note, children }: { title: string; note: React.ReactNode; children: React.ReactNode }) {
+export function Step({ id, title, note, children }: { id?: string; title: string; note: React.ReactNode; children: React.ReactNode }) {
   return (
-    <section className="band !py-9">
+    <section id={id} className="band scroll-mt-2">
       <div className="rail">
         <h2 className="head">{title}</h2>
         <p className="text-muted-foreground">{note}</p>
@@ -13,14 +13,14 @@ export function Step({ title, note, children }: { title: string; note: React.Rea
   );
 }
 
-const pre = "overflow-x-auto bg-secondary px-5 py-4 text-[14px] leading-[1.75]";
+const pre = "overflow-x-auto bg-secondary px-4 py-2.5 text-[13px] leading-[1.65]";
 
 export function Publish() {
   useEffect(() => { document.title = "Publish · Cells"; }, []);
   return (
-    <div className="pt-12">
-      <h1 className="font-head text-[32px] leading-tight">publish a package</h1>
-      <p className="mt-2 max-w-[68ch] text-muted-foreground">
+    <div className="pt-6">
+      <h1 className="font-head text-[26px] leading-tight">publish a package</h1>
+      <p className="mt-1 mb-3 max-w-[68ch] text-muted-foreground">
         Blood fetches packages straight from Git. Cells doesn't host your code: it reads your tags and makes them searchable.
       </p>
       <Step title="1. describe it" note={<>the comment above <code>Package</code> becomes the description. <code>caps: []</code> shows that it needs no host access.</>}>
@@ -39,10 +39,10 @@ export function Publish() {
           <i className="tk-c not-italic">// index/sources.json</i>{"\n"}
           {"{ "}<i className="tk-s not-italic">"repo"</i>: <i className="tk-s not-italic">"you/slug"</i>{" }"}
         </pre>
-        <p className="mt-4 text-muted-foreground">
+        <p className="mt-2 text-muted-foreground">
           for packages in a subfolder, add <code className="text-white">"roots": ["pkg"]</code>. later tags are picked up every hour.
         </p>
-        <p className="mt-4"><Out href="https://github.com/R3DIANCE/cells/edit/main/index/sources.json">edit sources.json</Out></p>
+        <p className="mt-2"><Out href="https://github.com/R3DIANCE/cells/edit/main/index/sources.json">edit sources.json</Out></p>
       </Step>
     </div>
   );

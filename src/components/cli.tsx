@@ -48,12 +48,12 @@ const SESSIONS: Record<string, { typed: string; output: React.ReactNode }> = {
 export function Terminal() {
   return (
     <Tabs defaultValue="add" className="flex min-w-0 flex-col gap-0 border bg-background">
-      <TabsList aria-label="Examples" className="m-0 px-5 pt-3">
+      <TabsList aria-label="Examples" className="m-0 px-4 pt-2.5">
         {Object.keys(SESSIONS).map((name) => <TabsTrigger key={name} value={name}>{name}</TabsTrigger>)}
       </TabsList>
       {Object.entries(SESSIONS).map(([name, { typed, output }]) => (
         <TabsContent key={name} value={name} className="m-0 p-0">
-          <pre className="min-h-[285px] overflow-x-auto px-5 py-4 font-sans text-[14px] leading-[1.75] whitespace-pre-wrap text-[#d0d0d0]">
+          <pre className="min-h-[238px] overflow-x-auto px-4 py-3 font-sans text-[13px] leading-[1.65] whitespace-pre-wrap text-[#d0d0d0]">
             <span className="text-primary">&gt;</span> <span className="text-white">{typed}</span><span className="caret" aria-hidden="true" />{"\n\n"}
             {output}
           </pre>
@@ -67,15 +67,15 @@ export function Terminal() {
 export function CliBox() {
   return (
     <section aria-labelledby="cli-box" className="cli-box">
-      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-3">
-        <h2 id="cli-box" className="font-head text-[17px] leading-tight text-white sm:text-[19px]">use the cells cli</h2>
-        <p className="flex items-center gap-5 text-[14px]">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2">
+        <h2 id="cli-box" className="font-head text-[17px] leading-tight text-white">use the cells cli</h2>
+        <p className="flex items-center gap-4 text-[13px]">
           <a className="hidden text-primary hover:text-white sm:inline lg:hidden xl:inline" href={to("/cli#commands")}>commands</a>
-          <a className="bg-primary px-2.5 py-1 font-bold text-[#0a0a0a] transition-colors hover:bg-[#f23652]" href={to("/cli")}>get the cli</a>
+          <a className="bg-primary px-2.5 py-0.5 font-bold text-[#0a0a0a] transition-colors hover:bg-[#f23652]" href={to("/cli")}>get the cli</a>
         </p>
       </div>
-      <div className="mt-4"><Command compact lines={[INSTALL]} /></div>
-      <p className="mt-3 flex flex-wrap justify-between gap-x-6 text-[14px] text-muted-foreground">
+      <div className="mt-2.5"><Command compact lines={[INSTALL]} /></div>
+      <p className="mt-2 flex flex-wrap justify-between gap-x-5 text-[13px] text-muted-foreground">
         <span>paste it into PowerShell</span>
         <a className="text-primary hover:text-white" href={to("/cli#install")}>other ways to install</a>
       </p>
@@ -95,8 +95,8 @@ export function CliInstall({ d }: { d: PackageDetail }) {
   const add = cellsAdd(d);
   if (!add) return null;
   return (
-    <div className="mt-4">
-      <p className="mb-2 text-muted-foreground">or with the <a className="text-primary hover:text-white" href={to("/cli")}>cells cli</a></p>
+    <div className="mt-2.5">
+      <p className="mb-1 text-muted-foreground">or with the <a className="text-primary hover:text-white" href={to("/cli")}>cells cli</a></p>
       <Command lines={[add]} />
     </div>
   );

@@ -14,7 +14,7 @@ const TABS = ["readme", "versions", "dependencies", "dependents"] as const;
 
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex justify-between gap-6 border-b py-2.5">
+    <div className="flex justify-between gap-5 border-b py-1">
       <dt className="shrink-0 text-faint">{label}</dt>
       <dd className="min-w-0 text-right [overflow-wrap:anywhere]">{children}</dd>
     </div>
@@ -24,11 +24,11 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
 function Deps({ title, items }: { title: string; items: ResolvedDependency[] }) {
   if (items.length === 0) return null;
   return (
-    <section className="mb-9">
-      <h2 className="mb-2 text-faint">{title}</h2>
+    <section className="mb-5">
+      <h2 className="mb-1 text-faint">{title}</h2>
       <ul>
         {items.map((d) => (
-          <li key={d.name} className="border-b py-2.5">
+          <li key={d.name} className="border-b py-1.5">
             {d.id ? <a className="hover:text-destructive" href={to(`/p/${d.id}`)}>{d.id}</a>
               : d.url ? <Out href={d.url}>{d.name}</Out> : d.name}
           </li>
@@ -42,10 +42,10 @@ function Versions({ d }: { d: PackageDetail }) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full min-w-[700px] [&_:is(th,td)+:is(th,td)]:pl-5 text-left">
-        <thead className="text-faint [&_th]:pb-3 [&_th]:font-normal">
+        <thead className="text-faint [&_th]:pb-1.5 [&_th]:font-normal">
           <tr><th>version</th><th>published</th><th>contents</th><th className="text-right">used by</th><th className="text-right">downloads</th><th className="text-right">size</th><th className="text-right">archive</th></tr>
         </thead>
-        <tbody className="[&_td]:border-b [&_td]:py-2.5">
+        <tbody className="[&_td]:border-b [&_td]:py-1.5">
           {d.record.versions.map((v, i, all) => (
             <tr key={v.version}>
               <td>
@@ -85,7 +85,7 @@ export function Package({ id }: { id: string }) {
   useEffect(() => { document.title = `${id} · Cells`; }, [id]);
 
   if (status === 404) return <NotFound what={version ? "version" : "package"} />;
-  if (error) return <div className="py-20"><Failure message={error} retry={retry} /></div>;
+  if (error) return <div className="py-10"><Failure message={error} retry={retry} /></div>;
   if (!d) return <div className="min-h-svh" aria-busy="true" />;
 
   const { record, current, summary } = d;
@@ -94,34 +94,34 @@ export function Package({ id }: { id: string }) {
   const counts = { readme: null, versions: record.versions.length, dependencies: d.deps.length, dependents: d.dependents.length };
 
   return (
-    <article className="py-12">
+    <article className="pt-5 pb-7">
       <header>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <h1 className="font-head text-[32px] leading-tight [overflow-wrap:anywhere]">{record.id}</h1>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <h1 className="font-head text-[26px] leading-tight [overflow-wrap:anywhere]">{record.id}</h1>
           <span className="text-faint">{current.version}</span>
           <Flags p={summary} />
         </div>
-        <p className="mt-2 max-w-[72ch] text-muted-foreground">{record.description}</p>
+        <p className="mt-0.5 max-w-[72ch] text-muted-foreground">{record.description}</p>
         {record.unaudited && (
-          <p className="mt-4 max-w-[72ch] text-muted-foreground">
+          <p className="mt-2 max-w-[72ch] text-muted-foreground">
             <span className="text-warning">unaudited.</span> this package contains or relies on unaudited cryptography or TLS. do not use it in production.
           </p>
         )}
         {record.removedIn && (
-          <p className="mt-4 text-muted-foreground"><span className="text-warning">removed.</span> not included in {record.source} since {record.removedIn}.</p>
+          <p className="mt-2 text-muted-foreground"><span className="text-warning">removed.</span> not included in {record.source} since {record.removedIn}.</p>
         )}
         {current.version !== summary.version && (
-          <p className="mt-4 text-muted-foreground">
+          <p className="mt-2 text-muted-foreground">
             you are looking at {current.version}. <a className="text-primary hover:text-white" href={to(`/p/${record.id}`)}>go to the latest, {summary.version}</a>
           </p>
         )}
       </header>
 
-      <div className="mt-10 grid items-start gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="mt-4 grid items-start gap-x-10 gap-y-5 lg:grid-cols-[minmax(0,1fr)_310px]">
         <aside className="min-w-0 lg:order-last">
           <Command lines={d.install} />
           <CliInstall d={d} />
-          <dl className="mt-6">
+          <dl className="mt-3">
             <Fact label="used by">{plural(summary.uses, "public repo")}</Fact>
             <Fact label="downloads">{summary.downloads.toLocaleString("en")}</Fact>
             <Fact label="published">{date(current.publishedAt)}</Fact>
@@ -135,7 +135,7 @@ export function Package({ id }: { id: string }) {
               <Fact label="category"><a className="hover:text-destructive" href={to(`/packages?category=${encodeURIComponent(record.category)}`)}>{record.category}</a></Fact>
             )}
           </dl>
-          <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+          <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
             <Out href={d.links.source}>source</Out>
             <Out href={d.links.manifest}>manifest</Out>
             {d.usage[current.version]?.archive && <a className="text-primary hover:text-white" href={d.usage[current.version]!.archive!}>download .tar.gz</a>}
@@ -171,7 +171,7 @@ export function Package({ id }: { id: string }) {
             {d.dependents.length === 0 && <p className="text-muted-foreground">no indexed package depends on it yet.</p>}
             <ul>
               {d.dependents.map((x) => (
-                <li key={x.id} className="border-b py-2.5">
+                <li key={x.id} className="border-b py-1.5">
                   <a className="group" href={to(`/p/${x.id}`)}>
                     <span className="group-hover:text-destructive">{x.id}</span>
                     <span className="block text-muted-foreground">{x.description}</span>

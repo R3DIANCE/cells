@@ -10,10 +10,23 @@
 @layer base {
   html { scrollbar-gutter: stable; }
   body {
-    @apply m-0 min-h-svh font-sans text-[15px] leading-[1.7] antialiased;
+    @apply m-0 min-h-svh font-sans text-[14px] leading-[1.6] antialiased;
     font-variant-ligatures: none;
     font-feature-settings: "calt" 0;
     font-variant-numeric: tabular-nums lining-nums;
+  }
+  /* The page's scrollbar and every smaller one: a square of the logo's halftone on the page's black. */
+  ::-webkit-scrollbar { width: 12px; height: 10px; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: #0a0a0a; }
+  ::-webkit-scrollbar-thumb {
+    border: 2px solid #0a0a0a;
+    background: radial-gradient(circle, #a3162c 1px, transparent 1.4px) 0 0 / 4px 4px padding-box, #2c0a12 padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: radial-gradient(circle, #ffd6d0 .8px, transparent 1.2px) 0 0 / 4px 4px padding-box, var(--primary) padding-box; }
+  ::-webkit-scrollbar-thumb:active { background: var(--primary) padding-box; }
+  /* Firefox only takes two colours. Elsewhere these would switch the rules above off. */
+  @supports not selector(::-webkit-scrollbar) {
+    * { scrollbar-color: var(--primary) #0a0a0a; scrollbar-width: thin; }
   }
   ::selection { background: var(--primary); color: #fff; }
   button, select, [role="tab"] { cursor: pointer; }
@@ -23,12 +36,13 @@
 }
 
 @layer components {
-  .page { @apply mx-auto w-full max-w-[1440px]; padding-inline: clamp(20px, 8.3vw, 120px); }
+  .page { @apply mx-auto w-full max-w-[1360px]; padding-inline: clamp(16px, 5vw, 72px); }
 
   /* Page band: a narrow rail of context beside the content. */
-  .band { @apply grid grid-cols-[minmax(0,1fr)] items-start gap-x-14 gap-y-7 lg:grid-cols-[260px_minmax(0,1fr)]; padding-block: clamp(40px, 5vw, 68px); }
-  .rail { @apply flex flex-col items-start gap-4; }
-  .head { @apply font-head text-[19px] leading-[1.3] tracking-[.02em] uppercase; }
+  .band { @apply grid grid-cols-[minmax(0,1fr)] items-start gap-x-10 gap-y-4 lg:grid-cols-[220px_minmax(0,1fr)]; padding-block: clamp(18px, 2vw, 28px); }
+  .band + .band { @apply border-t; }
+  .rail { @apply flex flex-col items-start gap-1.5; }
+  .head { @apply font-head text-[17px] leading-[1.3] tracking-[.02em] uppercase; }
 
   .out { @apply inline-flex items-baseline gap-1.5 text-primary transition-colors hover:text-white; }
   .out svg { @apply size-[.65em] shrink-0; }
@@ -53,7 +67,7 @@
   /* Behind the text, so it stays faint enough to read over. */
   .backdrop { @apply pointer-events-none fixed inset-0 -z-20 size-full; opacity: .21; }
 
-  .cli-box { @apply relative isolate min-w-0 border bg-secondary p-4 sm:p-5; }
+  .cli-box { @apply relative isolate min-w-0 border bg-secondary p-3.5; }
   /* Halftone in the corner, in the dots of the logo. */
   .cli-box::before {
     content: ""; @apply pointer-events-none absolute inset-0 -z-10;
@@ -63,27 +77,27 @@
   .caret { @apply ml-1 inline-block h-[1.1em] w-[.55em] translate-y-[.2em] bg-primary; animation: caret 1.1s steps(1) infinite; }
 
   /* Package lists read as tables without rules, like the benchmark rows. */
-  .cols { @apply grid grid-cols-[minmax(0,1fr)_auto] gap-x-7 md:grid-cols-[minmax(0,1fr)_5.5rem_5.5rem_7.5rem]; }
+  .cols { @apply grid grid-cols-[minmax(0,1fr)_auto] gap-x-5 md:grid-cols-[minmax(0,1fr)_5rem_5rem_6.5rem]; }
 
   .prose { @apply min-w-0 text-[#d0d0d0]; overflow-wrap: anywhere; }
   .prose > :first-child { margin-top: 0; }
-  .prose :is(h1, h2, h3, h4) { @apply mt-10 mb-3 font-head text-[19px] leading-[1.35] text-white; }
-  .prose :is(h3, h4) { @apply mt-8 text-[16px]; }
-  .prose :is(p, ul, ol, pre, table, blockquote) { @apply my-4; }
+  .prose :is(h1, h2, h3, h4) { @apply mt-6 mb-2 font-head text-[17px] leading-[1.35] text-white; }
+  .prose :is(h3, h4) { @apply mt-5 text-[15px]; }
+  .prose :is(p, ul, ol, pre, table, blockquote) { @apply my-2.5; }
   .prose ul { @apply list-[square] pl-6 marker:text-primary; }
   .prose ol { @apply list-decimal pl-7 marker:text-faint; }
-  .prose li { @apply my-1.5; }
+  .prose li { @apply my-1; }
   .prose a[href] { @apply text-white underline decoration-[#555] underline-offset-[.28em] hover:decoration-primary; }
   .prose strong { @apply font-bold text-white; }
   .prose .alert { @apply font-normal text-warning; }
   .prose code { @apply bg-secondary px-[.35ch] text-white; }
-  .prose pre { @apply overflow-x-auto bg-secondary px-5 py-4 text-[14px] leading-[1.75] text-[#e2e2e2]; }
+  .prose pre { @apply overflow-x-auto bg-secondary px-4 py-2.5 text-[13px] leading-[1.65] text-[#e2e2e2]; }
   .prose pre code { @apply bg-transparent p-0 text-inherit; overflow-wrap: normal; }
-  .prose table { @apply block max-w-full overflow-x-auto text-[14px]; overflow-wrap: normal; }
-  .prose :is(th, td) { @apply border-b px-0 py-2 pr-7 text-left align-top; }
+  .prose table { @apply block max-w-full overflow-x-auto text-[13px]; overflow-wrap: normal; }
+  .prose :is(th, td) { @apply border-b px-0 py-1.5 pr-5 text-left align-top; }
   .prose th { @apply font-normal text-faint; }
   .prose blockquote { @apply bg-secondary px-5 py-1 text-muted-foreground; }
-  .prose hr { @apply my-9; }
+  .prose hr { @apply my-5; }
   .prose img { @apply inline-block max-w-full; }
   .prose i[class^="tk-"] { font-style: normal; }
   .tk-k { color: #ec3a53; }
