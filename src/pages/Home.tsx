@@ -32,17 +32,20 @@ export function Home() {
   return (
     <>
       <section className="pt-14 pb-10">
-        <Lockup size={64} />
-        <h1 className="sr-only">Cells: packages for Blood</h1>
-        <p className="mt-10 max-w-[68ch] leading-[1.75]">
-          <a className="stamp" href={to("/packages")}>{index ? plural(index.packages.length, "package") : "packages"}</a> for the Blood language.<br />
-          every version comes from a <a className="stamp" href={to("/publish")}>Git tag</a>.<br />
-          each one lists <a className="stamp" href={to("/packages?cap=None")}>what it can access</a> before you add it.
-        </p>
-        <SearchBox className="mx-auto mt-12 max-w-[810px]" />
+        <div className="grid items-center gap-x-8 gap-y-8 lg:grid-cols-[minmax(0,1fr)_390px] xl:grid-cols-[minmax(0,1fr)_500px]">
+          <div className="min-w-0">
+            <Lockup size={64} />
+            <h1 className="sr-only">Cells: packages for Blood</h1>
+            <p className="mt-10 max-w-[68ch] leading-[1.75]">
+              <a className="stamp" href={to("/packages")}>{index ? plural(index.packages.length, "package") : "packages"}</a> for the Blood language.<br />
+              every version comes from a <a className="stamp" href={to("/publish")}>Git tag</a>.<br />
+              each one lists <a className="stamp" href={to("/packages?cap=None")}>what it can access</a> before you add it.
+            </p>
+          </div>
+          <CliBox />
+        </div>
+        <SearchBox className="mx-auto mt-10 max-w-[810px]" />
       </section>
-
-      <CliBox />
 
       <section className="band">
         <div className="rail">

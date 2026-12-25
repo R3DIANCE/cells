@@ -60,21 +60,25 @@ export function Terminal() {
   );
 }
 
-/** Home page box that recommends the command line. */
+/** Compact recommendation beside the logo. The full examples are on the command line's own page. */
 export function CliBox() {
   return (
     <section aria-labelledby="cli-box" className="cli-box">
-      <div className="flex min-w-0 flex-col items-start">
-        <h2 id="cli-box" className="font-head text-[26px] leading-tight text-balance text-white">use the cells cli</h2>
-        <p className="mt-4 max-w-[46ch] text-muted-foreground">
-          find and add packages without leaving your terminal. it shows what a package can access before anything changes, and your project stays an ordinary Blood project.
-        </p>
-        <p className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4 lg:mt-auto lg:pt-7">
-          <a className="bg-primary px-5 py-2.5 font-bold text-[#0a0a0a] transition-colors hover:bg-[#f23652]" href={to("/cli")}>get the cli</a>
-          <a className="text-primary hover:text-white" href={to("/cli#commands")}>all commands</a>
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-3">
+        <h2 id="cli-box" className="font-head text-[17px] leading-tight text-white sm:text-[19px]">use the cells cli</h2>
+        <p className="flex items-center gap-5 text-[14px]">
+          <a className="hidden text-primary hover:text-white sm:inline lg:hidden xl:inline" href={to("/cli#commands")}>commands</a>
+          <a className="bg-primary px-2.5 py-1 font-bold text-[#0a0a0a] transition-colors hover:bg-[#f23652]" href={to("/cli")}>get the cli</a>
         </p>
       </div>
-      <Terminal />
+      <pre className="mt-4 border bg-background px-4 py-3 font-sans text-[14px] leading-[1.65] whitespace-pre-wrap text-[#d0d0d0]">
+        <span className="text-primary">&gt;</span> <span className="text-white">cells add csv</span><span className="caret" aria-hidden="true" />
+        <span className="hidden sm:block">
+          <b>csv</b><Dim>@0.0.23</Dim> CSV and TSV reading and writing{"\n"}
+          {"  "}<Dim>access</Dim>    nothing{"\n"}
+          <Dim>[1.61s]</Dim> 1 package added
+        </span>
+      </pre>
     </section>
   );
 }
