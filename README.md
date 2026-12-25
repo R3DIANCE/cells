@@ -32,6 +32,12 @@ bun test
 
 Packages are added with Blood's own command, for example `blood pkg add csv`. Every package page shows the exact one.
 
+On Windows this installs Blood and puts `blood.exe` on your PATH, through [Blood's own installer](https://github.com/anomalyco/blood/blob/dev/tools/install/install.ps1):
+
+```powershell
+irm https://r3diance.github.io/cells/install.ps1 | iex
+```
+
 ## Add a package
 
 Tag a version (`v0.1.0`), then add the repository to [`index/sources.json`](index/sources.json) in a pull request. That is all an author has to do.

@@ -23,19 +23,24 @@ function Top({ sort }: { sort: List }) {
   );
 }
 
-/** How to add a package, beside the logo. */
+/** Installs Blood and puts it on PATH, see src/install.ps1. */
+const INSTALL = "irm https://r3diance.github.io/cells/install.ps1 | iex";
+
+/** How to get Blood and add a package, beside the logo. */
 function AddBox() {
   return (
     <section aria-labelledby="add-box" className="add-box">
       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2">
-        <h2 id="add-box" className="font-head text-[17px] leading-tight text-white">add with blood pkg</h2>
-        <a className="bg-primary px-2.5 py-0.5 text-[13px] font-bold text-[#0a0a0a] transition-colors hover:bg-[#f23652]" href="https://blood-lang.org/">get blood</a>
+        <h2 id="add-box" className="font-head text-[17px] leading-tight text-white">install blood</h2>
+        <a className="bg-primary px-2.5 py-0.5 text-[13px] font-bold text-[#0a0a0a] transition-colors hover:bg-[#f23652]" href="https://blood-lang.org/">other systems</a>
       </div>
-      <div className="mt-2.5"><Command compact lines={["blood pkg add csv"]} /></div>
+      <div className="mt-2.5"><Command compact lines={[INSTALL]} /></div>
       <p className="mt-2 flex flex-wrap justify-between gap-x-5 text-[13px] text-muted-foreground">
-        <span>each package page has its own command</span>
+        <span>paste it into PowerShell. it adds blood to your PATH</span>
         <Out href="https://github.com/anomalyco/blood/blob/dev/docs/guide/packages.md">all commands</Out>
       </p>
+      <h2 className="mt-3 font-head text-[17px] leading-tight text-white">add a package</h2>
+      <div className="mt-2"><Command compact lines={["blood pkg add csv"]} /></div>
     </section>
   );
 }

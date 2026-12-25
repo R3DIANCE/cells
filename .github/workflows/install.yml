@@ -1,0 +1,42 @@
+name: install
+# Installs Blood with src/install.ps1 on a fresh Windows machine.
+on:
+  push:
+    branches: [main]
+    paths: [src/install.ps1, .github/workflows/install.yml]
+  pull_request:
+    paths: [src/install.ps1, .github/workflows/install.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [powershell, pwsh]
+    name: install (${{ matrix.shell }})
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install twice, then use it
+        shell: pwsh
+        run: |
+          $test = {
+            $ErrorActionPreference = 'Stop'
+            $bin = "$env:LOCALAPPDATA\Programs\Blood\bin"
+            foreach ($i in 1, 2) { Get-Content src\install.ps1 -Raw | Invoke-Expression }
+            if ((Get-Command blood).Source -ne "$bin\blood.exe") { throw 'blood is not on the PATH of this window' }
+            $path = [Environment]::GetEnvironmentVariable('Path', 'User') -split ';'
+            if (@($path -eq $bin).Count -ne 1) { throw "the user's PATH is $path" }
+            blood --version
+            if ($LASTEXITCODE) { throw 'blood does not run' }
+            Set-Location (New-Item -ItemType Directory "$env:RUNNER_TEMP\demo")
+            '/// Demo.', 'Package { name: "demo", caps: [] }' | Set-Content package.blood -Encoding Ascii
+            blood pkg add csv
+            if ($LASTEXITCODE) { throw 'blood pkg add failed' }
+          }
+          $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes("$test"))
+          ${{ matrix.shell }} -NoProfile -EncodedCommand $encoded
+          exit $LASTEXITCODE
