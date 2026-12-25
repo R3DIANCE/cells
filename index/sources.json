@@ -4,5 +4,8 @@
     "roots": ["pkg"],
     "official": true,
     "catalog": "pkg/README.md"
+  },
+  {
+    "repo": "R3DIANCE/blood-ecs"
   }
 ]

@@ -1,0 +1,31 @@
+{
+  "id": "@r3diance/ecs",
+  "name": "ecs",
+  "source": "R3DIANCE/blood-ecs",
+  "official": false,
+  "path": "",
+  "description": "Entity component system: your world is a plain struct of typed stores, with sparse-set columns, one-bit tags, smart joins, hierarchy, events, change tracking and deferred despawns",
+  "category": null,
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "commit": "62f29816d5d164ca9bde7722b568c433383f4df5",
+      "publishedAt": "2026-12-25T18:40:19.000Z",
+      "digest": "33e22673b7626fc4f7b7983db27eea48c009760b8a6160e2db94faf9e5c7d8b2",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 14,
+      "bytes": 73602,
+      "readme": "522a6564119d075434ec3c8979ef2d4c70d33d07"
+    }
+  ]
+}

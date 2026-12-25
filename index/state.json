@@ -5,5 +5,8 @@
     "v0.0.21": "37743b769c9addf5c6ed0357caede6d6e8979992",
     "v0.0.22": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
     "v0.0.23": "f3fc22cb0beab5bef698feaf274a7d472deb61af"
+  },
+  "R3DIANCE/blood-ecs": {
+    "v0.1.0": "62f29816d5d164ca9bde7722b568c433383f4df5"
   }
 }
