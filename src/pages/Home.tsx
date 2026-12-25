@@ -34,13 +34,14 @@ function AddBox() {
         <h2 id="add-box" className="font-head text-[17px] leading-tight text-white">install blood</h2>
         <a className="bg-primary px-2.5 py-0.5 text-[13px] font-bold text-[#0a0a0a] transition-colors hover:bg-[#f23652]" href="https://blood-lang.org/">other systems</a>
       </div>
-      <div className="mt-2.5"><Command compact lines={[INSTALL]} /></div>
+      <div className="mt-2.5 flex flex-col gap-1.5">
+        <Command compact lines={[INSTALL]} />
+        <Command compact lines={["blood pkg add csv"]} />
+      </div>
       <p className="mt-2 flex flex-wrap justify-between gap-x-5 text-[13px] text-muted-foreground">
-        <span>paste it into PowerShell. it adds blood to your PATH</span>
+        <span>for PowerShell, adds blood to PATH</span>
         <Out href="https://github.com/anomalyco/blood/blob/dev/docs/guide/packages.md">all commands</Out>
       </p>
-      <h2 className="mt-3 font-head text-[17px] leading-tight text-white">add a package</h2>
-      <div className="mt-2"><Command compact lines={["blood pkg add csv"]} /></div>
     </section>
   );
 }
