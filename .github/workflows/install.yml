@@ -2,7 +2,6 @@ name: install
 # Installs Blood with src/install.ps1 on a fresh Windows machine.
 on:
   push:
-    branches: [main]
     paths: [src/install.ps1, .github/workflows/install.yml]
   pull_request:
     paths: [src/install.ps1, .github/workflows/install.yml]
