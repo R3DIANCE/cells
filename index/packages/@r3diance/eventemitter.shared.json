@@ -13,6 +13,29 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.2.1",
+      "tag": "v0.2.1",
+      "commit": "b4bc84c450a857efe502cdc213e5c3f66e23703a",
+      "publishedAt": "2026-12-25T23:38:06.000Z",
+      "digest": "73d745d613a6b0da2b41331f294223acb580a79c088f776ef15585242dc6e3b7",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "blood_core"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 14,
+      "bytes": 129483,
+      "readme": "80411690ea89cb4483b0a503876178131c9a79e4"
+    },
+    {
       "version": "0.2.0",
       "tag": "v0.2.0",
       "commit": "8ed30c509201c41489c242980849ac15c60aa6c3",

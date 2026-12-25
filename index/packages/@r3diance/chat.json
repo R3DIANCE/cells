@@ -3,15 +3,40 @@
   "name": "chat",
   "source": "R3DIANCE/blood-eventemitter",
   "official": false,
-  "path": "chat",
+  "path": "examples/chat",
   "description": "A chat over TCP: a server and clients as separate programs",
   "category": null,
   "license": "MIT",
   "early": false,
   "unaudited": false,
-  "internal": false,
+  "internal": true,
   "removedIn": null,
   "versions": [
+    {
+      "version": "0.2.1",
+      "tag": "v0.2.1",
+      "commit": "b4bc84c450a857efe502cdc213e5c3f66e23703a",
+      "publishedAt": "2026-12-25T23:38:06.000Z",
+      "digest": "52ba69695ef4c7dfd47cd310122bb93e0319cb934852038feb00bf2761937c92",
+      "changed": true,
+      "caps": [
+        "Net",
+        "Clock",
+        "Stdio",
+        "Random",
+        "Env"
+      ],
+      "deps": [
+        {
+          "name": "eventemitter.shared"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 6,
+      "bytes": 10060,
+      "readme": null
+    },
     {
       "version": "0.2.0",
       "tag": "v0.2.0",
