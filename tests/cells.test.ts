@@ -3,6 +3,7 @@ import path from "node:path";
 import { jsonFiles, readJson, readText } from "../src/build/files.ts";
 import { highlight, renderReadme } from "../src/build/readme.ts";
 import { installCommands, NO_METRICS, Registry } from "../src/build/registry.ts";
+import { scene } from "../src/lib/backdrop.ts";
 import { pulse, shade } from "../src/lib/cell.ts";
 import { parseCatalog, summarize } from "../src/shared/catalog.ts";
 import { digest, latest, ownFiles } from "../src/shared/github.ts";
@@ -237,4 +238,16 @@ test("archives keep their files, whatever the path length", async () => {
   expect([...out.keys()]).toEqual([...files.keys()]);
   for (const [name, bytes] of files) expect(Buffer.from(out.get(name)!).equals(bytes)).toBe(true);
   expect(Buffer.from(archive).equals(await pack(files, new Date(0)))).toBe(true);
+});
+
+test("the backdrop never puts two characters in one place, at any size and time", () => {
+  for (const [width, height] of [[1440, 900], [390, 844], [60, 40]] as const) {
+    for (const seconds of [0, 1.3, 77, 100_000]) {
+      const glyphs = scene(width, height, seconds, seconds * 10);
+      expect(new Set(glyphs.map((g) => `${g.x},${g.y}`)).size).toBe(glyphs.length);
+      expect(glyphs.every((g) => g.x >= 0 && g.x * 7 < width && g.y >= 0 && g.y * 12 < height && g.alpha > 0 && g.alpha <= 1 && g.char)).toBe(true);
+    }
+  }
+  const chars = new Set(scene(1440, 900, 1).map((g) => g.char));
+  for (const c of "ATGC█░·") expect(chars).toContain(c);
 });

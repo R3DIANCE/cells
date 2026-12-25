@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { startCell } from "@/lib/cell";
 import { ago, count, date, plural } from "@/lib/format";
+import { startBackdrop } from "@/lib/backdrop";
 import { cn } from "@/lib/utils";
 import { navigate, useLocation, to } from "@/lib/router";
 import type { PackageSummary } from "@/shared/types";
@@ -23,6 +24,13 @@ export function InkFilters() {
       ))}
     </svg>
   );
+}
+
+/** The helix and cells behind every page. */
+export function Backdrop() {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  useEffect(() => startBackdrop(canvas.current!), []);
+  return <canvas ref={canvas} className="backdrop" aria-hidden="true" />;
 }
 
 export function Lockup({ size }: { size: number }) {

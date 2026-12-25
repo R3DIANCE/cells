@@ -50,6 +50,9 @@
   .lockup .mark { @apply pointer-events-none relative; height: 1em; width: 1em; }
   .lockup canvas { @apply absolute top-1/2 left-1/2 max-w-none -translate-1/2; image-rendering: pixelated; }
 
+  /* Behind the text, so it stays faint enough to read over. */
+  .backdrop { @apply pointer-events-none fixed inset-0 -z-20 size-full; opacity: .3; }
+
   .cli-box { @apply relative isolate min-w-0 border bg-secondary p-4 sm:p-5; }
   /* Halftone in the corner, in the dots of the logo. */
   .cli-box::before {
