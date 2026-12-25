@@ -54,7 +54,7 @@ export function App() {
           : <NotFound />}
       </main>
       <footer className="page flex flex-wrap justify-between gap-x-10 gap-y-3 pt-10 pb-14 text-faint">
-        <span className="max-w-[62ch]">unofficial. a community project, not affiliated with or endorsed by the Blood team. packages belong to their authors.</span>
+        <span>packages belong to their authors.</span>
         <span className="flex gap-6">
           <Out href="https://github.com/R3DIANCE/cells">index on GitHub</Out>
           <Out href="https://github.com/anomalyco/blood/blob/dev/docs/guide/packages.md">package docs</Out>

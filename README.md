@@ -4,8 +4,6 @@ A searchable index of packages for the [Blood](https://blood-lang.org/) language
 
 **https://r3diance.github.io/cells/**
 
-Cells is an unofficial community project. It is not affiliated with or endorsed by the Blood team.
-
 Blood has no central registry: `blood pkg add` fetches packages from Git, by tag. Cells reads those tags, stores what it finds in this repository, and publishes a static site from it.
 
 ## Run it
