@@ -1,14 +1,12 @@
-/** The page's scrollbar: a strand of DNA that turns, with blood drifting along its track. The page itself still scrolls natively. */
-import { TONES } from "./backdrop.ts";
+/** The page's scrollbar: a blood vessel typed in characters, open where the thumb is, with cells drifting through. The page itself still scrolls natively. */
+import { noise, TONES } from "./backdrop.ts";
 import { BANDS, sound } from "./sound.ts";
 
 /** Width of the track in CSS pixels, and the shortest thumb. */
 export const TRACK = 14;
 const SHORTEST = 56;
-const TAU = Math.PI * 2;
-/** Length of one turn of the strand, and height of the blocks it is made of. */
-const PITCH = 40;
-const BLOCK = 2;
+/** Height of a row of characters. */
+const ROW = 8;
 
 export interface Page { view: number; total: number }
 
@@ -27,6 +25,12 @@ export function scrollAt(page: Page, top: number): number {
   return Math.min(1, Math.max(0, top / (page.view - thumb.length))) * (page.total - page.view);
 }
 
+/** 0 to 1 with soft ends. */
+const smooth = (n: number) => {
+  const k = Math.max(0, Math.min(1, n));
+  return k * k * (3 - 2 * k);
+};
+
 /** Replaces the browser's scrollbar with `canvas` until the returned function is called. */
 export function startScrollbar(canvas: HTMLCanvasElement): () => void {
   // Touch screens have their own, which hides itself.
@@ -36,7 +40,7 @@ export function startScrollbar(canvas: HTMLCanvasElement): () => void {
   root.classList.add("own-scrollbar");
 
   let frame = 0, last = 0, drawn = "";
-  let turn = 0, drift = 0, heat = 0, open = 0, scrolled = scrollY;
+  let drift = 0, beats = 0, heat = 0, open = 0, scrolled = scrollY;
   let hover = false;
   /** Distance from the top of the thumb to the pointer that holds it. */
   let held: number | null = null;
@@ -48,46 +52,40 @@ export function startScrollbar(canvas: HTMLCanvasElement): () => void {
     if (canvas.width !== w || canvas.height !== h) [canvas.width, canvas.height] = [w, h];
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
     context.clearRect(0, 0, TRACK, view);
-    const block = (x: number, y: number, width: number, color: string, alpha: number, height = BLOCK) => {
-      context.globalAlpha = alpha;
+    const put = (char: string, x: number, y: number, color: string, size = 9) => {
+      context.font = `bold ${size}px "Cascadia Mono", Consolas, Menlo, "DejaVu Sans Mono", monospace`;
       context.fillStyle = color;
-      context.fillRect(x, y, width, height);
+      context.fillText(char, x, y);
     };
-
-    // Blood in the track, carried along by scrolling.
-    for (let i = 0; i < view / 26; i++) {
-      const near = (i * 0.618) % 1;
-      const y = (((i * 26 + drift * (0.4 + near)) % view) + view) % view;
-      const size = near > 0.6 ? 2 : 1;
-      block(2 + ((i * 7) % 10), Math.round(y), size, near > 0.75 ? TONES.red : TONES.wine, 0.35 + near * 0.45 + heat * 0.2, size);
-    }
-
-    // The strand is thin at rest and opens under the pointer.
-    const reach = 2.6 + open * 2.4;
+    context.textAlign = "center";
+    context.textBaseline = "middle";
     const middle = TRACK / 2;
-    const glow = context.createLinearGradient(0, thumb.top, 0, thumb.top + thumb.length);
-    glow.addColorStop(0, "#dc1f3a00");
-    glow.addColorStop(0.5, "#dc1f3a");
-    glow.addColorStop(1, "#dc1f3a00");
-    context.globalAlpha = 0.1 + open * 0.16 + heat * 0.3;
-    context.fillStyle = glow;
-    context.fillRect(0, thumb.top, TRACK, thumb.length);
+    const step = Math.floor(drift / ROW);
+    const pumped = Math.floor(beats * 14);
 
-    const base = Math.max(open * 0.7, heat);
-    for (let y = 0; y < thumb.length; y += BLOCK) {
-      // Both ends taper to a point.
-      const end = Math.min(1, Math.min(y + BLOCK, thumb.length - y) / 14);
-      const angle = (y / PITCH) * TAU + turn;
-      // With music on, the strand is its spectrum, from bass at the top to treble.
-      const loud = sound.bands[Math.floor((y / thumb.length) * BANDS)]!;
-      const side = Math.sin(angle) * Math.min(5.4, reach + loud * 3) * end;
-      const lit = Math.max(base, loud * 0.8);
-      const top = Math.round(thumb.top) + y;
-      if (y % 8 === 4 && Math.abs(side) > 1.6) block(middle - Math.abs(side), top, Math.abs(side) * 2, TONES.bone, 0.28 + lit * 0.3);
-      const front = Math.cos(angle) >= 0 ? 1 : -1;
-      block(Math.round(middle - side * front) - 1, top, 2, lit > 0.5 ? TONES.red : TONES.wine, 0.95);
-      block(Math.round(middle + side * front) - 1, top, 2, TONES.red, 1);
-      if (lit > 0.02) block(Math.round(middle + side * front) - 1, top, 2, TONES.bone, lit * 0.85);
+    for (let row = 0; row * ROW < view; row++) {
+      const y = row * ROW + ROW / 2;
+      // Which cell is passing this row. They keep their place in the blood while it flows.
+      const id = (((row - step) % 997) + 997) % 997;
+      const kind = noise(id);
+      const inside = Math.min(y - thumb.top, thumb.top + thumb.length - y);
+      const wide = smooth((inside + 4) / 14);
+      if (wide < 0.3) {
+        put(kind > 0.8 ? "•" : "¦", middle, y, kind > 0.8 ? TONES.red : TONES.wine, 8);
+        continue;
+      }
+      // With music on, the vessel is its spectrum, from bass at the top to treble.
+      const loud = sound.bands[Math.min(BANDS - 1, Math.max(0, Math.floor(((y - thumb.top) / thumb.length) * BANDS)))]!;
+      const reach = 3.6 + wide * 1.9 + Math.min(0.9, open * 0.5 + loud * 0.6);
+      const end = wide < 0.95;
+      const above = y < thumb.top + thumb.length / 2;
+      const bulge = (((row - pumped) % 14) + 14) % 14 < 2 || loud > 0.75;
+      const wall = bulge || open > 0.5 ? TONES.red : "#a3162c";
+      put(end ? (above ? "/" : "\\") : bulge ? "(" : "│", middle - reach, y, wall);
+      put(end ? (above ? "\\" : "/") : bulge ? ")" : "│", middle + reach, y, wall);
+      const cell = kind > 0.82 ? "@" : kind > 0.56 ? "o" : kind > 0.36 ? "°" : kind > 0.18 ? "·" : "";
+      const lit = cell === "@" || heat > 0.7 || loud > 0.8;
+      if (cell) put(cell, middle + (noise(id + 0.5) - 0.5) * 2.4, y, lit ? TONES.bone : cell === "·" ? "#a3162c" : TONES.red);
     }
   };
 
@@ -97,7 +95,7 @@ export function startScrollbar(canvas: HTMLCanvasElement): () => void {
     const thumb = thumbAt(at, scrollY);
     canvas.style.visibility = thumb ? "" : "hidden";
     if (!thumb) return;
-    // Follow the page at every frame, but turn at the pace of the characters behind it.
+    // Follow the page at every frame, but flow at the pace of the characters behind it.
     const place = `${thumb.top} ${thumb.length} ${at.view}`;
     if (place === drawn && now - last < 48) return;
     drawn = place;
@@ -108,8 +106,8 @@ export function startScrollbar(canvas: HTMLCanvasElement): () => void {
     const ease = 1 - Math.exp(-seconds * 11);
     heat = Math.max(heat * Math.exp(-seconds * 3), Math.min(1, Math.abs(moved) / 70), sound.beat * 0.6);
     open += ((hover || held !== null ? 1 : 0) - open) * ease;
-    turn -= seconds * (1.7 + open * 2 + sound.level * 5) + moved * 0.012;
-    drift -= seconds * 9 + moved * 0.05;
+    beats += seconds * (1 + sound.level);
+    drift -= seconds * (33 + open * 20 + sound.level * 60) + moved * 0.075;
     draw(at.view, thumb);
   };
 

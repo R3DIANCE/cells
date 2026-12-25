@@ -16,7 +16,7 @@ export const TONES = { wine: "#6b1226", red: "#dc1f3a", bone: "#ffd6d0" } as con
 export interface Glyph { x: number; y: number; char: string; tone: keyof typeof TONES; alpha: number; /** 0 is farthest away, 1 nearest. */ depth: number }
 
 /** The same number between 0 and 1 for the same `n`. */
-const noise = (n: number) => {
+export const noise = (n: number) => {
   const x = Math.sin(n * 127.1 + 11.7) * 43758.5453;
   return x - Math.floor(x);
 };
