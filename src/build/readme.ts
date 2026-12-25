@@ -1,4 +1,5 @@
 import path from "node:path";
+import MarkdownIt, { type Token } from "markdown-it";
 
 export interface ReadmeContext {
   title: string;
@@ -10,9 +11,8 @@ export interface ReadmeContext {
   packageAt(folder: string): string | null;
 }
 
-const escape = (s: string) => Bun.escapeHTML(s);
-const unescape = (s: string) =>
-  s.replace(/&(lt|gt|quot|#39|#x27|amp);/g, (_, e: string) => ({ lt: "<", gt: ">", quot: '"', amp: "&" })[e] ?? "'");
+const ENTITIES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#x27;" };
+export const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => ENTITIES[c]!);
 
 const KEYWORDS = new Set(
   ("as assert break const continue defer else enum export fail fails false fn for grants if impl import in is let loop match move mut " +
@@ -26,9 +26,75 @@ export function highlight(code: string): string {
     const kind = comment ? "c" : string || number ? "s"
       : word ? (KEYWORDS.has(word) ? "k" : word.startsWith("@") ? "a" : /^[A-Z]|^([ui](8|16|32|64)|usize|str|bool|f(32|64))$/.test(word) ? "t" : null)
       : null;
-    return kind ? `<i class="tk-${kind}">${escape(all)}</i>` : escape(all);
+    return kind ? `<i class="tk-${kind}">${escapeHtml(all)}</i>` : escapeHtml(all);
   });
 }
+
+const EXTERNAL = "nofollow noopener";
+const hasScheme = (href: string) => /^[a-z][\w+.-]*:|^\/\//i.test(href);
+
+/** Resolves a link relative to the package folder. Null when it leaves the repository. */
+function inRepository(href: string, ctx: ReadmeContext) {
+  const [file = "", hash] = href.split("#");
+  const full = path.posix.normalize(path.posix.join(file.startsWith("/") ? "" : ctx.folder, file)).replace(/^\/+|\/+$/g, "");
+  return full.startsWith("..") ? null : { full, hash: hash ? `#${hash}` : "" };
+}
+
+/** Attributes of a link. Without an `href`, it is not one that may be followed. */
+function linkTo(href: string, ctx: ReadmeContext): [string, string][] {
+  if (href.startsWith("#")) return [["href", `#readme-${href.slice(1)}`]];
+  if (/^https?:\/\//i.test(href)) return [["href", href], ["rel", EXTERNAL]];
+  const target = hasScheme(href) ? null : inRepository(href, ctx);
+  if (!target) return [];
+  const page = ctx.packageAt(target.full.replace(/\/?(README\.md)?$/i, ""));
+  return page
+    ? [["href", page]]
+    : [["href", `https://github.com/${ctx.repo}/blob/${ctx.commit}/${target.full}${target.hash}`], ["rel", EXTERNAL]];
+}
+
+function imageAt(src: string, ctx: ReadmeContext): string | null {
+  if (/^https:\/\//i.test(src)) return src;
+  const target = hasScheme(src) ? null : inRepository(src, ctx);
+  return target && `https://raw.githubusercontent.com/${ctx.repo}/${ctx.commit}/${target.full}`;
+}
+
+/** What the rules know about the README being rendered. */
+type Env = { ctx: ReadmeContext; ids: Map<string, number> };
+const text = (token: Token, name: string) => String(token.attrGet(name) ?? "").trim();
+
+// `html: false` prints raw HTML as text. The rules below decide every link, image and id.
+const md = new MarkdownIt({ html: false, linkify: true });
+md.linkify.set({ fuzzyLink: false, fuzzyEmail: false });
+
+md.renderer.rules.link_open = (tokens, i, options, env, self) => {
+  const token = tokens[i]!;
+  const title = token.attrGet("title");
+  token.attrs = linkTo(text(token, "href"), (env as Env).ctx);
+  if (title) token.attrSet("title", title);
+  return self.renderToken(tokens, i, options);
+};
+const image = md.renderer.rules.image!;
+md.renderer.rules.image = (tokens, i, options, env, self) => {
+  const src = imageAt(text(tokens[i]!, "src"), (env as Env).ctx);
+  if (!src) return "";
+  tokens[i]!.attrSet("src", src);
+  tokens[i]!.attrSet("loading", "lazy");
+  return image(tokens, i, options, env, self);
+};
+md.renderer.rules.heading_open = (tokens, i, options, env, self) => {
+  const { ids } = env as Env;
+  const title = (tokens[i + 1]!.children ?? []).map((t) => (t.type === "text" || t.type === "code_inline" ? t.content : "")).join("");
+  const slug = title.toLowerCase().trim().replace(/[^\p{L}\p{N}\s_-]/gu, "").replace(/\s/g, "-");
+  const seen = ids.get(slug) ?? 0;
+  ids.set(slug, seen + 1);
+  // The prefix keeps README headings from colliding with the page's own ids.
+  tokens[i]!.attrSet("id", `readme-${slug}${seen ? `-${seen}` : ""}`);
+  return self.renderToken(tokens, i, options);
+};
+md.renderer.rules.fence = (tokens, i) => {
+  const { info, content } = tokens[i]!;
+  return `<pre><code>${/^\s*(blood|rust)/.test(info) ? highlight(content) : escapeHtml(content)}</code></pre>\n`;
+};
 
 /** Renders a README from an untrusted repository. Raw HTML is shown as text and links are limited to http(s). */
 export function renderReadme(markdown: string, ctx: ReadmeContext): string {
@@ -36,50 +102,9 @@ export function renderReadme(markdown: string, ctx: ReadmeContext): string {
   const body = markdown.replace(/^\s*#\s+`?([^\n`]+?)`?\s*(?:\n|$)/, (all, h: string) =>
     h.toLowerCase() === ctx.title.toLowerCase() ? "" : all,
   );
-  const html = Bun.markdown
-    .html(body, { noHtmlBlocks: true, noHtmlSpans: true, headings: { ids: true }, autolinks: { url: true } })
-    .replace(/<pre><code class="language-(?:blood|rust)[^"]*">([\s\S]*?)<\/code><\/pre>/g, (_, code: string) =>
-      `<pre><code>${highlight(unescape(code))}</code></pre>`,
-    )
-    // GitHub alerts: > [!WARNING]
-    .replace(/<blockquote>\s*<p>\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*/g, (_, kind: string) =>
-      `<blockquote><p><strong class="alert">${kind.toLowerCase()}.</strong> `,
-    );
-
-  const relative = (href: string) => {
-    const [file = "", hash] = href.split("#");
-    const full = path.posix.normalize(path.posix.join(file.startsWith("/") ? "" : ctx.folder, file)).replace(/^\/+|\/+$/g, "");
-    return full.startsWith("..") ? null : { full, hash: hash ? `#${hash}` : "" };
-  };
-
-  return new HTMLRewriter()
-    .on("a", {
-      element(el) {
-        const href = unescape(el.getAttribute("href") ?? "").trim();
-        if (href.startsWith("#")) return void el.setAttribute("href", `#readme-${href.slice(1)}`);
-        if (/^https?:\/\//i.test(href)) return void el.setAttribute("rel", "nofollow noopener");
-        const target = /^[a-z][\w+.-]*:|^\/\//i.test(href) ? null : relative(href);
-        if (!target) return void el.removeAttribute("href");
-        const page = ctx.packageAt(target.full.replace(/\/?(README\.md)?$/i, ""));
-        el.setAttribute("href", page ?? `https://github.com/${ctx.repo}/blob/${ctx.commit}/${target.full}${target.hash}`);
-        if (!page) el.setAttribute("rel", "nofollow noopener");
-      },
-    })
-    .on("img", {
-      element(el) {
-        const src = unescape(el.getAttribute("src") ?? "").trim();
-        el.setAttribute("loading", "lazy");
-        if (/^https:\/\//i.test(src)) return;
-        const target = /^[a-z][\w+.-]*:|^\/\//i.test(src) ? null : relative(src);
-        if (!target) return void el.remove();
-        el.setAttribute("src", `https://raw.githubusercontent.com/${ctx.repo}/${ctx.commit}/${target.full}`);
-      },
-    })
-    .on("[id]", {
-      // Keeps README headings from colliding with the page's own ids.
-      element(el) {
-        el.setAttribute("id", `readme-${el.getAttribute("id")}`);
-      },
-    })
-    .transform(html);
+  const env: Env = { ctx, ids: new Map() };
+  // GitHub alerts: > [!WARNING]
+  return md.render(body, env).replace(/<blockquote>\s*<p>\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*/g, (_, kind: string) =>
+    `<blockquote><p><strong class="alert">${kind.toLowerCase()}.</strong> `,
+  );
 }

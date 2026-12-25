@@ -24,9 +24,9 @@ jobs:
       - run: bun install --frozen-lockfile
       # One unreachable repository must not stop the others from being published.
       - name: Index new tags
-        run: bun run index
+        run: bun run --bun index
         continue-on-error: true
-      - run: bun run typecheck
+      - run: bun run --bun typecheck
       - run: bun test
       - name: Commit new versions
         run: |
@@ -38,13 +38,13 @@ jobs:
           git pull --rebase
           git push
       - name: Publish archives
-        run: bun run release
+        run: bun run --bun release
         continue-on-error: true
         env:
           RELEASE_LIMIT: ${{ inputs.releases || '1' }}
       # If GitHub can't be read, the job stops here and the published site stays as it was.
-      - run: bun run metrics
-      - run: bun run build
+      - run: bun run --bun metrics
+      - run: bun run --bun build
         env:
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
       - uses: actions/upload-pages-artifact@v3

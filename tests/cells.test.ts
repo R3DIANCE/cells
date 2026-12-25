@@ -1,14 +1,17 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, test } from "vitest";
 import path from "node:path";
-import { highlight, renderReadme } from "../src/build/readme";
-import { installCommands, NO_METRICS, Registry } from "../src/build/registry";
-import { pulse, shade } from "../src/lib/cell";
-import { parseCatalog, summarize } from "../src/shared/catalog";
-import { digest, latest, ownFiles } from "../src/shared/github";
-import { countUses, parseLock } from "../src/shared/lock";
-import { parseManifest } from "../src/shared/manifest";
-import { search, type Query } from "../src/shared/search";
-import type { PackageRecord, PackageVersion } from "../src/shared/types";
+import { jsonFiles, readJson, readText } from "../src/build/files.ts";
+import { highlight, renderReadme } from "../src/build/readme.ts";
+import { installCommands, NO_METRICS, Registry } from "../src/build/registry.ts";
+import { pulse, shade } from "../src/lib/cell.ts";
+import { parseCatalog, summarize } from "../src/shared/catalog.ts";
+import { digest, latest, ownFiles } from "../src/shared/github.ts";
+import { countUses, parseLock } from "../src/shared/lock.ts";
+import { parseManifest } from "../src/shared/manifest.ts";
+import { compareVersions } from "../src/shared/semver.ts";
+import { search, type Query } from "../src/shared/search.ts";
+import { pack, unpack } from "../src/shared/tar.ts";
+import type { PackageRecord, PackageVersion } from "../src/shared/types.ts";
 
 const version = (over: Partial<PackageVersion> = {}): PackageVersion => ({
   version: "0.1.0", tag: "v0.1.0", commit: "c".repeat(40), publishedAt: "2026-01-01T00:00:00.000Z", digest: "d", changed: true,
@@ -79,6 +82,8 @@ test("install commands", () => {
   expect(installCommands(official, old)).toEqual(["blood toolchain use 0.0.1", "blood pkg add csv"]);
   const mine = record({ id: "@me/slug", name: "slug", source: "me/libs", official: false, path: "pkg/slug" });
   expect(installCommands(mine, mine.versions[0]!)).toEqual(["blood pkg add github:me/libs@v0.1.0 --path pkg/slug"]);
+  const renamed = record({ ...mine, name: "slug.core" });
+  expect(installCommands(renamed, mine.versions[0]!)).toEqual(["blood pkg add github:me/libs@v0.1.0 --path pkg/slug --name slug.core"]);
 });
 
 describe("readme", () => {
@@ -179,7 +184,7 @@ describe("registry", () => {
     expect(ids(r, { sort: "newest" })[0]).toBe("http");
     expect(ids(r, {})).toEqual(["http", "@me/csv", "csv"]);
     // csv 0.2.0 has the same contents as 0.1.0, so it does not count as an update.
-    expect(search(r.packages, q({ q: "csv" })).items.find((p) => p.id === "csv")!.updatedAt).toStartWith("2026-01-01");
+    expect(search(r.packages, q({ q: "csv" })).items.find((p) => p.id === "csv")!.updatedAt).toMatch(/^2026-01-01/);
   });
   test("links dependencies both ways, across repositories", async () => {
     const { registry } = load();
@@ -191,17 +196,17 @@ describe("registry", () => {
 });
 
 test("the committed index is consistent", async () => {
-  const dir = path.join(import.meta.dir, "../index");
-  const sources = new Set((await Bun.file(path.join(dir, "sources.json")).json()).map((s: { repo: string }) => s.repo));
+  const dir = path.join(import.meta.dirname, "../index");
+  const sources = new Set((await readJson<{ repo: string }[]>(path.join(dir, "sources.json"), [])).map((s) => s.repo));
   const problems: string[] = [];
-  for (const file of new Bun.Glob("**/*.json").scanSync(path.join(dir, "packages"))) {
-    const r: PackageRecord = await Bun.file(path.join(dir, "packages", file)).json();
-    if (file.replaceAll("\\", "/") !== `${r.id}.json`) problems.push(`${file}: id ${r.id}`);
+  for (const file of await jsonFiles(path.join(dir, "packages"))) {
+    const r = await readJson<PackageRecord>(path.join(dir, "packages", file), null!);
+    if (file !== `${r.id}.json`) problems.push(`${file}: id ${r.id}`);
     if (!sources.has(r.source)) problems.push(`${r.id}: ${r.source} is not registered`);
     if (!r.description) problems.push(`${r.id}: no description`);
     if (new Set(r.versions.map((v) => v.version)).size !== r.versions.length || !r.versions.length) problems.push(`${r.id}: versions`);
     for (const v of r.versions) {
-      if (v.readme && !(await Bun.file(path.join(dir, "readmes", `${v.readme}.md`)).exists())) problems.push(`${r.id}@${v.version}: README`);
+      if (v.readme && (await readText(path.join(dir, "readmes", `${v.readme}.md`))) === null) problems.push(`${r.id}@${v.version}: README`);
     }
   }
   expect(problems).toEqual([]);
@@ -217,4 +222,19 @@ test("the logo's cell is a disc with a dimple, whole at every angle", () => {
   expect(pulse(0)).toBe(0);
   expect(pulse(0.03)).toBeGreaterThan(0.5);
   expect(pulse(1.8)).toBeLessThan(0.01);
+});
+
+test("orders versions as semver does", () => {
+  const sorted = ["1.0.0-alpha", "1.0.0-alpha.1", "1.0.0-alpha.beta", "1.0.0-beta.2", "1.0.0-beta.11", "1.0.0-rc.1", "1.0.0", "1.2.0", "1.10.0"];
+  expect([...sorted].reverse().sort(compareVersions)).toEqual(sorted);
+  expect(compareVersions("1.0.0", "1.0.0+build")).toBe(0);
+});
+
+test("archives keep their files, whatever the path length", async () => {
+  const files = new Map([["a-1/x.blood", "one"], [`a-1/${"deep/".repeat(60)}é.blood`, ""], ["a-1/big", "y".repeat(200_000)]].map(([n, t]) => [n!, new TextEncoder().encode(t)]));
+  const archive = await pack(files, new Date(0));
+  const out = await unpack(archive);
+  expect([...out.keys()]).toEqual([...files.keys()]);
+  for (const [name, bytes] of files) expect(Buffer.from(out.get(name)!).equals(bytes)).toBe(true);
+  expect(Buffer.from(archive).equals(await pack(files, new Date(0)))).toBe(true);
 });

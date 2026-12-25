@@ -7,14 +7,25 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      matrix:
+        include:
+          - { runtime: node, install: npm install --no-package-lock, run: npm run, test: npm test }
+          - { runtime: bun, install: bun install --frozen-lockfile, run: bun run --bun, test: bun test }
+    name: check (${{ matrix.runtime }})
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        if: matrix.runtime == 'node'
+        with:
+          node-version: 24
       - uses: oven-sh/setup-bun@v2
-      - run: bun install --frozen-lockfile
+        if: matrix.runtime == 'bun'
+      - run: ${{ matrix.install }}
       # Shows what a newly registered repository would add. Nothing is committed here.
-      - run: bun run index
+      - run: ${{ matrix.run }} index
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - run: bun run typecheck
-      - run: bun test
-      - run: bun run build
+      - run: ${{ matrix.run }} typecheck
+      - run: ${{ matrix.test }}
+      - run: ${{ matrix.run }} build

@@ -1,15 +1,16 @@
 import path from "node:path";
-import { latest } from "../shared/github";
+import { latest } from "../shared/github.ts";
 import type {
   Dependency, Metrics, PackageDetail, PackageRecord, PackageSummary, PackageVersion, ResolvedDependency, SiteIndex,
-} from "../shared/types";
-import { renderReadme } from "./readme";
+} from "../shared/types.ts";
+import { jsonFiles, readJson, readText } from "./files.ts";
+import { renderReadme } from "./readme.ts";
 
 export const NO_METRICS: Metrics = { capturedAt: null, lockfiles: 0, uses: {}, archives: {} };
 
 export async function readRecords(dir: string): Promise<PackageRecord[]> {
-  const files = [...new Bun.Glob("packages/**/*.json").scanSync(dir)].sort();
-  return Promise.all(files.map((f) => Bun.file(path.join(dir, f)).json()));
+  const packages = path.join(dir, "packages");
+  return Promise.all((await jsonFiles(packages)).map((f) => readJson<PackageRecord>(path.join(packages, f), null!)));
 }
 
 const repoOf = (url: string) => /github\.com[/:]([^/]+\/[^/]+?)(?:\.git)?\/?$/.exec(url)?.[1]?.toLowerCase();
@@ -18,9 +19,15 @@ export class Registry {
   private records = new Map<string, PackageRecord>();
   private byPath = new Map<string, PackageRecord>();
   private dependents = new Map<string, Set<string>>();
+  private dir: string;
+  private metrics: Metrics;
+  private base: string;
 
   /** `base` is the path the site is served under, such as `/cells`. */
-  constructor(records: PackageRecord[], private dir: string, private metrics = NO_METRICS, private base = "") {
+  constructor(records: PackageRecord[], dir: string, metrics = NO_METRICS, base = "") {
+    this.dir = dir;
+    this.metrics = metrics;
+    this.base = base;
     this.records = new Map(records.map((r) => [r.id, r]));
     this.byPath = new Map(records.map((r) => [`${r.source}/${r.path}`.toLowerCase().replace(/\/$/, ""), r]));
     for (const r of records) {
@@ -80,7 +87,7 @@ export class Registry {
 
   async detail(record: PackageRecord, current: PackageVersion): Promise<PackageDetail> {
     const repository = `https://github.com/${record.source}`;
-    const file = current.readme ? Bun.file(path.join(this.dir, "readmes", `${current.readme}.md`)) : null;
+    const readme = current.readme && (await readText(path.join(this.dir, "readmes", `${current.readme}.md`)));
     const root = [repository, "tree", current.commit, record.path].filter(Boolean).join("/");
     return {
       summary: this.summary(record),
@@ -91,8 +98,8 @@ export class Registry {
       dependents: [...(this.dependents.get(record.id) ?? [])]
         .sort()
         .map((id) => ({ id, description: this.records.get(id)!.description })),
-      readmeHtml: file && (await file.exists())
-        ? renderReadme(await file.text(), {
+      readmeHtml: readme
+        ? renderReadme(readme, {
             title: record.name,
             repo: record.source,
             commit: current.commit,
@@ -139,5 +146,7 @@ export function installCommands(record: PackageRecord, version: PackageVersion):
       : [`blood toolchain use ${version.version}`, add];
   }
   const folder = record.path ? ` --path ${record.path}` : "";
-  return [`blood pkg add github:${record.source}@${version.tag}${folder}`];
+  // Blood expects a package to be called like its folder or repository unless told otherwise.
+  const name = (record.path || record.source).split("/").at(-1) === record.name ? "" : ` --name ${record.name}`;
+  return [`blood pkg add github:${record.source}@${version.tag}${folder}${name}`];
 }

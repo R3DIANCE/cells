@@ -1,15 +1,15 @@
-#!/usr/bin/env bun
 /**
  * Publishes package archives as GitHub releases of this repository, where GitHub counts their downloads.
  * Handles the newest incomplete source version, or as many as RELEASE_LIMIT says, so a run stays short.
  * Packages without a known license are left out, since the archives redistribute their code.
  */
-import { INDEX_DIR } from "../src/build/site";
-import { readRecords } from "../src/build/registry";
+import { INDEX_DIR } from "../src/build/site.ts";
+import { readRecords } from "../src/build/registry.ts";
 import {
   api, blobSha, digest, ownFiles, pool, raw, releases, releaseTag, RELEASES_REPO, tarball, tree, upload,
-} from "../src/shared/github";
-import type { PackageRecord, PackageVersion } from "../src/shared/types";
+} from "../src/shared/github.ts";
+import { pack } from "../src/shared/tar.ts";
+import type { PackageRecord, PackageVersion } from "../src/shared/types.ts";
 
 const LEGAL = /^(LICEN[CS]E|COPYING|NOTICE|THIRD-PARTY-NOTICES|UNICODE-LICENSE)([.-][\w.-]+)?$/i;
 const limit = Number(process.env.RELEASE_LIMIT || 1);
@@ -65,13 +65,13 @@ for (const [tag, items] of newestFirst) {
     const files = ownFiles(entries, record.path);
     if (digest(files) !== version.digest) throw new Error(`${record.id}@${version.version} does not match the index`);
     const root = `${record.name}-${version.version}`;
-    const out: Record<string, Uint8Array> = {};
-    for (const f of legal) out[`${root}/${f.path}`] = await read(f.path, f.sha);
+    const out = new Map<string, Uint8Array>();
+    for (const f of legal) out.set(`${root}/${f.path}`, await read(f.path, f.sha));
     for (const f of files) {
       if (f.mode === "120000") continue;
-      out[`${root}/${f.path}`] = await read(record.path ? `${record.path}/${f.path}` : f.path, f.sha);
+      out.set(`${root}/${f.path}`, await read(record.path ? `${record.path}/${f.path}` : f.path, f.sha));
     }
-    await upload(id!, assetName(item), await new Bun.Archive(out, { compress: "gzip" }).bytes());
+    await upload(id!, assetName(item), await pack(out, new Date(version.publishedAt)));
   });
   console.log(`+ ${tag}: ${missing.length} archives`);
 }

@@ -1,4 +1,4 @@
-import { SORTS, type Facet, type PackageSummary, type SearchResult, type Sort } from "./types";
+import { SORTS, type Facet, type PackageSummary, type SearchResult, type Sort } from "./types.ts";
 
 /** Runs in the browser, over the summaries in `data/index.json`. */
 

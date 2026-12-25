@@ -1,4 +1,4 @@
-import type { Capability, Dependency } from "./types";
+import type { Capability, Dependency } from "./types.ts";
 
 /**
  * Reader for the literal subset of Blood that `package.blood` uses:

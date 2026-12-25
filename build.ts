@@ -1,31 +1,24 @@
-import tailwind from "bun-plugin-tailwind";
-import { rm } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { writeData } from "./src/build/site";
+import { build } from "vite";
+import { write } from "./src/build/files.ts";
+import { escapeHtml } from "./src/build/readme.ts";
+import { writeData } from "./src/build/site.ts";
 
 /** Builds the static site into `dist/`. SITE_URL is where it will be served, such as https://you.github.io/cells */
 const site = (process.env.SITE_URL ?? "http://localhost").replace(/\/+$/, "");
 const base = new URL(site).pathname.replace(/\/$/, "");
-const outdir = path.join(import.meta.dir, "dist");
-await rm(outdir, { recursive: true, force: true });
+const outdir = path.join(import.meta.dirname, "dist");
 
-await Bun.build({
-  entrypoints: [path.join(import.meta.dir, "src/index.html")],
-  outdir,
-  // Pages live at several depths, so asset links have to be absolute.
-  publicPath: `${base}/`,
-  plugins: [tailwind],
-  minify: true,
-  target: "browser",
-  define: { "process.env.NODE_ENV": JSON.stringify("production") },
-});
+// Pages live at several depths, so asset links have to be absolute.
+await build({ configFile: path.join(import.meta.dirname, "vite.config.ts"), base: `${base}/`, logLevel: "warn" });
 
 const registry = await writeData(outdir, base);
 
 const CSP =
   "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; " +
   "font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'";
-const template = (await Bun.file(path.join(outdir, "index.html")).text())
+const template = (await readFile(path.join(outdir, "index.html"), "utf8"))
   .replace('<meta name="base" content="" />', `<meta name="base" content="${base}" />`)
   .replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${CSP}" />`);
 if (!template.includes(`name="base" content="${base}"`) || !template.includes("Content-Security-Policy")) {
@@ -34,11 +27,11 @@ if (!template.includes(`name="base" content="${base}"`) || !template.includes("C
 
 /** One HTML file per page, so each has its own title, description and a 200 status. */
 async function page(file: string, title: string, description?: string): Promise<void> {
-  let html = template.replace(/<title>[^<]*<\/title>/, () => `<title>${Bun.escapeHTML(title)}</title>`);
+  let html = template.replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHtml(title)}</title>`);
   if (description) {
-    html = html.replace(/(<meta name="description" content=")[^"]*/, (_, tag: string) => tag + Bun.escapeHTML(description));
+    html = html.replace(/(<meta name="description" content=")[^"]*/, (_, tag: string) => tag + escapeHtml(description));
   }
-  await Bun.write(path.join(outdir, file), html);
+  await write(path.join(outdir, file), html);
 }
 const records = registry.all();
 await Promise.all([
@@ -47,7 +40,7 @@ await Promise.all([
   page("publish.html", "Publish · Cells"),
   page("404.html", "Not found · Cells"),
   ...records.map((r) => page(`p/${r.id}.html`, `${r.id} · Cells`, r.description)),
-  Bun.write(
+  write(
     path.join(outdir, "sitemap.txt"),
     ["", "packages", "publish", ...records.filter((r) => !r.internal).map((r) => `p/${r.id}`)].map((p) => `${site}/${p}\n`).join(""),
   ),

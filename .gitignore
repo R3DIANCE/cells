@@ -1,6 +1,9 @@
 # dependencies (bun install)
 node_modules
 
+# bun.lock is the lockfile kept here
+package-lock.json
+
 # output
 out
 dist

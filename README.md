@@ -8,14 +8,27 @@ Blood has no central registry: `blood pkg add` fetches packages from Git, by tag
 
 ## Run it
 
+With [Node.js](https://nodejs.org/) 22.18 or newer:
+
+```sh
+npm install
+npm run metrics  # usage and download numbers, needs `gh auth login` or GITHUB_TOKEN
+npm run dev      # http://localhost:3000
+npm test
+```
+
+Or with [Bun](https://bun.com/):
+
 ```sh
 bun install
-bun run metrics  # usage and download numbers, needs `gh auth login` or GITHUB_TOKEN
-bun dev          # http://localhost:3000
+bun run --bun metrics
+bun run --bun dev
 bun test
 ```
 
-`SITE_URL=https://you.github.io/cells bun run build` writes the site to `dist/`. The `site` workflow does all of this every hour and on each push, and deploys to GitHub Pages. There is no server or database: search runs in the browser, over JSON files written by the build.
+`--bun` runs the script on Bun itself; without it, `bun run` uses Node when it is installed. The rest of this page writes `npm run`, and either works.
+
+`SITE_URL=https://you.github.io/cells npm run build` writes the site to `dist/`. The `site` workflow does all of this every hour and on each push, and deploys to GitHub Pages. There is no server or database: search runs in the browser, over JSON files written by the build.
 
 ## Command line
 
@@ -35,8 +48,8 @@ Tag a version (`v0.1.0`), then add the repository to [`index/sources.json`](inde
 Maintainers can do the same from a checkout, which also reads the tags right away:
 
 ```sh
-bun run index add owner/repo          # every package.blood in the repository
-bun run index add owner/repo pkg      # only those under pkg/
+npm run index add owner/repo          # every package.blood in the repository
+npm run index add owner/repo pkg      # only those under pkg/
 ```
 
 It is listed as `@owner/name`. Bare names belong to Blood's own packages. If two repositories of one owner use the same package name, the first one registered keeps it and the indexer warns about the other.
@@ -50,7 +63,7 @@ It is listed as `@owner/name`. Bare names belong to Blood's own packages. If two
 | `index/readmes/<sha>.md` | READMEs by Git blob hash, so versions that share one store it once |
 | `index/state.json` | tags already read, and the commit each pointed to |
 
-`bun run index` reads only new tags. The `site` workflow runs it every hour and commits the result.
+`npm run index` reads only new tags. The `site` workflow runs it every hour and commits the result.
 
 - An indexed version is never rewritten. If a tag moves later, the indexer warns and keeps the original commit.
 - Each version has a digest of its files. When it equals the previous one, the version is shown as "same as before" and does not count as an update. Blood's own packages get a new version with every compiler release, changed or not.

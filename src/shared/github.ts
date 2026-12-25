@@ -1,4 +1,8 @@
-import type { PackageVersion } from "./types";
+import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { compareVersions } from "./semver.ts";
+import { unpack } from "./tar.ts";
+import type { PackageVersion } from "./types.ts";
 
 const API = "https://api.github.com";
 
@@ -9,9 +13,9 @@ let token: string | null | undefined;
 function auth(): string | null {
   if (token !== undefined) return token;
   token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || null;
-  if (!token && Bun.which("gh")) {
-    const gh = Bun.spawnSync(["gh", "auth", "token"], { stderr: "ignore" });
-    token = gh.success ? gh.stdout.toString().trim() || null : null;
+  if (!token) {
+    const gh = spawnSync("gh", ["auth", "token"], { encoding: "utf8", windowsHide: true });
+    token = gh.status === 0 ? gh.stdout.trim() || null : null;
   }
   return token;
 }
@@ -75,11 +79,8 @@ export async function upload(release: number, name: string, bytes: Uint8Array<Ar
 export async function tarball(repo: string, commit: string): Promise<Map<string, Uint8Array>> {
   const res = await fetch(`https://codeload.github.com/${repo}/tar.gz/${commit}`, { signal: AbortSignal.timeout(120_000) });
   if (!res.ok) throw new Error(`GitHub ${res.status} for the ${repo} tarball`);
-  const files = await new Bun.Archive(await res.bytes()).files();
-  const out = new Map<string, Uint8Array>();
   // Paths start with a "repo-commit/" folder.
-  for (const [name, file] of files) out.set(name.slice(name.indexOf("/") + 1), await file.bytes());
-  return out;
+  return new Map([...(await unpack(await res.bytes()))].map(([name, bytes]) => [name.slice(name.indexOf("/") + 1), bytes]));
 }
 
 export async function raw(repo: string, commit: string, path: string): Promise<Uint8Array> {
@@ -101,7 +102,7 @@ export async function tree(repo: string, ref: string): Promise<TreeEntry[]> {
 
 /** Git's own content address, used to verify what we download. */
 export const blobSha = (bytes: Uint8Array) =>
-  new Bun.CryptoHasher("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
+  createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
 
 const MANIFEST = "package.blood";
 
@@ -120,10 +121,10 @@ export function ownFiles(entries: TreeEntry[], path: string): TreeEntry[] {
 }
 
 export const digest = (files: TreeEntry[]) =>
-  new Bun.CryptoHasher("sha256").update(files.map((f) => `${f.mode} ${f.sha} ${f.path}\n`).join("")).digest("hex");
+  createHash("sha256").update(files.map((f) => `${f.mode} ${f.sha} ${f.path}\n`).join("")).digest("hex");
 
 /** Newest first. */
-export const byVersion = (a: { version: string }, b: { version: string }) => Bun.semver.order(b.version, a.version);
+export const byVersion = (a: { version: string }, b: { version: string }) => compareVersions(b.version, a.version);
 
 /** Newest stable version, or the newest pre-release if there is nothing else. */
 export const latest = (versions: PackageVersion[]): PackageVersion =>

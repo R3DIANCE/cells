@@ -7,12 +7,14 @@
     "moduleDetection": "force",
     "jsx": "react-jsx",
     "allowJs": true,
-    "types": ["bun", "react"],
+    "types": ["node", "react", "vite/client"],
 
     // Bundler mode
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
+    // Node runs the scripts by dropping their types, so nothing may need compiling.
+    "erasableSyntaxOnly": true,
     "noEmit": true,
 
     // Best practices

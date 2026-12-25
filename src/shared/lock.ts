@@ -1,4 +1,4 @@
-import type { Metrics, PackageRecord } from "./types";
+import type { Metrics, PackageRecord } from "./types.ts";
 
 export interface Locked { repo: string; path: string; tag: string | null }
 

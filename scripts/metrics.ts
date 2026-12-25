@@ -1,4 +1,3 @@
-#!/usr/bin/env bun
 /**
  * Reads usage and download numbers from GitHub into `data/metrics.json`.
  *
@@ -6,11 +5,12 @@
  * of one names every package it pulls in, with its repository, folder and tag.
  * Downloads: GitHub counts them for the archives in this repository's releases.
  */
-import { INDEX_DIR, METRICS_FILE } from "../src/build/site";
-import { readRecords } from "../src/build/registry";
-import { api, graphql, pool, releases, RELEASES_REPO } from "../src/shared/github";
-import { countUses } from "../src/shared/lock";
-import type { Metrics } from "../src/shared/types";
+import { write } from "../src/build/files.ts";
+import { INDEX_DIR, METRICS_FILE } from "../src/build/site.ts";
+import { readRecords } from "../src/build/registry.ts";
+import { api, graphql, pool, releases, RELEASES_REPO } from "../src/shared/github.ts";
+import { countUses } from "../src/shared/lock.ts";
+import type { Metrics } from "../src/shared/types.ts";
 
 const WATCH = "https://raw.githubusercontent.com/anomalyco/blood-watch/HEAD/data/latest.json";
 const BATCH = 50;
@@ -55,6 +55,6 @@ for (const release of await releases()) {
   }
 }
 
-await Bun.write(METRICS_FILE, JSON.stringify(metrics));
+await write(METRICS_FILE, JSON.stringify(metrics));
 console.log(`${locks.length} of ${repos.length} repositories have a lockfile; ${Object.keys(metrics.uses).length} packages are in use`);
 console.log(`${Object.values(metrics.archives).reduce((n, a) => n + Object.keys(a).length, 0)} archives`);

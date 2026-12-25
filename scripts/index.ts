@@ -1,18 +1,21 @@
-#!/usr/bin/env bun
 /**
  * Brings `index/` up to date with the Git tags of every repository in `index/sources.json`.
  *
- *   bun run index                      index new tags
- *   bun run index add owner/repo [dir] register a repository, then index it
+ *   npm run index                      index new tags
+ *   npm run index add owner/repo [dir] register a repository, then index it
+ *
+ * `bun run` works the same.
  */
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
-import { parseCatalog, summarize, type Catalog } from "../src/shared/catalog";
-import { api, blobSha, byVersion, digest, latest, ownFiles, pool, raw, tree, type TreeEntry } from "../src/shared/github";
-import { parseManifest } from "../src/shared/manifest";
-import type { PackageRecord, Source } from "../src/shared/types";
+import { jsonFiles, readJson, readText, write } from "../src/build/files.ts";
+import { parseCatalog, summarize, type Catalog } from "../src/shared/catalog.ts";
+import { api, blobSha, byVersion, digest, latest, ownFiles, pool, raw, tree, type TreeEntry } from "../src/shared/github.ts";
+import { parseManifest } from "../src/shared/manifest.ts";
+import { compareVersions } from "../src/shared/semver.ts";
+import type { PackageRecord, Source } from "../src/shared/types.ts";
 
-const DIR = path.resolve(process.env.CELLS_INDEX ?? path.join(import.meta.dir, "../index"));
+const DIR = path.resolve(process.env.CELLS_INDEX ?? path.join(import.meta.dirname, "../index"));
 const README_LIMIT = 512 * 1024;
 const VERSION = /^v?(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)$/;
 
@@ -20,9 +23,7 @@ type State = Record<string, Record<string, string>>;
 interface Tag { name: string; version: string; commit: string }
 
 const at = (...p: string[]) => path.join(DIR, ...p);
-const readJson = async <T>(file: string, fallback: T): Promise<T> =>
-  (await Bun.file(file).exists()) ? Bun.file(file).json() : fallback;
-const writeJson = (file: string, data: unknown) => Bun.write(file, `${JSON.stringify(data, null, 2)}\n`);
+const writeJson = (file: string, data: unknown) => write(file, `${JSON.stringify(data, null, 2)}\n`);
 const text = (bytes: Uint8Array) => new TextDecoder().decode(bytes);
 
 async function versionTags(repo: string): Promise<Tag[]> {
@@ -110,11 +111,11 @@ async function indexSource(source: Source, records: Map<string, PackageRecord>, 
         const bytes = await blob(repo, tag.commit, { ...readme, path: folder ? `${folder}/${readme.path}` : readme.path });
         readmeText = text(bytes);
         const stored = at("readmes", `${readme.sha}.md`);
-        if (!(await Bun.file(stored).exists())) await Bun.write(stored, bytes);
+        if ((await readText(stored)) === null) await write(stored, bytes);
       }
 
       const hash = digest(files);
-      const older = previous?.versions.find((v) => Bun.semver.order(v.version, tag.version) < 0);
+      const older = previous?.versions.find((v) => compareVersions(v.version, tag.version) < 0);
       const changed = older?.digest !== hash;
       if (changed) changedCount++;
       const versions = [
@@ -178,7 +179,7 @@ async function indexSource(source: Source, records: Map<string, PackageRecord>, 
   for (const record of records.values()) {
     if (record.source !== repo) continue;
     const last = record.versions[0]!.version;
-    record.removedIn = releasesInOrder.find((t) => Bun.semver.order(t.version, last) > 0)?.version ?? null;
+    record.removedIn = releasesInOrder.find((t) => compareVersions(t.version, last) > 0)?.version ?? null;
   }
 }
 
@@ -186,7 +187,7 @@ const sources = await readJson<Source[]>(at("sources.json"), []);
 const [command, repo, ...roots] = process.argv.slice(2);
 if (command === "add") {
   if (!repo || !/^[\w-]+\/[\w.-]+$/.test(repo)) {
-    console.error("usage: bun run index add owner/repo [folder...]");
+    console.error("usage: npm run index add owner/repo [folder...]");
     process.exit(1);
   }
   if (sources.some((s) => s.repo.toLowerCase() === repo.toLowerCase())) {
@@ -202,8 +203,8 @@ if (command === "add") {
 await Promise.all(["packages", "readmes"].map((d) => mkdir(at(d), { recursive: true })));
 const state = await readJson<State>(at("state.json"), {});
 const records = new Map<string, PackageRecord>();
-for (const file of new Bun.Glob("**/*.json").scanSync(at("packages"))) {
-  const record: PackageRecord = await Bun.file(at("packages", file)).json();
+for (const file of await jsonFiles(at("packages"))) {
+  const record = await readJson<PackageRecord>(at("packages", file), null!);
   records.set(record.id, record);
 }
 
