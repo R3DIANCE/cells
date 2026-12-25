@@ -15,6 +15,9 @@ export interface Page {
   body: string;
 }
 
+/** Shows Google Search Console who owns the site. Google reads it on the home page. */
+const GOOGLE = "z9pAI7_n-nUeZwmqYHJl0AWO0fFE_TfUCSQRhzc7lKY";
+
 /** Search results show about this much. */
 const LONGEST = 160;
 export const shorten = (text: string, most = LONGEST) => {
@@ -33,6 +36,7 @@ export function head(page: Page, site: string): string {
   return [
     `<meta name="description" content="${description}" />`,
     `<meta name="robots" content="${page.hidden ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1"}" />`,
+    page.path === "" && `<meta name="google-site-verification" content="${GOOGLE}" />`,
     url && `<link rel="canonical" href="${url}" />`,
     `<meta property="og:site_name" content="Cells" />`,
     `<meta property="og:type" content="website" />`,
