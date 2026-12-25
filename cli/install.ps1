@@ -52,7 +52,7 @@
     finally {
         Remove-Item $temp -Recurse -Force -ErrorAction SilentlyContinue
     }
-    Write-Host "Installed $version to $exe" -ForegroundColor Green
+    Write-Host "Installed cells $version to $exe" -ForegroundColor Green
 
     $has = { param($path) @($path -split ';' | ForEach-Object { [Environment]::ExpandEnvironmentVariables($_).Trim('"').TrimEnd('\') }) -contains $dir.TrimEnd('\') }
     if (-not $env:CELLS_NO_PATH) {

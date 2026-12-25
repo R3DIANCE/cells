@@ -56,11 +56,13 @@ pub fn run_attached(name: str, args: Vec<str>) -> u8 needs { std.sys.Env, std.sy
 }
 
 /// Runs `name` in `dir` (`""` for the current folder) and keeps what it prints.
+/// A program that runs longer than `timeout_ns` is ended; `0` waits for it.
 /// Git fails instead of asking for a password and ignores a repository named by the environment.
-pub fn run_captured(name: str, args: Vec<str>, dir: str = "") -> std.sys.Output needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.Log } fails { Failure } {
+pub fn run_captured(name: str, args: Vec<str>, dir: str = "", timeout_ns: u64 = 0) -> std.sys.Output needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.Log } fails { Failure } {
     let cmd = std.sys.command(locate_program(name)?)
     cmd.args = args.clone()
     cmd.cwd = dir.clone()
+    cmd.timeout_ns = timeout_ns
     if name == "git" { cmd.env = .Some(git_environment(std.sys.Env.vars())) }
     run_logged(cmd, describe_run(cmd.program, args))?
 }

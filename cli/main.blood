@@ -1,7 +1,7 @@
 /// `cells`: finds packages in the index and hands the work to `blood pkg`.
 namespace cells
 
-priv const VERSION: str = "0.1.0"
+pub const VERSION: str = "0.1.0"
 
 pub fn main() -> u8 {
     provide { std.sys.Host, std.os.Libc } { run_logging(std.os.args()) }
@@ -61,7 +61,8 @@ priv fn announce(c: Context, command: str) needs { std.sys.Stdio, std.Log } {
 }
 
 priv fn run_command(c: Context, command: Command) -> u8 needs { std.sys.Clock, std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Signals, std.sys.Stdio, std.os.Libc, std.Log } fails { Failure } {
-    match command {
+    let reminder = wants_reminder(command)
+    let code = match command {
         .Init(a) => init_project(a)?
         .Add(a) => {
             announce(c, "add")
@@ -79,6 +80,10 @@ priv fn run_command(c: Context, command: Command) -> u8 needs { std.sys.Clock, s
             announce(c, "update")
             update_packages(c, a)?
         }
+        .Upgrade(a) => {
+            announce(c, "upgrade")
+            upgrade_cells(c, a)?
+        }
         .Outdated(a) => {
             announce(c, "outdated")
             show_outdated(c, a)?
@@ -92,6 +97,21 @@ priv fn run_command(c: Context, command: Command) -> u8 needs { std.sys.Clock, s
         .Build(f) => forward("build", f)?
         .Check(f) => forward("check", f)?
         .Publish => check_publish(c)?
+    }
+    if reminder is .Some(offline) { remind(paint_for(2), offline) }
+    code
+}
+
+/// The commands that may go online anyway also look for a newer `cells`, unless told `--offline`.
+priv fn wants_reminder(command: Command) -> Option<bool> {
+    match command {
+        .Add(a) => .Some(a.offline)
+        .Install(a) => .Some(a.add.offline)
+        .Update(a) => .Some(a.offline)
+        .Outdated(a) => .Some(a.offline)
+        .Search(a) => .Some(a.offline)
+        .Info(a) => .Some(a.offline)
+        _ => .None
     }
 }
 

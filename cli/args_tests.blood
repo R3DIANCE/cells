@@ -60,6 +60,7 @@ test "commands and suggestions" {
     assert suggest("instal", command_names(), 1) == ["install"]
     assert suggest("serach", command_names(), 1) == ["search"]
     assert suggest("udpate", command_names(), 1) == ["update"]
+    assert read(["upgrade", "--check"])? is .Upgrade(_)
     assert suggest("zzzzzz", command_names(), 1).is_empty()
     assert unknown_command("ad\u{1b}[2Jd").why == "there is no command \"ad[2Jd\""
 }

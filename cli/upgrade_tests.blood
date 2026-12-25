@@ -1,0 +1,32 @@
+/// Tests for `cells upgrade`.
+namespace cells
+
+test "the newest stable tag wins" {
+    let id = "f3fc22cb0beab5bef698feaf274a7d472deb61af"
+    let listing = "$id\trefs/tags/cli-v0.9.0\n$id\trefs/tags/cli-v0.10.0\n$id\trefs/tags/cli-v1.0.0-rc.1\n$id\trefs/tags/cli-vx\n$id\trefs/tags/anomalyco/blood/v9.0.0\n"
+    assert newest_tag(listing) == .Some("0.10.0")
+    assert newest_tag("") == .None
+}
+
+test "each machine gets its own archive" {
+    assert archive_name(.Windows, "x86_64") == .Some("cells-windows-x86_64.zip")
+    assert archive_name(.Linux, "aarch64") == .Some("cells-linux-arm64.tar.gz")
+    assert archive_name(.MacOs, "arm64") == .Some("cells-macos-arm64.tar.gz")
+    assert archive_name(.MacOs, "x86_64") == .None && archive_name(.Linux, "riscv64") == .None
+}
+
+test "a checksum is found by the whole file name" {
+    let sum = "ABCDEF0123456789abcdef0123456789abcdef0123456789abcdef0123456789"
+    assert listed_checksum("$sum  cells.zip\n", "cells.zip") == .Some(std.text.ascii_lower_str(sum))
+    assert listed_checksum("$sum  other-cells.zip\n", "cells.zip") == .None
+    assert listed_checksum("abc  cells.zip\n", "cells.zip") == .None
+}
+
+test "what is said about versions" {
+    assert newer_text("0.1.0", "0.2.0", .Plain) == .Some("cells 0.2.0 is out, you have 0.1.0. Get it with: cells upgrade")
+    assert newer_text("0.2.0", "0.2.0", .Plain) == .None && newer_text("0.10.0", "0.9.0", .Plain) == .None
+    assert compiler_note("0.0.23", .None, "0.0.23", .Plain) == "latest"
+    assert compiler_note("0.0.22", .None, "0.0.23", .Plain).starts_with("0.0.23 is out: blood toolchain install")
+    assert compiler_note("0.0.22", .Some("0.0.22"), "0.0.23", .Plain).contains("toolchain use 0.0.23")
+    assert compiler_note("0.0.23", .Some("0.0.22"), "0.0.23", .Plain).starts_with("this project asks for 0.0.22")
+}

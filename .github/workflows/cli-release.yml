@@ -19,7 +19,7 @@ jobs:
           # The oldest images, so that the program starts on older systems too.
           - { target: linux-x86_64, os: ubuntu-22.04 }
           - { target: linux-arm64, os: ubuntu-22.04-arm }
-          - { target: macos-arm64, os: macos-14 }
+          - { target: macos-arm64, os: macos-15 }
     name: ${{ matrix.target }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
@@ -29,11 +29,19 @@ jobs:
         working-directory: cli
     steps:
       - uses: actions/checkout@v4
+      - name: Install Clang
+        if: runner.os == 'Linux'
+        run: |
+          # Blood needs 16 or newer, and Ubuntu 22.04 has 15.
+          curl -fsSL --retry 5 --retry-all-errors https://apt.llvm.org/llvm.sh -o "$RUNNER_TEMP/llvm.sh"
+          sudo bash "$RUNNER_TEMP/llvm.sh" 18
+          echo "BLOOD_CC=/usr/bin/clang-18" >> "$GITHUB_ENV"
+          echo "/usr/lib/llvm-18/bin" >> "$GITHUB_PATH"
       # Blood's own installers, from the tag they install. They check the archive against SHA256SUMS.txt.
       - name: Install Blood
         if: runner.os != 'Windows'
         run: |
-          curl -fsSL "https://raw.githubusercontent.com/anomalyco/blood/v$BLOOD/tools/install/install.sh" -o "$RUNNER_TEMP/install.sh"
+          curl -fsSL --retry 5 --retry-all-errors "https://raw.githubusercontent.com/anomalyco/blood/v$BLOOD/tools/install/install.sh" -o "$RUNNER_TEMP/install.sh"
           sh "$RUNNER_TEMP/install.sh" --version "$BLOOD"
           echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
       - name: Install Blood on Windows
@@ -51,9 +59,9 @@ jobs:
           exe=out/cells
           if [ "$RUNNER_OS" = Windows ]; then exe=out/cells.exe; fi
           blood build cells.main --release -o "$exe"
-          version=$("$exe" --version)
+          version=$("$exe" --version | tr -d '\r')
           echo "$version"
-          if [ "$GITHUB_REF_TYPE" = tag ]; then [ "$version" = "cells ${GITHUB_REF_NAME#cli-v}" ]; fi
+          if [ "$GITHUB_REF_TYPE" = tag ]; then [ "$version" = "${GITHUB_REF_NAME#cli-v}" ]; fi
       - name: Use it
         run: |
           export PATH="$PWD/out:$PATH"
@@ -81,7 +89,7 @@ jobs:
           mkdir dist
           # Blood's standard library and packages are part of the program, so their licenses go with it.
           for f in LICENSE THIRD-PARTY-NOTICES.md UNICODE-LICENSE.txt; do
-            curl -fsSL "https://raw.githubusercontent.com/anomalyco/blood/v$BLOOD/$f" -o "BLOOD-$f"
+            curl -fsSL --retry 5 --retry-all-errors "https://raw.githubusercontent.com/anomalyco/blood/v$BLOOD/$f" -o "BLOOD-$f"
           done
           for dir in built/*; do
             target=$(basename "$dir")
@@ -147,3 +155,28 @@ jobs:
           It needs Blood and Git. Commands and details: https://r3diance.github.io/cells/cli
           EOF
           gh release create "$GITHUB_REF_NAME" dist/* -R "$GITHUB_REPOSITORY" --verify-tag --latest --title "cells ${GITHUB_REF_NAME#cli-v}" --notes-file notes.md
+
+  # The published release, used the way people will use it.
+  verify:
+    needs: release
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: windows-x86_64.zip, os: windows-latest }
+          - { target: linux-x86_64.tar.gz, os: ubuntu-latest }
+          - { target: linux-arm64.tar.gz, os: ubuntu-24.04-arm }
+          - { target: macos-arm64.tar.gz, os: macos-latest }
+    name: upgrade (${{ matrix.target }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - run: |
+          curl -fsSL --retry 5 --retry-all-errors "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/cells-${{ matrix.target }}" -o "cells-${{ matrix.target }}"
+          if [ "$RUNNER_OS" = Windows ]; then unzip -q cells-*.zip; else tar xzf cells-*.tar.gz; fi
+          ./cells upgrade --force
+          [ "$(./cells --version | tr -d '\r')" = "${GITHUB_REF_NAME#cli-v}" ]
+          ./cells search csv

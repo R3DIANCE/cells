@@ -20,6 +20,8 @@ pub enum Command {
     /// Resolve dependencies again and rewrite package.lock
     @cli.Command(alias: "up")
     Update(Update)
+    /// Replace cells itself with the latest release, and compare versions
+    Upgrade(Upgrade)
     /// List dependencies with a newer version in the index
     Outdated(Outdated)
     /// Search the package index
@@ -99,6 +101,17 @@ pub struct Update {
     pub dry_run: bool
     @cli.Command(help: "Use only what is already on this machine")
     pub offline: bool
+}
+
+@derive(cli.Command, Eq, Show)
+pub struct Upgrade {
+    @cli.Command(help: "Only show which versions you have and which are out")
+    pub check: bool
+    @cli.Command(help: "Install the latest release again")
+    pub force: bool
+    /// Refused with a hint: `cells update` is the one for packages.
+    @cli.Command(positional: true, value_name: "PKG", hidden: true)
+    pub packages: Vec<str>
 }
 
 @derive(cli.Command, Copy, Eq, Show)

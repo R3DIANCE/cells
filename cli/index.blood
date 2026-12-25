@@ -46,7 +46,7 @@ pub fn open_index(offline: bool) -> Index needs { std.sys.Clock, std.sys.Env, st
     Index { dir: std.path.join(dir, "index") }
 }
 
-priv fn cache_folder() -> str needs { std.sys.Env } fails { Failure } {
+pub fn cache_folder() -> str needs { std.sys.Env } fails { Failure } {
     if std.sys.Env.var_non_empty("CELLS_CACHE_DIR") is .Some(dir) { return dir }
     if std.os.target() is .Windows {
         if std.sys.Env.var_non_empty("LOCALAPPDATA") is .Some(dir) { return std.path.join(dir, "cells") }
@@ -86,7 +86,7 @@ priv fn has_checkout(dir: str) -> bool needs { std.sys.Fs, std.Log } {
 }
 
 /// How long ago `stamp` was written. A time in the future counts as unknown.
-priv fn stamp_age(stamp: str) -> Option<i64> needs { std.sys.Clock, std.sys.Fs } {
+pub fn stamp_age(stamp: str) -> Option<i64> needs { std.sys.Clock, std.sys.Fs } {
     let written = try { std.sys.Fs.stat(stamp)?.modified.ns } catch { std.sys.IoError { .. } => return .None }
     let ns = std.sys.Clock.wall().ns - written
     if ns < 0 { .None } else { .Some(ns) }
@@ -148,7 +148,7 @@ priv fn write_stamp(path: str) needs { std.sys.Fs, std.Log } {
     }
 }
 
-priv fn drop_folder(path: str) needs { std.sys.Fs, std.Log } {
+pub fn drop_folder(path: str) needs { std.sys.Fs, std.Log } {
     try { std.sys.Fs.remove_tree(path)? } catch {
         std.sys.IoError { kind, .. } => std.Log.warn("could not remove $path: ${kind.message()}")
     }
