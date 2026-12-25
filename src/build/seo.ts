@@ -1,4 +1,4 @@
-import { packageTitle, TITLES } from "../shared/seo.ts";
+import { INSTALL, packageTitle, TITLES } from "../shared/seo.ts";
 import type { PackageDetail, PackageSummary } from "../shared/types.ts";
 import { escapeHtml } from "./readme.ts";
 
@@ -18,6 +18,9 @@ export interface Page {
 /** Shows Google Search Console who owns the site. Google reads it on the home page. */
 const GOOGLE = "z9pAI7_n-nUeZwmqYHJl0AWO0fFE_TfUCSQRhzc7lKY";
 
+/** What og.png shows. */
+const ALT = "Cells: packages for the Blood language, from their Git tags. blood pkg add csv";
+
 /** Search results show about this much. */
 const LONGEST = 160;
 export const shorten = (text: string, most = LONGEST) => {
@@ -28,11 +31,12 @@ export const shorten = (text: string, most = LONGEST) => {
 /** JSON inside a script element, where `<` could end it. */
 const jsonLd = (data: object) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
 
-/** Everything in `<head>` that search engines and link previews read, apart from the title. */
-export function head(page: Page, site: string): string {
+/** Everything in `<head>` that search engines and link previews read, apart from the title. `version` changes with
+ * the picture, because apps such as Discord keep showing the one they saw first at an address. */
+export function head(page: Page, site: string, version = ""): string {
   const [title, description] = [escapeHtml(page.title), escapeHtml(shorten(page.description))];
   const url = page.path === null ? null : escapeHtml(`${site}/${encodeURI(page.path)}`);
-  const image = escapeHtml(`${site}/og.png`);
+  const image = escapeHtml(`${site}/og.png${version && `?v=${version}`}`);
   return [
     `<meta name="description" content="${description}" />`,
     `<meta name="robots" content="${page.hidden ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1"}" />`,
@@ -48,11 +52,12 @@ export function head(page: Page, site: string): string {
     `<meta property="og:image:type" content="image/png" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="Cells: packages for the Blood language, and a command line to add them" />`,
+    `<meta property="og:image:alt" content="${ALT}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${title}" />`,
     `<meta name="twitter:description" content="${description}" />`,
     `<meta name="twitter:image" content="${image}" />`,
+    `<meta name="twitter:image:alt" content="${ALT}" />`,
     ...(page.data ?? []).map((d) => jsonLd({ "@context": "https://schema.org", ...d })),
   ].filter(Boolean).join("\n    ");
 }
@@ -83,7 +88,7 @@ export function mainPages(site: string, packages: PackageSummary[]): Record<"ind
           "query-input": "required name=search_term_string",
         },
       }],
-      body: `<h1>Cells: packages for Blood</h1><p>${packages.length} packages for the Blood language. Every version comes from a Git tag, and each one lists what it can access before you add it.</p><h2>Popular packages</h2>${list(site, popular.slice(0, 20))}`,
+      body: `<h1>Cells: packages for Blood</h1><p>${packages.length} packages for the Blood language. Every version comes from a Git tag, and each one lists what it can access before you add it.</p><h2>Install Blood</h2><p>In PowerShell. It also puts blood.exe on your PATH.</p><pre>${INSTALL}</pre><p>Then add a package:</p><pre>blood pkg add csv</pre><h2>Popular packages</h2>${list(site, popular.slice(0, 20))}`,
     },
     packages: {
       path: "packages", title: TITLES.packages,
@@ -106,10 +111,13 @@ export function packagePage(site: string, d: PackageDetail): Page {
   const path = `p/${r.id}`;
   const about = r.description.trim().replace(/[.\s]+$/, "");
   const access = v.caps === null ? "" : v.caps.length === 0 ? " Needs no access to files, network or anything else." : ` Can access ${v.caps.join(", ")}.`;
+  // Only Blood's own packages have a command short enough to leave room for what the package does.
+  const facts = `Blood package ${r.id} ${v.version}${r.license ? `, ${r.license}` : ""}.${r.official && !r.removedIn ? ` Add it with ${d.install.at(-1)}.` : ""}`;
+  const summary = shorten(about, Math.max(50, LONGEST - facts.length - 2));
   return {
     path, title: packageTitle(r.id), hidden: r.internal,
-    // The access comes last, so it is what gets cut from a long one.
-    description: `${about ? `${about}. ` : ""}Blood package ${r.id} ${v.version}${r.license ? `, ${r.license}` : ""}.${r.removedIn ? "" : ` Add it with ${d.install.at(-1)}.`}${access}`,
+    // A long summary is cut short, so that the name and the command still show.
+    description: `${summary && `${summary}${summary.endsWith("…") ? "" : "."} `}${facts}${access}`,
     data: [
       {
         "@type": "SoftwareSourceCode", name: r.id, description: r.description, url: `${site}/${encodeURI(path)}`,

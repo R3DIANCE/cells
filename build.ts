@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { copyFile, readFile } from "node:fs/promises";
 import path from "node:path";
 import { build } from "vite";
@@ -30,11 +31,12 @@ if (!template.includes(`name="base" content="${base}"`) || !template.includes("C
   throw new Error("src/index.html no longer has the tags this script fills in");
 }
 
+const image = createHash("sha256").update(await readFile(path.join(import.meta.dirname, "src/images/og.png"))).digest("hex").slice(0, 8);
 /** One HTML file per page, so each has its own title, description and a 200 status. */
 async function writePage(file: string, page: Page): Promise<void> {
   const html = template
     .replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHtml(page.title)}</title>`)
-    .replace(/<meta name="description"[^>]*>/, () => head(page, site))
+    .replace(/<meta name="description"[^>]*>/, () => head(page, site, image))
     .replace("</head>", () => `  <link rel="manifest" href="${base}/site.webmanifest" />\n    <link rel="apple-touch-icon" href="${base}/icon-180.png" />\n  </head>`)
     .replace("</body>", () => `  <noscript><main class="page prose">${page.body}</main></noscript>\n  </body>`);
   await write(path.join(outdir, file), html);

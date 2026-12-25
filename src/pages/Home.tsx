@@ -4,7 +4,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useIndex } from "@/lib/api";
 import { ago, plural } from "@/lib/format";
 import { to } from "@/lib/router";
-import { TITLES } from "@/shared/seo";
+import { INSTALL, TITLES } from "@/shared/seo";
 import { parseQuery, search } from "@/shared/search";
 
 const LISTS = ["popular", "downloads", "newest", "updated"] as const;
@@ -22,9 +22,6 @@ function Top({ sort }: { sort: List }) {
     </>
   );
 }
-
-/** Blood's own installer. It also puts blood.exe on PATH. */
-const INSTALL = "irm https://raw.githubusercontent.com/anomalyco/blood/HEAD/tools/install/install.ps1 | iex";
 
 /** How to get Blood and add a package, beside the logo. */
 function AddBox() {
