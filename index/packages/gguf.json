@@ -1,0 +1,107 @@
+{
+  "id": "gguf",
+  "name": "gguf",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/gguf",
+  "description": "GGUF model headers, metadata and tensor tables",
+  "category": "Data formats",
+  "license": "MIT",
+  "early": true,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "789f5c11207d336192e329b24260294283c55b1b078d52e5e715fd33c83db1da",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 5,
+      "bytes": 197693,
+      "readme": "498642f4ae8063313511d7b8a4eaaa2289fcb278"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "6750647ac544d0f62be73f4d969551a352f5f9ed67bcd8d2a4de8d07962a8d36",
+      "changed": false,
+      "caps": [],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 5,
+      "bytes": 110652,
+      "readme": "dcbaed8f5bc3bce62372e65803c8190147327810"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "6750647ac544d0f62be73f4d969551a352f5f9ed67bcd8d2a4de8d07962a8d36",
+      "changed": false,
+      "caps": [],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 5,
+      "bytes": 110652,
+      "readme": "dcbaed8f5bc3bce62372e65803c8190147327810"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "6750647ac544d0f62be73f4d969551a352f5f9ed67bcd8d2a4de8d07962a8d36",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 5,
+      "bytes": 110652,
+      "readme": "dcbaed8f5bc3bce62372e65803c8190147327810"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "2ee73ffc937e200f73bd25edefa5c94e095cd08a14b140328393667c2af10508",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 5,
+      "bytes": 110654,
+      "readme": "8eb030471f4906e585a345e65fcc88bc2ea36705"
+    }
+  ]
+}

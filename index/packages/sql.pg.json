@@ -1,0 +1,201 @@
+{
+  "id": "sql.pg",
+  "name": "sql.pg",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/sql/pg",
+  "description": "PostgreSQL sql.Db adapter, bounded connection pool, and Pg peer service over pkg/pg and pkg/pool (namespace sql.pg)",
+  "category": "Databases",
+  "license": "MIT",
+  "early": false,
+  "unaudited": true,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "5ccedcc3e564307535db44fb26206c6d9b0b2e94b3d9e3d4bdd176a0e503cc8f",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Random"
+      ],
+      "deps": [
+        {
+          "name": "sql"
+        },
+        {
+          "name": "pg"
+        },
+        {
+          "name": "pool"
+        },
+        {
+          "name": "tls"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 9,
+      "bytes": 264861,
+      "readme": "f332c68b7c14267d993ce42d3266e2e30db85e28"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "e9166ad5a416f3526dfa176bc79058f5fbffc928049af0048748624d6e050ad5",
+      "changed": false,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Random"
+      ],
+      "deps": [
+        {
+          "name": "sql"
+        },
+        {
+          "name": "pg"
+        },
+        {
+          "name": "pool"
+        },
+        {
+          "name": "tls"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 9,
+      "bytes": 247024,
+      "readme": "f9359c6a0b716a8edaa3caaf911c82c19bc9142f"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "e9166ad5a416f3526dfa176bc79058f5fbffc928049af0048748624d6e050ad5",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Random"
+      ],
+      "deps": [
+        {
+          "name": "sql"
+        },
+        {
+          "name": "pg"
+        },
+        {
+          "name": "pool"
+        },
+        {
+          "name": "tls"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 9,
+      "bytes": 247024,
+      "readme": "f9359c6a0b716a8edaa3caaf911c82c19bc9142f"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "516d3bcf99812fa4983d6de7b7eca3669f9e35924e18f7fba046dc6b514b495b",
+      "changed": false,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Random"
+      ],
+      "deps": [
+        {
+          "name": "sql"
+        },
+        {
+          "name": "pg"
+        },
+        {
+          "name": "pool"
+        },
+        {
+          "name": "tls"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 9,
+      "bytes": 245870,
+      "readme": "f9359c6a0b716a8edaa3caaf911c82c19bc9142f"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "516d3bcf99812fa4983d6de7b7eca3669f9e35924e18f7fba046dc6b514b495b",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Random"
+      ],
+      "deps": [
+        {
+          "name": "sql"
+        },
+        {
+          "name": "pg"
+        },
+        {
+          "name": "pool"
+        },
+        {
+          "name": "tls"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 9,
+      "bytes": 245870,
+      "readme": "f9359c6a0b716a8edaa3caaf911c82c19bc9142f"
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "id": "http.tls",
+  "name": "http.tls",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/http/tls",
+  "description": "HTTPS for http clients",
+  "category": "Networking",
+  "license": "MIT",
+  "early": false,
+  "unaudited": true,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "5113194bda85ad32e22c9de8fa3a27829c763caa200b1a2de8600a2d5f5eaddf",
+      "changed": false,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler"
+      ],
+      "deps": [
+        {
+          "name": "http"
+        },
+        {
+          "name": "tls"
+        },
+        {
+          "name": "tls.io"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 8,
+      "bytes": 308251,
+      "readme": "0cd63cb0d2cffba497cba9b93f64e41afe1f707a"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "5113194bda85ad32e22c9de8fa3a27829c763caa200b1a2de8600a2d5f5eaddf",
+      "changed": false,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler"
+      ],
+      "deps": [
+        {
+          "name": "http"
+        },
+        {
+          "name": "tls"
+        },
+        {
+          "name": "tls.io"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 8,
+      "bytes": 308251,
+      "readme": "0cd63cb0d2cffba497cba9b93f64e41afe1f707a"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "5113194bda85ad32e22c9de8fa3a27829c763caa200b1a2de8600a2d5f5eaddf",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler"
+      ],
+      "deps": [
+        {
+          "name": "http"
+        },
+        {
+          "name": "tls"
+        },
+        {
+          "name": "tls.io"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 8,
+      "bytes": 308251,
+      "readme": "0cd63cb0d2cffba497cba9b93f64e41afe1f707a"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "1c9fecce3ec5e0426d66f3cc6e0e71ae12cc3a5526f2e1e7c19d20b89b7e5b0d",
+      "changed": false,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler"
+      ],
+      "deps": [
+        {
+          "name": "http"
+        },
+        {
+          "name": "tls"
+        },
+        {
+          "name": "tls.io"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 8,
+      "bytes": 307751,
+      "readme": "0cd63cb0d2cffba497cba9b93f64e41afe1f707a"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "1c9fecce3ec5e0426d66f3cc6e0e71ae12cc3a5526f2e1e7c19d20b89b7e5b0d",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler"
+      ],
+      "deps": [
+        {
+          "name": "http"
+        },
+        {
+          "name": "tls"
+        },
+        {
+          "name": "tls.io"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 8,
+      "bytes": 307751,
+      "readme": "0cd63cb0d2cffba497cba9b93f64e41afe1f707a"
+    }
+  ]
+}

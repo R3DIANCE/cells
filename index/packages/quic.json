@@ -1,0 +1,116 @@
+{
+  "id": "quic",
+  "name": "quic",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/quic",
+  "description": "QUIC through ngtcp2 and OpenSSL",
+  "category": "Networking",
+  "license": "MIT",
+  "early": true,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "be42579913b70d8d7d2a62b83ddfb0956b44b5e7a5afa8aebf2d9af49316ab6c",
+      "changed": false,
+      "caps": [
+        "Net",
+        "Clock",
+        "Fs"
+      ],
+      "deps": [
+        {
+          "name": "tls"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 13,
+      "bytes": 309938,
+      "readme": "a7898664df1350a6c926b7186749fafefec4d3bd"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "be42579913b70d8d7d2a62b83ddfb0956b44b5e7a5afa8aebf2d9af49316ab6c",
+      "changed": true,
+      "caps": [
+        "Net",
+        "Clock",
+        "Fs"
+      ],
+      "deps": [
+        {
+          "name": "tls"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 13,
+      "bytes": 309938,
+      "readme": "a7898664df1350a6c926b7186749fafefec4d3bd"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "6f2bcdd61067a4521831c8b7954821ef522fcf4117097b62bb1db3175a14e670",
+      "changed": true,
+      "caps": [
+        "Net",
+        "Clock"
+      ],
+      "deps": [],
+      "testDeps": [],
+      "ffi": true,
+      "files": 13,
+      "bytes": 304851,
+      "readme": "8d11f6744b70a8703e86744184bd12ad83826cc6"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "50c1113a9a153b3b5125b99fc49b2466b350cc40490a619773df4a910b57dd44",
+      "changed": true,
+      "caps": [
+        "Net",
+        "Clock"
+      ],
+      "deps": [],
+      "testDeps": [],
+      "ffi": true,
+      "files": 13,
+      "bytes": 295262,
+      "readme": "8d11f6744b70a8703e86744184bd12ad83826cc6"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "11ad0162e152f579b208158aa6b69805f4ac0e365c37d4b944b08fbcc03999de",
+      "changed": true,
+      "caps": [
+        "Net",
+        "Clock"
+      ],
+      "deps": [],
+      "testDeps": [],
+      "ffi": true,
+      "files": 13,
+      "bytes": 295268,
+      "readme": "d97b1430fd1f611a70dcbf411d1a8a6c7d571dd6"
+    }
+  ]
+}

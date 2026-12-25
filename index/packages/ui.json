@@ -1,0 +1,206 @@
+{
+  "id": "ui",
+  "name": "ui",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/ui",
+  "description": "native windows on macOS, Linux and Windows, plus iOS, Android and the web",
+  "category": "Interfaces",
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "91b0e3374fd086ea4c3249a2c015d7010131a0aead645176aac1d832a46407ed",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "abi"
+        },
+        {
+          "name": "ui.authority"
+        },
+        {
+          "name": "ui.doc"
+        },
+        {
+          "name": "ui.handoff"
+        },
+        {
+          "name": "ui.render_plan"
+        },
+        {
+          "name": "ui.tokens"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": true,
+      "files": 258,
+      "bytes": 9581605,
+      "readme": "5ea87ba562012f0572649ba36ffb415b05969191"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "dee44c856634a80de7622212dc218f6526b56ca11e95363bb851d68df58da0c9",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "abi"
+        },
+        {
+          "name": "ui.authority"
+        },
+        {
+          "name": "ui.doc"
+        },
+        {
+          "name": "ui.handoff"
+        },
+        {
+          "name": "ui.render_plan"
+        },
+        {
+          "name": "ui.tokens"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": true,
+      "files": 249,
+      "bytes": 8797549,
+      "readme": "40e52f78d848ee5a8603880eca9af7631febe464"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "16d72335fb3a5cf46aec829cbe94e79cc633423cb70fbda604c9075e7906ff1b",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "abi"
+        },
+        {
+          "name": "ui.authority"
+        },
+        {
+          "name": "ui.doc"
+        },
+        {
+          "name": "ui.handoff"
+        },
+        {
+          "name": "ui.render_plan"
+        },
+        {
+          "name": "ui.tokens"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": true,
+      "files": 249,
+      "bytes": 8753788,
+      "readme": "40e52f78d848ee5a8603880eca9af7631febe464"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "11c39f23528b6c34f112e9137df03f7d153dc81b63b8ba4757d4488e35b90fd5",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "abi"
+        },
+        {
+          "name": "ui.authority"
+        },
+        {
+          "name": "ui.doc"
+        },
+        {
+          "name": "ui.handoff"
+        },
+        {
+          "name": "ui.render_plan"
+        },
+        {
+          "name": "ui.tokens"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": true,
+      "files": 232,
+      "bytes": 7896750,
+      "readme": "b2a0712eb3200192dc623df05580b3a89dc6bbbc"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "e14636714abdc2487dbf4380547249ac5c262c90a6f3a1a1ef045b6a4563a538",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "abi"
+        },
+        {
+          "name": "ui.authority"
+        },
+        {
+          "name": "ui.doc"
+        },
+        {
+          "name": "ui.handoff"
+        },
+        {
+          "name": "ui.render_plan"
+        },
+        {
+          "name": "ui.tokens"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": true,
+      "files": 232,
+      "bytes": 7827535,
+      "readme": "e8bac11839f43359f0264676a1d3bc2bfd2f8163"
+    }
+  ]
+}

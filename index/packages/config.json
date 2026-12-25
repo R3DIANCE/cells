@@ -1,0 +1,126 @@
+{
+  "id": "config",
+  "name": "config",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/config",
+  "description": "settings merged from .env and TOML, with secrets kept out of errors",
+  "category": "Data formats",
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "adb973dcece8cdeb4e973ef0033bd28b16d9b48e49c5fa0dc9b01544ffe03c5d",
+      "changed": true,
+      "caps": [
+        "Env",
+        "Fs"
+      ],
+      "deps": [
+        {
+          "name": "toml"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 14,
+      "bytes": 395569,
+      "readme": "ba26e73430f35ed51b967ee02a020799a048cbc7"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "a1baf04c5dd4b7a046ba64c6f26742b179b5e6b5964d36fadc14f92079dbde07",
+      "changed": false,
+      "caps": [
+        "Env",
+        "Fs"
+      ],
+      "deps": [
+        {
+          "name": "toml"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 14,
+      "bytes": 195770,
+      "readme": "ba26e73430f35ed51b967ee02a020799a048cbc7"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "a1baf04c5dd4b7a046ba64c6f26742b179b5e6b5964d36fadc14f92079dbde07",
+      "changed": true,
+      "caps": [
+        "Env",
+        "Fs"
+      ],
+      "deps": [
+        {
+          "name": "toml"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 14,
+      "bytes": 195770,
+      "readme": "ba26e73430f35ed51b967ee02a020799a048cbc7"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "98a9fc3dc7ddac3a210d776722353676d0fc6832ba857d9fe25c6315845b84ad",
+      "changed": false,
+      "caps": [
+        "Env",
+        "Fs"
+      ],
+      "deps": [
+        {
+          "name": "toml"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 14,
+      "bytes": 193924,
+      "readme": "ba26e73430f35ed51b967ee02a020799a048cbc7"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "98a9fc3dc7ddac3a210d776722353676d0fc6832ba857d9fe25c6315845b84ad",
+      "changed": true,
+      "caps": [
+        "Env",
+        "Fs"
+      ],
+      "deps": [
+        {
+          "name": "toml"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 14,
+      "bytes": 193924,
+      "readme": "ba26e73430f35ed51b967ee02a020799a048cbc7"
+    }
+  ]
+}

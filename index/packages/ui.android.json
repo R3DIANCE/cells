@@ -1,0 +1,126 @@
+{
+  "id": "ui.android",
+  "name": "ui.android",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/ui/android",
+  "description": "the Android and browser hosts",
+  "category": "Interfaces",
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "cccf9b2f35baa1d16d94249da79ee25b17b31cd132695f3bd67ddf2f2012c06d",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "ui"
+        },
+        {
+          "name": "ui.tokens"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 41,
+      "bytes": 993663,
+      "readme": "8e9d27e1ecfb9fa0d5b1b44a65936a987992924d"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "e527ea6e884606cb5a98d6ea6e7b28575f7c18c867e82c03942b3eaee2e7f2bc",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "ui"
+        },
+        {
+          "name": "ui.tokens"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 34,
+      "bytes": 866875,
+      "readme": "6bc5b06621fa9b49d9812d4eddd83854cfecc3c8"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "3732cfc9fccc27dd8be1adae1c3cd16bd22bc5452ecb4401920e46f0897e6454",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "ui"
+        },
+        {
+          "name": "ui.tokens"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 28,
+      "bytes": 797423,
+      "readme": "0dbc4203161e02ad67d79af28a1d227be00911fd"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "7a15c9cb78ed9b887b79b78464d5875f5c481a8abd56cb8b4b60e065c19f107e",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "ui"
+        },
+        {
+          "name": "ui.tokens"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 25,
+      "bytes": 540509,
+      "readme": "94dc0476772dba1e5997dc83a2454b93df788371"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "b747dd3fb8614214d99b58a7ef6d08fbde0e6d08e3fc6647537776e59f81916c",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "ui"
+        },
+        {
+          "name": "ui.tokens"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 25,
+      "bytes": 532605,
+      "readme": "ac2a641158ab0b5827c7fb3c7a465821860659a8"
+    }
+  ]
+}

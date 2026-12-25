@@ -1,0 +1,111 @@
+{
+  "id": "materials",
+  "name": "materials",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/materials",
+  "description": "twenty OpenPBR materials and procedural surfaces",
+  "category": "Graphics, audio and time",
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "dfb80dd6698023f085231dd078d42a0274cc0f10de6f0733c3deedc784a709e0",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "noise"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 8,
+      "bytes": 62500,
+      "readme": "5713d7c6d2d80da5f078464cdc4aae9b9b7c6020"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "863e2b7fb315104c57a52a4a7be0ec20414b3dd2ea832f0c2e91b0701d3b28a9",
+      "changed": false,
+      "caps": [],
+      "deps": [
+        {
+          "name": "noise"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 8,
+      "bytes": 61372,
+      "readme": "652544f0ba1eeb40b88d28183da67405ea174370"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "863e2b7fb315104c57a52a4a7be0ec20414b3dd2ea832f0c2e91b0701d3b28a9",
+      "changed": false,
+      "caps": [],
+      "deps": [
+        {
+          "name": "noise"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 8,
+      "bytes": 61372,
+      "readme": "652544f0ba1eeb40b88d28183da67405ea174370"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "863e2b7fb315104c57a52a4a7be0ec20414b3dd2ea832f0c2e91b0701d3b28a9",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "noise"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 8,
+      "bytes": 61372,
+      "readme": "652544f0ba1eeb40b88d28183da67405ea174370"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "46f1fdba975ad72cb6d10693c2b2ad9dced731bf9a6268248d5d6b416ced668f",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "noise"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 8,
+      "bytes": 61374,
+      "readme": "439d3c2b7db8035a664c91fbc620542bde689617"
+    }
+  ]
+}

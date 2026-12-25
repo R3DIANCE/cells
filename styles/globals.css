@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: "OpenMono Kinky", ui-monospace, Menlo, Consolas, monospace;
+  --font-mono: var(--font-sans);
+  --font-head: "OpenMono Cond", "OpenMono Kinky", ui-monospace, monospace;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+}
+
+/* One dark theme, as on blood-lang.org. */
+:root {
+  color-scheme: dark;
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+  --popover: #131211;
+  --popover-foreground: #e6e6e6;
+  --primary: #dc1f3a;
+  --primary-foreground: #0a0a0a;
+  --secondary: #131211;
+  --secondary-foreground: #e6e6e6;
+  --muted: #131211;
+  --muted-foreground: #a2a2a2;
+  --faint: #898989;
+  --accent: #211f1d;
+  --accent-foreground: #ffffff;
+  --destructive: #ff4258;
+  --warning: #ff4258;
+  --border: #2a2826;
+  --input: #343230;
+  --ring: #dc1f3a;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}

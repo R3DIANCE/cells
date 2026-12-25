@@ -1,0 +1,166 @@
+{
+  "id": "tui",
+  "name": "tui",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/tui",
+  "description": "full-screen and inline terminal apps",
+  "category": "Interfaces",
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "0c219793478187496d6eb3e72e4fced44003340ae2ee968bd3f8152d72cf40af",
+      "changed": true,
+      "caps": [
+        "Env"
+      ],
+      "deps": [
+        {
+          "name": "terminal"
+        },
+        {
+          "name": "ui.tokens"
+        },
+        {
+          "name": "ui.doc"
+        },
+        {
+          "name": "fuzzy"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 46,
+      "bytes": 1159940,
+      "readme": "ba0dcc0ce204e935a85947a698fbd5ef3b933fd1"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "3ca211c11ecc12dcdf114c8e724667ab073e4178767f618dbbece301aeee84b9",
+      "changed": false,
+      "caps": [
+        "Env"
+      ],
+      "deps": [
+        {
+          "name": "terminal"
+        },
+        {
+          "name": "ui.tokens"
+        },
+        {
+          "name": "ui.doc"
+        },
+        {
+          "name": "fuzzy"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 45,
+      "bytes": 1147122,
+      "readme": "8a578f740f0e4b74fd3af73c38da2fbf5b4a27be"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "3ca211c11ecc12dcdf114c8e724667ab073e4178767f618dbbece301aeee84b9",
+      "changed": true,
+      "caps": [
+        "Env"
+      ],
+      "deps": [
+        {
+          "name": "terminal"
+        },
+        {
+          "name": "ui.tokens"
+        },
+        {
+          "name": "ui.doc"
+        },
+        {
+          "name": "fuzzy"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 45,
+      "bytes": 1147122,
+      "readme": "8a578f740f0e4b74fd3af73c38da2fbf5b4a27be"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "578f90aab8baf15f66405633f604ec0cc13616b4e11a92acf078a58013979f52",
+      "changed": true,
+      "caps": [
+        "Env"
+      ],
+      "deps": [
+        {
+          "name": "terminal"
+        },
+        {
+          "name": "ui.tokens"
+        },
+        {
+          "name": "ui.doc"
+        },
+        {
+          "name": "fuzzy"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 45,
+      "bytes": 1131805,
+      "readme": "c4f70642a7cabb864d5942fea189fdfdd347f980"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "0bb14059d2f4eee0e1b6dc91b597e40700afe599f8a74f3da4d0f8a41d8aaafa",
+      "changed": true,
+      "caps": [
+        "Env"
+      ],
+      "deps": [
+        {
+          "name": "terminal"
+        },
+        {
+          "name": "ui.tokens"
+        },
+        {
+          "name": "ui.doc"
+        },
+        {
+          "name": "fuzzy"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 45,
+      "bytes": 1131807,
+      "readme": "039469ff40a46dfb2ce85c76c95cc9d44e65df18"
+    }
+  ]
+}

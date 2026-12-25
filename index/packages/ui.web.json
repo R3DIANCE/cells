@@ -1,0 +1,129 @@
+{
+  "id": "ui.web",
+  "name": "ui.web",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/ui/web",
+  "description": "Reusable browser host adapter for ui.App: zero-import, growable 12-plane frame snapshot, accessibility projection, portal placement, and input/edit bridge",
+  "category": "Interfaces",
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "e4cb27080a2cf0699b2e94573ef0c94bd841dc771cfc68cd04fd8f5f472252b2",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "ui"
+        },
+        {
+          "name": "ui.authority"
+        },
+        {
+          "name": "abi"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 12,
+      "bytes": 750019,
+      "readme": "7f66322f19da6a63097616312c53f397437f9401"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "799004c6338ef5aa8b73e8f3eb6c032121b4bfbac0fdb6c4604af86105d0de51",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "ui"
+        },
+        {
+          "name": "abi"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 12,
+      "bytes": 601169,
+      "readme": "7f66322f19da6a63097616312c53f397437f9401"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "5b86b5fdf230101608053fe120455f8741c05a458bdb4b0442e0d748aece1d4b",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "ui"
+        },
+        {
+          "name": "abi"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 12,
+      "bytes": 585119,
+      "readme": "7f66322f19da6a63097616312c53f397437f9401"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "a1e2dabe50f72517b5cabf4c1330f7ca599a662a35bc24aad50b41c869b889d4",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "ui"
+        },
+        {
+          "name": "abi"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 12,
+      "bytes": 581785,
+      "readme": "7f66322f19da6a63097616312c53f397437f9401"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "b7346c215786d4ed6326f32a7f7b9f8921c6ccfd579837a8ae5d50e99931eaa6",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "ui"
+        },
+        {
+          "name": "abi"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 12,
+      "bytes": 576977,
+      "readme": "cb6351f43ea33aebfa0db1d7d1ec7dcf5eab8ff7"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "binfmt",
+  "name": "binfmt",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/binfmt",
+  "description": "ELF, Mach-O, PE, archives and DWARF line tables",
+  "category": "Systems and testing",
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "00309b090171af16cbdcb9b3d1f003a34d142711439b8265ace2476e08aff011",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 17,
+      "bytes": 668393,
+      "readme": "036d72aeec9bff272f62183507083a9799cb44dd"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "12f8be43f0f163c119148a007d28a5e71c3aa35b044cd4e938e04096a8fd001c",
+      "changed": false,
+      "caps": [],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 17,
+      "bytes": 664008,
+      "readme": "036d72aeec9bff272f62183507083a9799cb44dd"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "12f8be43f0f163c119148a007d28a5e71c3aa35b044cd4e938e04096a8fd001c",
+      "changed": false,
+      "caps": [],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 17,
+      "bytes": 664008,
+      "readme": "036d72aeec9bff272f62183507083a9799cb44dd"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "12f8be43f0f163c119148a007d28a5e71c3aa35b044cd4e938e04096a8fd001c",
+      "changed": false,
+      "caps": [],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 17,
+      "bytes": 664008,
+      "readme": "036d72aeec9bff272f62183507083a9799cb44dd"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "12f8be43f0f163c119148a007d28a5e71c3aa35b044cd4e938e04096a8fd001c",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 17,
+      "bytes": 664008,
+      "readme": "036d72aeec9bff272f62183507083a9799cb44dd"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "id": "terminal",
+  "name": "terminal",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/terminal",
+  "description": "terminal screens, input decoding and drawing, under tui",
+  "category": "Interfaces",
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "162640724edbae8da1e9371e6e1560414439eef3f39a1e7cde9bc539366cc81c",
+      "changed": true,
+      "caps": [
+        "Env"
+      ],
+      "deps": [
+        {
+          "name": "ansi"
+        },
+        {
+          "name": "ui.tokens"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 49,
+      "bytes": 1481992,
+      "readme": "a580122fdd3eee68595098914c4be57a0ed3fc3a"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "6e6422215b18294e641f8292e59b83e6a7f36089fef829d9c4ccc15e2c00c4fd",
+      "changed": false,
+      "caps": [
+        "Env"
+      ],
+      "deps": [
+        {
+          "name": "ansi"
+        },
+        {
+          "name": "ui.tokens"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 50,
+      "bytes": 1488841,
+      "readme": "a580122fdd3eee68595098914c4be57a0ed3fc3a"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "6e6422215b18294e641f8292e59b83e6a7f36089fef829d9c4ccc15e2c00c4fd",
+      "changed": true,
+      "caps": [
+        "Env"
+      ],
+      "deps": [
+        {
+          "name": "ansi"
+        },
+        {
+          "name": "ui.tokens"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 50,
+      "bytes": 1488841,
+      "readme": "a580122fdd3eee68595098914c4be57a0ed3fc3a"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "98c0b3eebb39e44dc7b7a4fda780bc285897b34b6a94e373089f7fc70d9fc6a9",
+      "changed": true,
+      "caps": [
+        "Env"
+      ],
+      "deps": [
+        {
+          "name": "ansi"
+        },
+        {
+          "name": "ui.tokens"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 50,
+      "bytes": 1452694,
+      "readme": "a580122fdd3eee68595098914c4be57a0ed3fc3a"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "d2a4454228532b11c5954e2dede138f592fea21be8e7e9e4894abd5396138494",
+      "changed": true,
+      "caps": [
+        "Env"
+      ],
+      "deps": [
+        {
+          "name": "ansi"
+        },
+        {
+          "name": "ui.tokens"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 50,
+      "bytes": 1452696,
+      "readme": "5d456cab213725e915f7e63c470d621f1a75fa19"
+    }
+  ]
+}

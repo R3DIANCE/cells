@@ -1,0 +1,146 @@
+{
+  "id": "sql.sqlite",
+  "name": "sql.sqlite",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/sql/sqlite",
+  "description": "SQLite sql.Db adapter and pooled layers over pkg/bsqlite (namespace sql.sqlite)",
+  "category": "Databases",
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "7adb89d5d79ca0d5a9653be670546bd64abaeb0b5575966609c02b48a7517242",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Stdio"
+      ],
+      "deps": [
+        {
+          "name": "sql"
+        },
+        {
+          "name": "bsqlite"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 11,
+      "bytes": 327730,
+      "readme": "bf221212f0d17e23e34d2fee794f0843518ddb15"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "4c5cc0a3bc22c6d0f4cb8a2ce9025264a92b20b7e5c85a54120204ecabdfffef",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Stdio"
+      ],
+      "deps": [
+        {
+          "name": "sql"
+        },
+        {
+          "name": "bsqlite"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 10,
+      "bytes": 271781,
+      "readme": "94261b130e3fa3a2013c5e3ae547b38c78dc54cc"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "a08f483d6052c6b1daffec163cdfe2f24db6437abbba08399f095fa15cef229a",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Stdio"
+      ],
+      "deps": [
+        {
+          "name": "sql"
+        },
+        {
+          "name": "bsqlite"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 9,
+      "bytes": 233084,
+      "readme": "e5b9dabdd80756c0d701a3e23dd162fef06e6d10"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "ba3db7976a7656ac6e756988911142c1c096a6fe0113b4bb6a0209df898796ce",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Stdio"
+      ],
+      "deps": [
+        {
+          "name": "sql"
+        },
+        {
+          "name": "bsqlite"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 9,
+      "bytes": 212757,
+      "readme": "01dfea44625036862948b47a7dee294ef6d200fd"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "f0eb01230952cb691e0847d0c129cb9cfa6351e04c75c76b3ffe4e5893274114",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Stdio"
+      ],
+      "deps": [
+        {
+          "name": "sql"
+        },
+        {
+          "name": "bsqlite"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 8,
+      "bytes": 200113,
+      "readme": "d8ac0092b1bbe953671ee8770897f7d6e94dc842"
+    }
+  ]
+}

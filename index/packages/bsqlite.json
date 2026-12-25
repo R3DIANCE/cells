@@ -1,0 +1,131 @@
+{
+  "id": "bsqlite",
+  "name": "bsqlite",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/bsqlite",
+  "description": "reads and writes SQLite 3 files, also from C and WebAssembly",
+  "category": "Databases",
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "787d287fc84aeb17e253038d164ffc43a58dca57d0455f1d85982a05cce5261f",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Stdio"
+      ],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 276,
+      "bytes": 11254139,
+      "readme": "4221360cd8c96637a406c02ef927b61755d5fa30"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "20a290966b627999dcb1a64d20865ab24ec28cc07763134db51a8ca3624db1b9",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Stdio"
+      ],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 274,
+      "bytes": 10902950,
+      "readme": "88360444d09a1ce157e7f99a844fcce93e98ff4d"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "253b851fe9a6e0dabee72fff56b686d379bb909ab883105237f3f119e18d1fdd",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Stdio"
+      ],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 273,
+      "bytes": 10792072,
+      "readme": "a04af83935c6af8537bab40eb46cda19d5f4a294"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "c8066839a2885795f5bebfffb297d6338cbcc92f87b1ed56d9143ad6fb7e37a1",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Stdio"
+      ],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 263,
+      "bytes": 9741352,
+      "readme": "d053fd1ec931a3af14dd3060fd6afb0ee0da8aa8"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "d871dfa3925ff8e0f692fc1570dbd457ae1f95128320e19486249d4fce5d3ca3",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Stdio"
+      ],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 263,
+      "bytes": 9740215,
+      "readme": "d053fd1ec931a3af14dd3060fd6afb0ee0da8aa8"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "id": "log",
+  "name": "log",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/log",
+  "description": "where std.Log output goes: stderr, files or memory",
+  "category": "Systems and testing",
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "ec399c04841e5059ddd8b2bc8f9be64c38e169054dac3f66784067f7d3e3d489",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Env",
+        "Fs",
+        "Stdio"
+      ],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 11,
+      "bytes": 237489,
+      "readme": "f2b9345ac1cc2d96e5d1ad30958d44851385c766"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "0092c5b5fa2b256662a1044d7756bddb74398b1a0f48c387236fb7cc3b6ea8c5",
+      "changed": false,
+      "caps": [
+        "Clock",
+        "Env",
+        "Fs",
+        "Stdio"
+      ],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 11,
+      "bytes": 237790,
+      "readme": "f2b9345ac1cc2d96e5d1ad30958d44851385c766"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "0092c5b5fa2b256662a1044d7756bddb74398b1a0f48c387236fb7cc3b6ea8c5",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Env",
+        "Fs",
+        "Stdio"
+      ],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 11,
+      "bytes": 237790,
+      "readme": "f2b9345ac1cc2d96e5d1ad30958d44851385c766"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "09202765b88bd0b800267483ea843bf03661d2f79d4e18ebde3d62806820b5e4",
+      "changed": false,
+      "caps": [
+        "Clock",
+        "Env",
+        "Fs",
+        "Stdio"
+      ],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 11,
+      "bytes": 228982,
+      "readme": "e3c1d319eaddf8b6e7de20fc0e269b7b30d63640"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "09202765b88bd0b800267483ea843bf03661d2f79d4e18ebde3d62806820b5e4",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Env",
+        "Fs",
+        "Stdio"
+      ],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 11,
+      "bytes": 228982,
+      "readme": "e3c1d319eaddf8b6e7de20fc0e269b7b30d63640"
+    }
+  ]
+}

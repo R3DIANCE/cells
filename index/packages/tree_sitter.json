@@ -1,0 +1,101 @@
+{
+  "id": "tree_sitter",
+  "name": "tree_sitter",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/tree_sitter",
+  "description": "runs Tree-sitter grammars, with incremental edits",
+  "category": "Text and search",
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "04530ce132e8145cdd073bc51dc1d5228dc732498379aafbd1bcf7112c072c9c",
+      "changed": true,
+      "caps": [
+        "Random"
+      ],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 12,
+      "bytes": 655754,
+      "readme": "6283d88c1354b511964089d4ad3ef6caf6b22b07"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "e76a8e14c148a41cc560c0f073e7b922e2b656430a039b38f23a12f564371ec8",
+      "changed": true,
+      "caps": [
+        "Random"
+      ],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 12,
+      "bytes": 648140,
+      "readme": "9da0ca669cc3468c46b984ad20ae2bfdf886544a"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "413ed52445e6d13e2925460a81afb4417857c4a5ad3ddb86db88b31dd73564c2",
+      "changed": true,
+      "caps": [
+        "Random"
+      ],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 12,
+      "bytes": 668326,
+      "readme": "9da0ca669cc3468c46b984ad20ae2bfdf886544a"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "865dd91c0d4469c4b4e5f76d8d5e6d715ee82d51e5903a10a0e968a6ee9159ed",
+      "changed": true,
+      "caps": [
+        "Random"
+      ],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 12,
+      "bytes": 670741,
+      "readme": "9da0ca669cc3468c46b984ad20ae2bfdf886544a"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "f4b363976b0faa0cf1e638156c9dedb3298f64c2ab99ceb158a79e9b251f57b4",
+      "changed": true,
+      "caps": [
+        "Random"
+      ],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 12,
+      "bytes": 670778,
+      "readme": "352a93e602918fa495f6056e7d97a2babce38aa9"
+    }
+  ]
+}

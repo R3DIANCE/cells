@@ -1,0 +1,151 @@
+{
+  "id": "redis",
+  "name": "redis",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/redis",
+  "description": "a Redis client",
+  "category": "Databases",
+  "license": "MIT",
+  "early": true,
+  "unaudited": true,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "797ec9319e8bbd768ba4b3eed824f904c56c8a5f0ad1d57eb001dce9bd7781bd",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Random"
+      ],
+      "deps": [
+        {
+          "name": "tls"
+        },
+        {
+          "name": "tls.io"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 17,
+      "bytes": 627824,
+      "readme": "2636ce619207f85e9679d745ddcd708c4cf86123"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "4e588109c670940ae167b8483a7ceb9ef49b5af0f0036ac7c0b2041818b2bd4f",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Random"
+      ],
+      "deps": [
+        {
+          "name": "tls"
+        },
+        {
+          "name": "tls.io"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 17,
+      "bytes": 390374,
+      "readme": "3b34fb6206c1c2a36749b7f8b5799d8354e1d5e9"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "bf87769e1ade7f5c65607356ff498f3ead6b206941517c41b6572941291f396f",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Random"
+      ],
+      "deps": [
+        {
+          "name": "tls"
+        },
+        {
+          "name": "tls.io"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 17,
+      "bytes": 388820,
+      "readme": "3b34fb6206c1c2a36749b7f8b5799d8354e1d5e9"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "e13dea73478836325feefc23f6d6a25602cb01ac2995fdbce51e87e5945f64e7",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Random"
+      ],
+      "deps": [
+        {
+          "name": "tls"
+        },
+        {
+          "name": "tls.io"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 15,
+      "bytes": 347955,
+      "readme": "8a3483a5a43d1c6a4714de608ecc45bc611e4843"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "9a5780e768c5eec9cc90721b1e0858f269a268e3887246dcc6efbcd131784cd0",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Random"
+      ],
+      "deps": [
+        {
+          "name": "tls"
+        },
+        {
+          "name": "tls.io"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 14,
+      "bytes": 327031,
+      "readme": "8a3483a5a43d1c6a4714de608ecc45bc611e4843"
+    }
+  ]
+}

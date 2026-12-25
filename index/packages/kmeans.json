@@ -1,0 +1,101 @@
+{
+  "id": "kmeans",
+  "name": "kmeans",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/kmeans",
+  "description": "k-means clustering",
+  "category": "Collections and numbers",
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "22cd1edb5e9653a7bf1d720eea496df7e9f39c2181ab23ade7634b6bb15e4e7b",
+      "changed": true,
+      "caps": [
+        "Scheduler"
+      ],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 9,
+      "bytes": 270600,
+      "readme": "a44a2ce855d424506dee9e35074a47c9633ffaa0"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "92f88ce0235ab1121817ed7bdd4e534a05fbadb615e118a0a01b619c99bb25e5",
+      "changed": false,
+      "caps": [
+        "Scheduler"
+      ],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 9,
+      "bytes": 231925,
+      "readme": "315e429adfe4861c0153fa0e60b21942fa381c75"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "92f88ce0235ab1121817ed7bdd4e534a05fbadb615e118a0a01b619c99bb25e5",
+      "changed": true,
+      "caps": [
+        "Scheduler"
+      ],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 9,
+      "bytes": 231925,
+      "readme": "315e429adfe4861c0153fa0e60b21942fa381c75"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "e737bce3d92e5dade3eb5fcd1f96d33c41f087211d4aaef2ab32993bd9ac4b77",
+      "changed": true,
+      "caps": [
+        "Scheduler"
+      ],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 9,
+      "bytes": 231704,
+      "readme": "b13fbd4aea930d67c51f0ea75b547a9062a400c3"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "7887a006e3514026745ec1c609660d6ee8363a05ab9c0ec19287d69d6d0d396c",
+      "changed": true,
+      "caps": [
+        "Scheduler"
+      ],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 9,
+      "bytes": 231706,
+      "readme": "534ca45a21aa315dbfeba5f6715d3aed4c0a2ff9"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "proto.gen",
+  "name": "proto.gen",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/proto/gen",
+  "description": "pure-Blood proto3 schema parsing, validation, and deterministic Blood code generation",
+  "category": "Data formats",
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "04412399ebaf44070291517660096e124b7f9e76ed9226f5ab59a47397c91e19",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "proto"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 25,
+      "bytes": 627021,
+      "readme": "51be1fe28698761843d68727f9d0dbc6d0e70de1"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "34b46c7941c29cf7e4ae5c4dbf0c5b450897cb27a9b2f754078ae63c2f0ddc92",
+      "changed": false,
+      "caps": [],
+      "deps": [
+        {
+          "name": "proto"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 25,
+      "bytes": 606466,
+      "readme": "51be1fe28698761843d68727f9d0dbc6d0e70de1"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "34b46c7941c29cf7e4ae5c4dbf0c5b450897cb27a9b2f754078ae63c2f0ddc92",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "proto"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 25,
+      "bytes": 606466,
+      "readme": "51be1fe28698761843d68727f9d0dbc6d0e70de1"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "d3280b3c96c77040a2594f78c71469c1197581abf677d9166c4638b3d6aaf353",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "proto"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 25,
+      "bytes": 591986,
+      "readme": "5c22e5e134f9f4624e3e35a1392bb96d7c4799b9"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "7d0bce2a86281cc2b6c1bf356421781bb74d0ca04939e576622162a4e02d69b6",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "proto"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 25,
+      "bytes": 587535,
+      "readme": "acd821ccc0a887f66847cdf9bef94ecb04ecb231"
+    }
+  ]
+}

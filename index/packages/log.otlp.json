@@ -1,0 +1,201 @@
+{
+  "id": "log.otlp",
+  "name": "log.otlp",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/log/otlp",
+  "description": "sends std.Log output to an OpenTelemetry collector",
+  "category": "Systems and testing",
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "713edede663606ac009f35d932083132cdd1a9535b84a69f7e262a5f95a60470",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Env",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler",
+        "Stdio"
+      ],
+      "deps": [
+        {
+          "name": "log"
+        },
+        {
+          "name": "proto"
+        },
+        {
+          "name": "http"
+        },
+        {
+          "name": "schedule"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 6,
+      "bytes": 112670,
+      "readme": "bf94b0f2cbe7fa72745adee92b62b000b62bb58f"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "38909e87bdef7bc7f4edb3acbd549f281a3e03aba0e8a37ecc80952f01c9a01f",
+      "changed": false,
+      "caps": [
+        "Clock",
+        "Env",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler",
+        "Stdio"
+      ],
+      "deps": [
+        {
+          "name": "log"
+        },
+        {
+          "name": "proto"
+        },
+        {
+          "name": "http"
+        },
+        {
+          "name": "schedule"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 6,
+      "bytes": 114977,
+      "readme": "bf94b0f2cbe7fa72745adee92b62b000b62bb58f"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "38909e87bdef7bc7f4edb3acbd549f281a3e03aba0e8a37ecc80952f01c9a01f",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Env",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler",
+        "Stdio"
+      ],
+      "deps": [
+        {
+          "name": "log"
+        },
+        {
+          "name": "proto"
+        },
+        {
+          "name": "http"
+        },
+        {
+          "name": "schedule"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 6,
+      "bytes": 114977,
+      "readme": "bf94b0f2cbe7fa72745adee92b62b000b62bb58f"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "cb2281055023fec934fd3c42804a68cc1b2d93dbc8c1d0fbd406849088ed5d6c",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Env",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler",
+        "Stdio"
+      ],
+      "deps": [
+        {
+          "name": "log"
+        },
+        {
+          "name": "proto"
+        },
+        {
+          "name": "http"
+        },
+        {
+          "name": "schedule"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 6,
+      "bytes": 112969,
+      "readme": "c3ec66503cfef5e46ddf4b9097c510cb10c43382"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "d3bb2a2f3e1e0d260e5a5efef2e318098a79a769ec4e50d3157e40bbf3d7e42b",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Env",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler",
+        "Stdio"
+      ],
+      "deps": [
+        {
+          "name": "log"
+        },
+        {
+          "name": "proto"
+        },
+        {
+          "name": "http"
+        },
+        {
+          "name": "schedule"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 6,
+      "bytes": 112974,
+      "readme": "a990c86e4b9632ae3b54fa74cdd51b103899ccd1"
+    }
+  ]
+}

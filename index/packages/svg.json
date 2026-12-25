@@ -1,0 +1,126 @@
+{
+  "id": "svg",
+  "name": "svg",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/svg",
+  "description": "parses SVG and draws it on the CPU",
+  "category": "Graphics, audio and time",
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "0c8053d9c990bfa63094426f201221529e0ac3d487c8fdcc206d7e199a117e66",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "color"
+        },
+        {
+          "name": "xml"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 22,
+      "bytes": 401418,
+      "readme": "8c9efc9426fab5256fb45787fcbdf5bc2d369792"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "e69fccf18d838c6e7a782208c12a7a1381416ac9e5c9b5a8e70bd71112cbbc13",
+      "changed": false,
+      "caps": [],
+      "deps": [
+        {
+          "name": "color"
+        },
+        {
+          "name": "xml"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 16,
+      "bytes": 315245,
+      "readme": "4328fea18da671fb49538edc3245d9ecb879b912"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "e69fccf18d838c6e7a782208c12a7a1381416ac9e5c9b5a8e70bd71112cbbc13",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "color"
+        },
+        {
+          "name": "xml"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 16,
+      "bytes": 315245,
+      "readme": "4328fea18da671fb49538edc3245d9ecb879b912"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "b3a491dafcf0c4139be71c014b0ce89127699b3a5d33d61bc476d3e4b064e8d1",
+      "changed": false,
+      "caps": [],
+      "deps": [
+        {
+          "name": "color"
+        },
+        {
+          "name": "xml"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 15,
+      "bytes": 278908,
+      "readme": "fd7a4ab5c29bd16ca96f484ef6330f73f02482aa"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "b3a491dafcf0c4139be71c014b0ce89127699b3a5d33d61bc476d3e4b064e8d1",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "color"
+        },
+        {
+          "name": "xml"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 15,
+      "bytes": 278908,
+      "readme": "fd7a4ab5c29bd16ca96f484ef6330f73f02482aa"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "blas.cblas",
+  "name": "blas.cblas",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/blas/cblas",
+  "description": "thin trusted native FFI bindings to LP64 CBLAS (namespace blas.cblas), providing blas.cblas.Live for blas.Blas",
+  "category": "Collections and numbers",
+  "license": "MIT",
+  "early": true,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "27bc127b1df641eed9c7b803cc2f00ca9d2227ab4cf1cede4be584313e851099",
+      "changed": false,
+      "caps": [],
+      "deps": [
+        {
+          "name": "blas"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 5,
+      "bytes": 58263,
+      "readme": "7026abce5f5b1ff24bb91838e47ee0395283a553"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "27bc127b1df641eed9c7b803cc2f00ca9d2227ab4cf1cede4be584313e851099",
+      "changed": false,
+      "caps": [],
+      "deps": [
+        {
+          "name": "blas"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 5,
+      "bytes": 58263,
+      "readme": "7026abce5f5b1ff24bb91838e47ee0395283a553"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "27bc127b1df641eed9c7b803cc2f00ca9d2227ab4cf1cede4be584313e851099",
+      "changed": false,
+      "caps": [],
+      "deps": [
+        {
+          "name": "blas"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 5,
+      "bytes": 58263,
+      "readme": "7026abce5f5b1ff24bb91838e47ee0395283a553"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "27bc127b1df641eed9c7b803cc2f00ca9d2227ab4cf1cede4be584313e851099",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "blas"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 5,
+      "bytes": 58263,
+      "readme": "7026abce5f5b1ff24bb91838e47ee0395283a553"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "e9aac562626465194ecac7a387b2d239caab22e21bbccb734f9da48ed253a2f4",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "blas"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 5,
+      "bytes": 55197,
+      "readme": "d1efc5aa8792d1eb31453b627b6dc878b7d34d18"
+    }
+  ]
+}

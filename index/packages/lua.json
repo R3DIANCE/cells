@@ -1,0 +1,46 @@
+{
+  "id": "lua",
+  "name": "lua",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/lua",
+  "description": "sandboxed Lua 5.1 interpreter",
+  "category": "Systems and testing",
+  "license": "MIT",
+  "early": true,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "247532bbe72d5addf72d73dc91636204bed01c50de1d929f90f0f5f79720363d",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 10,
+      "bytes": 445192,
+      "readme": "9771ddadb506a37aec4508de0a5e437c42d4ad47"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "1089ca41e6fb97fe1e7d9844a8828bbdd3b04a42c2e036c6b82167848601d94f",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 10,
+      "bytes": 390267,
+      "readme": "fbd7535354f82d61c26f0895f700a1ce0f9bdbe1"
+    }
+  ]
+}

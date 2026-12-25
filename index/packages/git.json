@@ -1,0 +1,141 @@
+{
+  "id": "git",
+  "name": "git",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/git",
+  "description": "reads a local Git repository: index, objects, refs, history, diffs and status",
+  "category": "Systems and testing",
+  "license": "MIT",
+  "early": true,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "44a2e4c33f1eba51dbd4de75748f972d4bc9783a5347894dbb5684a37e017760",
+      "changed": true,
+      "caps": [
+        "Env",
+        "Fs"
+      ],
+      "deps": [
+        {
+          "name": "diff"
+        },
+        {
+          "name": "walk"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 18,
+      "bytes": 750162,
+      "readme": "5afe22a7e98badefe6a5a188d00b61ba874646dc"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "679ea9dcdbdf16afe5c3b9d4f14999ce2755dca3bf752d7d1cb4c67ea51b4048",
+      "changed": true,
+      "caps": [
+        "Env",
+        "Fs"
+      ],
+      "deps": [
+        {
+          "name": "diff"
+        },
+        {
+          "name": "walk"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 18,
+      "bytes": 703659,
+      "readme": "5afe22a7e98badefe6a5a188d00b61ba874646dc"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "a7a14a9987e685149e359e74d27b1b7ee5a0950e5233bcb6f98b0dd07903a021",
+      "changed": true,
+      "caps": [
+        "Env",
+        "Fs"
+      ],
+      "deps": [
+        {
+          "name": "diff"
+        },
+        {
+          "name": "walk"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 18,
+      "bytes": 670430,
+      "readme": "5afe22a7e98badefe6a5a188d00b61ba874646dc"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "6c91078e131478a0866f4790b5c1ac80f4e8d134c0fd15ad7de822b5f33e0060",
+      "changed": true,
+      "caps": [
+        "Env",
+        "Fs"
+      ],
+      "deps": [
+        {
+          "name": "diff"
+        },
+        {
+          "name": "walk"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 15,
+      "bytes": 512718,
+      "readme": "5afe22a7e98badefe6a5a188d00b61ba874646dc"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "f24ddf639f84a4f20996a1ffe879081033278ffdc399bca0add5bc8c6f25408b",
+      "changed": true,
+      "caps": [
+        "Env",
+        "Fs"
+      ],
+      "deps": [
+        {
+          "name": "diff"
+        },
+        {
+          "name": "walk"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 15,
+      "bytes": 509993,
+      "readme": "5afe22a7e98badefe6a5a188d00b61ba874646dc"
+    }
+  ]
+}

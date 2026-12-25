@@ -1,0 +1,101 @@
+{
+  "id": "time",
+  "name": "time",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/time",
+  "description": "time zones",
+  "category": "Graphics, audio and time",
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "3ffcc39d0727d33de21bc34194c616fad1e2a40a6f7dc59c1d04a53328fcb716",
+      "changed": true,
+      "caps": [
+        "Fs"
+      ],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 7,
+      "bytes": 242158,
+      "readme": "2dd1063b048693a63f6c70980e352b71dedc1142"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "6421371d6cf9cf68e158d9424be80afe6959f57054aab37eebe183a87a204722",
+      "changed": true,
+      "caps": [
+        "Fs"
+      ],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 7,
+      "bytes": 108949,
+      "readme": "8f55b6aaf45d9fa7d085091afd2b8299b96824d0"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "0f65fd815e3929c7cba2329c8907a90a32c7ddee1071320653ca367abfc7d1a1",
+      "changed": false,
+      "caps": [
+        "Fs"
+      ],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 7,
+      "bytes": 103697,
+      "readme": "4186d71d7d3bdae9688dfdcd9d0846e6bb6c377d"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "0f65fd815e3929c7cba2329c8907a90a32c7ddee1071320653ca367abfc7d1a1",
+      "changed": false,
+      "caps": [
+        "Fs"
+      ],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 7,
+      "bytes": 103697,
+      "readme": "4186d71d7d3bdae9688dfdcd9d0846e6bb6c377d"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "0f65fd815e3929c7cba2329c8907a90a32c7ddee1071320653ca367abfc7d1a1",
+      "changed": true,
+      "caps": [
+        "Fs"
+      ],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 7,
+      "bytes": 103697,
+      "readme": "4186d71d7d3bdae9688dfdcd9d0846e6bb6c377d"
+    }
+  ]
+}

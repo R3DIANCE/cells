@@ -1,0 +1,126 @@
+{
+  "id": "ui.inbox.darwin",
+  "name": "ui.inbox.darwin",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/ui/inbox/darwin",
+  "description": "pure-Blood Darwin main-queue completion adapter over ui.inbox and objc",
+  "category": "Interfaces",
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "a23506dce954e6a8ab9e39e2c7b44e12fd2e357794b8d255e8c00423c64eec2a",
+      "changed": false,
+      "caps": [],
+      "deps": [
+        {
+          "name": "ui.inbox"
+        },
+        {
+          "name": "objc"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 4,
+      "bytes": 32892,
+      "readme": "1d3f17a52aaf487a10029c71cee23edc0b853aec"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "a23506dce954e6a8ab9e39e2c7b44e12fd2e357794b8d255e8c00423c64eec2a",
+      "changed": false,
+      "caps": [],
+      "deps": [
+        {
+          "name": "ui.inbox"
+        },
+        {
+          "name": "objc"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 4,
+      "bytes": 32892,
+      "readme": "1d3f17a52aaf487a10029c71cee23edc0b853aec"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "a23506dce954e6a8ab9e39e2c7b44e12fd2e357794b8d255e8c00423c64eec2a",
+      "changed": false,
+      "caps": [],
+      "deps": [
+        {
+          "name": "ui.inbox"
+        },
+        {
+          "name": "objc"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 4,
+      "bytes": 32892,
+      "readme": "1d3f17a52aaf487a10029c71cee23edc0b853aec"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "a23506dce954e6a8ab9e39e2c7b44e12fd2e357794b8d255e8c00423c64eec2a",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "ui.inbox"
+        },
+        {
+          "name": "objc"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 4,
+      "bytes": 32892,
+      "readme": "1d3f17a52aaf487a10029c71cee23edc0b853aec"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "b618edebc61b7456c0aa8a17920dcc4883692a3d0818d109b404087b2be9f6ff",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "ui.inbox"
+        },
+        {
+          "name": "objc"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 4,
+      "bytes": 32894,
+      "readme": "24b23c5365ab6b6729f35e9d33313b058192c17c"
+    }
+  ]
+}

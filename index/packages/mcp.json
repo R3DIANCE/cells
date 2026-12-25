@@ -1,0 +1,35 @@
+{
+  "id": "mcp",
+  "name": "mcp",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/mcp",
+  "description": "MCP server and stdio",
+  "category": "Networking",
+  "license": "MIT",
+  "early": true,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "35fb58109da0674d0c6159f1791935ee6fae3636e5a17f0269223eefbf9e3e8d",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "jsonrpc"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 11,
+      "bytes": 177942,
+      "readme": "ffe27565befd3cd69a4fc708f444493e21f4c942"
+    }
+  ]
+}

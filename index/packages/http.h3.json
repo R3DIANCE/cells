@@ -1,0 +1,154 @@
+{
+  "id": "http.h3",
+  "name": "http.h3",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/http/h3",
+  "description": "HTTP/3 over quic",
+  "category": "Networking",
+  "license": "MIT",
+  "early": true,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "3493eb36a8a777f15e52f8012d530ae817e6a2903f96a380761c3afcee86c2fe",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler"
+      ],
+      "deps": [
+        {
+          "name": "http"
+        },
+        {
+          "name": "quic"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 14,
+      "bytes": 532657,
+      "readme": "e8807ebd26ccafd4b344826256a60a10546d3a7a"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "34724b361ad10f5cfa8d1c4c43fed2ca443430f39af3866efef592afc4b75dfa",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler"
+      ],
+      "deps": [
+        {
+          "name": "http"
+        },
+        {
+          "name": "quic"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 14,
+      "bytes": 522015,
+      "readme": "e8807ebd26ccafd4b344826256a60a10546d3a7a"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "bceab90768c48d13c25daeec567fe656c73b29af24be11ba7527910d2143fafd",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler"
+      ],
+      "deps": [
+        {
+          "name": "http"
+        },
+        {
+          "name": "quic"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 14,
+      "bytes": 521348,
+      "readme": "3defdc337e5057eb0e5de5d9053f10370b2eb1d9"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "cde41ba509343520034b5724a09158f898c4cb5b873b8cf21c8835f1ce1d57b8",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler"
+      ],
+      "deps": [
+        {
+          "name": "http"
+        },
+        {
+          "name": "quic"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 14,
+      "bytes": 481710,
+      "readme": "0dcfc724776b26683bd9254f5d405479067d2273"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "58ee1ff0bf6d1a27414dc6168c19d03c0d155dc8671f1a7869c52fb78d1a4858",
+      "changed": true,
+      "caps": [
+        "Net",
+        "Clock"
+      ],
+      "deps": [
+        {
+          "name": "quic"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 14,
+      "bytes": 463182,
+      "readme": "94686554d3db35c7c1843500dde65ef08fb4bb49"
+    }
+  ]
+}

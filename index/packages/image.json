@@ -1,0 +1,111 @@
+{
+  "id": "image",
+  "name": "image",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/image",
+  "description": "decodes, resizes and encodes images, also from C and WebAssembly",
+  "category": "Graphics, audio and time",
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "e19c8dc7c0fce61b632cd429d130b93c342876590766a75e315cf250b2f347e9",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 119,
+      "bytes": 2319417,
+      "readme": "6f4f42412a5a41235f950b8ceffa7a8b6fb1d329"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "f4e0443a7b6b0b47e2cba63e53ba1205374444d8cda231fbf77a7d8e1b731d99",
+      "changed": false,
+      "caps": [],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 119,
+      "bytes": 2319391,
+      "readme": "9f2097feabbe17ac6ab2f483f0767053f271cee8"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "f4e0443a7b6b0b47e2cba63e53ba1205374444d8cda231fbf77a7d8e1b731d99",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 119,
+      "bytes": 2319391,
+      "readme": "9f2097feabbe17ac6ab2f483f0767053f271cee8"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "08e0c49f423845e75e3ec0965e785db7dadcb4ada736a490d68ac031bd6cc107",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 119,
+      "bytes": 2319330,
+      "readme": "8c01b75a2552a579a922e27c5aa017b4a37c1c9d"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "648cf6428c24d34fa1b443b84c8ac2723b875f5c4771530d6b047b60b6c32d48",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 119,
+      "bytes": 2319351,
+      "readme": "37826c9283dedb349ac904faefb47f6872c01243"
+    }
+  ]
+}

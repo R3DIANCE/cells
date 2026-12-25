@@ -1,0 +1,95 @@
+{
+  "id": "parquet",
+  "name": "parquet",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/parquet",
+  "description": "reads Apache Parquet files",
+  "category": "Data formats",
+  "license": "MIT",
+  "early": true,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "757e753a42d659d6b07105e99b1eacfd2f7c99ea92d6ed5f432f79f79d871450",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "snappy"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 20,
+      "bytes": 445910,
+      "readme": "2c720da976098ff8b7791a6d920932633fd92562"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "ee74521458eea8309171b14b6d3c585d62ea4304b4aa7c817d3f5173d08418a9",
+      "changed": false,
+      "caps": [],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 20,
+      "bytes": 457068,
+      "readme": "2c720da976098ff8b7791a6d920932633fd92562"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "ee74521458eea8309171b14b6d3c585d62ea4304b4aa7c817d3f5173d08418a9",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 20,
+      "bytes": 457068,
+      "readme": "2c720da976098ff8b7791a6d920932633fd92562"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "45d4669eb90ea614ca0bd6d4bce45365e712129f072fbc7d1c0e21974a001748",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 18,
+      "bytes": 436423,
+      "readme": "dc0d293439860b2351218e0e479256998c3c2b22"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "e2905ea9f1c556816d465e3868ae336adba41b9d3fd9d5aa38ac1996c9d06c3f",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 18,
+      "bytes": 432490,
+      "readme": "3aeac1422145c4df6731575bdf35e24192e4f55a"
+    }
+  ]
+}

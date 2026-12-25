@@ -1,0 +1,126 @@
+{
+  "id": "ui.examples",
+  "name": "ui.examples",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/ui/examples",
+  "description": "three programs for ui (ui.smoke.main, ui.checklist.main and ui.motion_lab.main, so no default entry) and a settings profile benchmark",
+  "category": null,
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": true,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "e2043dd08d95129ea4e3838bb7b53abf05e171a5772ebd92dba312bf7ad177c4",
+      "changed": false,
+      "caps": [],
+      "deps": [
+        {
+          "name": "ui"
+        },
+        {
+          "name": "ui.tokens"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 8,
+      "bytes": 165463,
+      "readme": null
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "e2043dd08d95129ea4e3838bb7b53abf05e171a5772ebd92dba312bf7ad177c4",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "ui"
+        },
+        {
+          "name": "ui.tokens"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 8,
+      "bytes": 165463,
+      "readme": null
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "1232790260e25951498ecad00ba05c05e1819ee9172694b3838c0245f0b2eb8c",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "ui"
+        },
+        {
+          "name": "ui.tokens"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 8,
+      "bytes": 165514,
+      "readme": null
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "74444382d225f50f3e538ce00a18c19129bf77b44893fd784d1664fb5d31f7fb",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "ui"
+        },
+        {
+          "name": "ui.tokens"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 8,
+      "bytes": 165327,
+      "readme": null
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "ddd0bcf62be7da68a8f9acb9ff3c60d709580b08523a55865872d91c7f80527c",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "ui"
+        },
+        {
+          "name": "ui.tokens"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 8,
+      "bytes": 151487,
+      "readme": null
+    }
+  ]
+}

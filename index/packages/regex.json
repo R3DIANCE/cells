@@ -1,0 +1,111 @@
+{
+  "id": "regex",
+  "name": "regex",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/regex",
+  "description": "regular expressions",
+  "category": "Text and search",
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "1a4a18acb1961e75beec02a05162d19ac2a45f7f9a2ce9cf771771e50a687e10",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 70,
+      "bytes": 2118653,
+      "readme": "3b68dfaeb3ae568cdb7159f4776b6242f8e0a686"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "03157f2885578ff7684f2a3bc8d2d795a88d7f18ab97d17fe66ecf67e57cf0b4",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 69,
+      "bytes": 2081987,
+      "readme": "a60272c3007f54ab3f64160c73c3dcd51327b15d"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "2c7cddb05723dff3caa2f206dcfb563cae1cb360c1b8ce7130de1f6315f698cc",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 69,
+      "bytes": 2080846,
+      "readme": "a60272c3007f54ab3f64160c73c3dcd51327b15d"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "98df78933b789d46f8c5e1a6798cb9575d74b574ae7efdd552f9948159a901de",
+      "changed": false,
+      "caps": [],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 69,
+      "bytes": 2080783,
+      "readme": "a60272c3007f54ab3f64160c73c3dcd51327b15d"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "98df78933b789d46f8c5e1a6798cb9575d74b574ae7efdd552f9948159a901de",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 69,
+      "bytes": 2080783,
+      "readme": "a60272c3007f54ab3f64160c73c3dcd51327b15d"
+    }
+  ]
+}

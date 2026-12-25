@@ -1,0 +1,101 @@
+{
+  "id": "sql",
+  "name": "sql",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/sql",
+  "description": "one interface for SQL databases, on bsqlite or pg",
+  "category": "Databases",
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "859868bfac673165ded618d2e01400506968b67e19f50bd5668ede06af305cd0",
+      "changed": true,
+      "caps": [
+        "Clock"
+      ],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 35,
+      "bytes": 1004265,
+      "readme": "6bc7c5b41d0976080319b643b4388ad1cfe209ff"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "bc5cd4c5a455f09bc2a3b5f94e30165bf221cd12eb10bdfd600e74ee094168ee",
+      "changed": false,
+      "caps": [
+        "Clock"
+      ],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 35,
+      "bytes": 1003998,
+      "readme": "a9e8f329dcda32db38ae76efa4480ec02be25258"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "bc5cd4c5a455f09bc2a3b5f94e30165bf221cd12eb10bdfd600e74ee094168ee",
+      "changed": true,
+      "caps": [
+        "Clock"
+      ],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 35,
+      "bytes": 1003998,
+      "readme": "a9e8f329dcda32db38ae76efa4480ec02be25258"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "c07d7431063e991eb492d5d61b59ac2fbb0599a99b144b43fcfbcb4cc783e350",
+      "changed": true,
+      "caps": [
+        "Clock"
+      ],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 35,
+      "bytes": 981082,
+      "readme": "0eb9ccaa7a6545f52f8c5da00d26d6b6d49635c8"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "86912bfc747663583f9d531bea9e039f478a5307b56038dfa1259673836eacb1",
+      "changed": true,
+      "caps": [
+        "Clock"
+      ],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 34,
+      "bytes": 967256,
+      "readme": "2d3f1cda464c9fb1d4a748d4a960f661da27d001"
+    }
+  ]
+}

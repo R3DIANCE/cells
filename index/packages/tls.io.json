@@ -1,0 +1,126 @@
+{
+  "id": "tls.io",
+  "name": "tls.io",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/tls/io",
+  "description": "non-blocking TLS handshakes and record streams over std networking",
+  "category": "Networking",
+  "license": "MIT",
+  "early": false,
+  "unaudited": true,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "db2a4ea3f97d4d322e5909cd9d754f0f0e60bdb7bb5e9508f60fb86dfd0dc3a4",
+      "changed": true,
+      "caps": [
+        "Fs",
+        "Net"
+      ],
+      "deps": [
+        {
+          "name": "tls"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 6,
+      "bytes": 115954,
+      "readme": "815a85d91a208118389832b182f5d3658dd057ad"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "6fd7a8a2752649f05fae8077fee838ad3d34fa6e735b9ec4b7fb9cb6b285148f",
+      "changed": true,
+      "caps": [
+        "Fs",
+        "Net"
+      ],
+      "deps": [
+        {
+          "name": "tls"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 6,
+      "bytes": 109432,
+      "readme": "815a85d91a208118389832b182f5d3658dd057ad"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "708870dc95565892429a73ea252403464bf14162638c923d418cc0b08b2aca89",
+      "changed": true,
+      "caps": [
+        "Fs",
+        "Net"
+      ],
+      "deps": [
+        {
+          "name": "tls"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 6,
+      "bytes": 108529,
+      "readme": "815a85d91a208118389832b182f5d3658dd057ad"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "504d1d899e52420e941e6959e8ed3d031329a1f516b9940ef73d9c7e121ab701",
+      "changed": false,
+      "caps": [
+        "Fs",
+        "Net"
+      ],
+      "deps": [
+        {
+          "name": "tls"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 6,
+      "bytes": 107410,
+      "readme": "815a85d91a208118389832b182f5d3658dd057ad"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "504d1d899e52420e941e6959e8ed3d031329a1f516b9940ef73d9c7e121ab701",
+      "changed": true,
+      "caps": [
+        "Fs",
+        "Net"
+      ],
+      "deps": [
+        {
+          "name": "tls"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 6,
+      "bytes": 107410,
+      "readme": "815a85d91a208118389832b182f5d3658dd057ad"
+    }
+  ]
+}

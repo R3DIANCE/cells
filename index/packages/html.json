@@ -1,0 +1,31 @@
+{
+  "id": "html",
+  "name": "html",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/html",
+  "description": "entities and escaping",
+  "category": "Data formats",
+  "license": "MIT",
+  "early": true,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "a144e2311e509a294f84519d09e56995ee46506087e02372360ddbf6d596b2c1",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 29,
+      "bytes": 673440,
+      "readme": "47907ccf711797d36d04e91a8b76eec299c36c72"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "id": "kv",
+  "name": "kv",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/kv",
+  "description": "an embedded key-value store",
+  "category": "Databases",
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "2e6982e4337796e16dba69d9fa2d01a5bc007e82cf33dd1e74e19acf8e14a881",
+      "changed": true,
+      "caps": [
+        "Fs"
+      ],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 43,
+      "bytes": 1418740,
+      "readme": "e9d3077ac3d41b01745f1ddbc03e042d2004bc3a"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "92552665d62d9f74b2e6918946381ef6a3a4d9779638526160e925b9839706ed",
+      "changed": true,
+      "caps": [
+        "Fs"
+      ],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 43,
+      "bytes": 1418559,
+      "readme": "82e8e9465772b2ac4f1981c8376484a4209c751f"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "40514f3511828fd4f0246054a8768a416b7a88be9d5c071057925c2911377c8c",
+      "changed": true,
+      "caps": [
+        "Fs"
+      ],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 43,
+      "bytes": 1408217,
+      "readme": "2e6ea897e9fc9a83a9a9f56a67374fed69b79a80"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "d1ff3d0527577b8ab3ba6c9cfb25d3f39c59f480e64f417244ae7880d1434063",
+      "changed": false,
+      "caps": [
+        "Fs"
+      ],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 43,
+      "bytes": 1397625,
+      "readme": "2e6ea897e9fc9a83a9a9f56a67374fed69b79a80"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "d1ff3d0527577b8ab3ba6c9cfb25d3f39c59f480e64f417244ae7880d1434063",
+      "changed": true,
+      "caps": [
+        "Fs"
+      ],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 43,
+      "bytes": 1397625,
+      "readme": "2e6ea897e9fc9a83a9a9f56a67374fed69b79a80"
+    }
+  ]
+}

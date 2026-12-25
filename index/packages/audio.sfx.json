@@ -1,0 +1,121 @@
+{
+  "id": "audio.sfx",
+  "name": "audio.sfx",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/audio/sfx",
+  "description": "Layer 2 procedural sound effects, calibrated foley, modal strikes, granular scanning, and production cues built on pkg/audio (pure Blood, zero FFI; .Fs is only for…",
+  "category": "Graphics, audio and time",
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "257831d6a680b7c43f86507f5cee2c4e8d49a8dbd917c4990e0aad5543b08ccc",
+      "changed": true,
+      "caps": [
+        "Fs"
+      ],
+      "deps": [
+        {
+          "name": "audio"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 13,
+      "bytes": 180423,
+      "readme": "b67b4a603a0c22108c34ad89441049e53288cc06"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "fe99b60ca4627eee481c54dd8306ba9c0ea1d453cb1173b949302f3f36fed849",
+      "changed": false,
+      "caps": [
+        "Fs"
+      ],
+      "deps": [
+        {
+          "name": "audio"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 13,
+      "bytes": 179083,
+      "readme": "b67b4a603a0c22108c34ad89441049e53288cc06"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "fe99b60ca4627eee481c54dd8306ba9c0ea1d453cb1173b949302f3f36fed849",
+      "changed": true,
+      "caps": [
+        "Fs"
+      ],
+      "deps": [
+        {
+          "name": "audio"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 13,
+      "bytes": 179083,
+      "readme": "b67b4a603a0c22108c34ad89441049e53288cc06"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "e1efe52555d549f55c460c752528157f7c7091ce61bb348a859e3d1fc9f4530b",
+      "changed": true,
+      "caps": [
+        "Fs"
+      ],
+      "deps": [
+        {
+          "name": "audio"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 13,
+      "bytes": 179031,
+      "readme": "0a61f987b195c5a21fd3a28f663340a0cf376fc3"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "934a4078687c21a6858bf5ef3df305f122aa2c0ef78768ef684380ebbb14246b",
+      "changed": true,
+      "caps": [
+        "Fs"
+      ],
+      "deps": [
+        {
+          "name": "audio"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 13,
+      "bytes": 179025,
+      "readme": "d16b3ae908467fd2206d598bbb59f2900f7391f3"
+    }
+  ]
+}

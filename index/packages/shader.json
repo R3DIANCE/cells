@@ -1,0 +1,111 @@
+{
+  "id": "shader",
+  "name": "shader",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/shader",
+  "description": "WGSL fragment shaders that also run on the CPU",
+  "category": "Graphics, audio and time",
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "fb4d5765688c1b2759057202bc1635fc5291530cf071d63089b2864cc2fef54e",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "color"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 18,
+      "bytes": 423164,
+      "readme": "8f1519419ad1aaad53d03fb370a6216233db32ea"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "ed135790f1044167ffa26f95c27af6e7cb36e9b3a2ce055f8f2c535e8189bb77",
+      "changed": false,
+      "caps": [],
+      "deps": [
+        {
+          "name": "color"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 18,
+      "bytes": 422367,
+      "readme": "1704125e803b52b637c34a43e96be85c27f52a58"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "ed135790f1044167ffa26f95c27af6e7cb36e9b3a2ce055f8f2c535e8189bb77",
+      "changed": false,
+      "caps": [],
+      "deps": [
+        {
+          "name": "color"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 18,
+      "bytes": 422367,
+      "readme": "1704125e803b52b637c34a43e96be85c27f52a58"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "ed135790f1044167ffa26f95c27af6e7cb36e9b3a2ce055f8f2c535e8189bb77",
+      "changed": false,
+      "caps": [],
+      "deps": [
+        {
+          "name": "color"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 18,
+      "bytes": 422367,
+      "readme": "1704125e803b52b637c34a43e96be85c27f52a58"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "ed135790f1044167ffa26f95c27af6e7cb36e9b3a2ce055f8f2c535e8189bb77",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "color"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 18,
+      "bytes": 422367,
+      "readme": "1704125e803b52b637c34a43e96be85c27f52a58"
+    }
+  ]
+}

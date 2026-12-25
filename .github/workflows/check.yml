@@ -1,0 +1,22 @@
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      # Shows what a newly registered repository would add. Nothing is committed here.
+      - run: bun run index
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: bun run typecheck
+      - run: bun test
+      - run: bun run build

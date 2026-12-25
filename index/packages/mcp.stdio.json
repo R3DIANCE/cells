@@ -1,0 +1,41 @@
+{
+  "id": "mcp.stdio",
+  "name": "mcp.stdio",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/mcp/stdio",
+  "description": "bounded newline-delimited JSON-RPC transport for mcp.Session over std.sys.Stdio (namespace mcp.stdio)",
+  "category": "Networking",
+  "license": "MIT",
+  "early": true,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "37b8047ddaae8fea2adb7af4d9dd6eca4edc58739d6186ef5786e071852fd471",
+      "changed": true,
+      "caps": [
+        "Stdio"
+      ],
+      "deps": [
+        {
+          "name": "mcp"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "jsonrpc"
+        }
+      ],
+      "ffi": false,
+      "files": 3,
+      "bytes": 18379,
+      "readme": null
+    }
+  ]
+}

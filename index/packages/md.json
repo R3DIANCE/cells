@@ -1,0 +1,114 @@
+{
+  "id": "md",
+  "name": "md",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/md",
+  "description": "Markdown and GFM to HTML or terminal text",
+  "category": "Data formats",
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "7bf7d21dac38945b05169871834dff8dd026e69f182bdd7f4b162c304b29b134",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "ansi"
+        },
+        {
+          "name": "html"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 23,
+      "bytes": 646188,
+      "readme": "0b021a2a96977ab513a3726b58bf0cd7352a4fe4"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "5f0c3cc0a391b8b4f65a21102121408d1f87f2b4aa492b7d438f4bf16dd91740",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "ansi"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 23,
+      "bytes": 594657,
+      "readme": "0b021a2a96977ab513a3726b58bf0cd7352a4fe4"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "0b960ca6bc34cb14e425e08442870b2ee306baa361887213427adb7e94d08beb",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "ansi"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 23,
+      "bytes": 591731,
+      "readme": "0b021a2a96977ab513a3726b58bf0cd7352a4fe4"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "dc026190cb0f79662d9657c41d510467b5ca8dacd9c20998233d00e04ecefd6a",
+      "changed": false,
+      "caps": [],
+      "deps": [
+        {
+          "name": "ansi"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 23,
+      "bytes": 582819,
+      "readme": "0b021a2a96977ab513a3726b58bf0cd7352a4fe4"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "dc026190cb0f79662d9657c41d510467b5ca8dacd9c20998233d00e04ecefd6a",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "ansi"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 23,
+      "bytes": 582819,
+      "readme": "0b021a2a96977ab513a3726b58bf0cd7352a4fe4"
+    }
+  ]
+}

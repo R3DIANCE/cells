@@ -1,0 +1,161 @@
+{
+  "id": "grpc",
+  "name": "grpc",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/grpc",
+  "description": "gRPC clients and servers",
+  "category": "Networking",
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "817a890b86a7b17a5349f00fb67c3a3c55f8df44caef1be35560677b63f1a88d",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler"
+      ],
+      "deps": [
+        {
+          "name": "http"
+        },
+        {
+          "name": "proto"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 44,
+      "bytes": 1080899,
+      "readme": "a5c699e3befb1f3f0bd63b06273eca16c4eaefa0"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "88e337de159a103c8ef9b031a924df96892f3232a8c2964cab2ba2a6730ca1a2",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler"
+      ],
+      "deps": [
+        {
+          "name": "http"
+        },
+        {
+          "name": "proto"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 44,
+      "bytes": 1047859,
+      "readme": "0e2888a4a6c204dc9331364c5592cdf5c03455e3"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "d9f9bd5ba95501dd5711f6112000fb434b20776d75f1f32e50f488739571b7b1",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler"
+      ],
+      "deps": [
+        {
+          "name": "http"
+        },
+        {
+          "name": "proto"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 44,
+      "bytes": 1047845,
+      "readme": "0e2888a4a6c204dc9331364c5592cdf5c03455e3"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "1970fe91d2363e0eb5fc0f872ebe2e766895769ac5c390f4595da9892f4e6afc",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler"
+      ],
+      "deps": [
+        {
+          "name": "http"
+        },
+        {
+          "name": "proto"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 43,
+      "bytes": 1023878,
+      "readme": "08a4372fd1ef5081bf9d09a304abc71ca5609f71"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "5b604ec14a77f462afbda1df9f0eeef2327bd9fe04bf245768ffe0d7aca44ec8",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler"
+      ],
+      "deps": [
+        {
+          "name": "http"
+        },
+        {
+          "name": "proto"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 43,
+      "bytes": 1023910,
+      "readme": "6d5f70c9bc289be2406f4962f5dc147c4a0c0f23"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "arrow",
+  "name": "arrow",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/arrow",
+  "description": "Apache Arrow arrays, record batches, compute kernels and IPC files",
+  "category": "Data formats",
+  "license": "MIT",
+  "early": true,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "36b9e8db6bf144a78536cdbd5147d86bc2ca44bc305071d2b29d971170c5079a",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "lz4"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 16,
+      "bytes": 610422,
+      "readme": "85ea93061229d4b7b6cf89974e4be2fe872997a0"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "bd1adb7793407de2cc40de988e5067d878c50d0838e40fd2576c3f6029488001",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "lz4"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 16,
+      "bytes": 609604,
+      "readme": "85ea93061229d4b7b6cf89974e4be2fe872997a0"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "fe03fc26d65cf9cacbe096e840f652e83b26925ca6bea0c0ba802f13a2b892ee",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "lz4"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 16,
+      "bytes": 558348,
+      "readme": "a46c4445f3057029a1f4bc8f17d583f1ef4e515d"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "d22c5cc56d9a35041a77197c6cfea0f3c0369abcfdd381fc4ade796eebc1e124",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "lz4"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 16,
+      "bytes": 408998,
+      "readme": "d81e6b472db020f9406e52def65e81b084acb7df"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "ac0ca7ad41ef53b8a1dddbd2ab5acf7284f8e92550e29660d8bf7bd1ad6ef95a",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "lz4"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 16,
+      "bytes": 397832,
+      "readme": "c7e3763183d2abc476b8e1002060205a8f276976"
+    }
+  ]
+}

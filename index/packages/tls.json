@@ -1,0 +1,121 @@
+{
+  "id": "tls",
+  "name": "tls",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/tls",
+  "description": "TLS 1.3 and certificate checks; only tls.io uses sockets",
+  "category": "Networking",
+  "license": "MIT",
+  "early": false,
+  "unaudited": true,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "afcbea1ad4e23e8da9a60030c58ffb2163275636d177d1a8ce5011f67513615d",
+      "changed": true,
+      "caps": [
+        "Fs"
+      ],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 59,
+      "bytes": 2179832,
+      "readme": "6d7c7979826f88b8d10f2c047c31d6a828300598"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "be4846264b0d7f10e22a5ddb91524ca8cf5f3f3a24d7cc7c8d6e4b4c70fcf191",
+      "changed": true,
+      "caps": [
+        "Fs"
+      ],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 59,
+      "bytes": 2177414,
+      "readme": "6d7c7979826f88b8d10f2c047c31d6a828300598"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "54005b5da0e1a0da541b1599a1af53bb96e1ad9b54e5d2525f32cdafde29436e",
+      "changed": true,
+      "caps": [
+        "Fs"
+      ],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 59,
+      "bytes": 2170963,
+      "readme": "6d7c7979826f88b8d10f2c047c31d6a828300598"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "e152e45d676df61fe47cb247f3168c4c6668f570e13d382ac7fe108d378611c9",
+      "changed": true,
+      "caps": [
+        "Fs"
+      ],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 59,
+      "bytes": 2165198,
+      "readme": "60eeee7d3ea176eb9e66cd88b7daa5009765a937"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "602f866874d5a3cf7b24966ffcd3d5ac958a760c2d866776a82cbb43ee864562",
+      "changed": true,
+      "caps": [
+        "Fs"
+      ],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 59,
+      "bytes": 2164985,
+      "readme": "675adccf37c4e763e646ad397c82729e80b40221"
+    }
+  ]
+}

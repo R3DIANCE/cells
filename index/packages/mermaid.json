@@ -1,0 +1,126 @@
+{
+  "id": "mermaid",
+  "name": "mermaid",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/mermaid",
+  "description": "Mermaid diagrams, laid out and exported as SVG",
+  "category": "Data formats",
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.23",
+      "tag": "v0.0.23",
+      "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+      "publishedAt": "2026-12-25T08:48:55.000Z",
+      "digest": "e78c5e399d64e69c0802c2c52697c04e499743b84fff38830fc48cd899425123",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "color"
+        },
+        {
+          "name": "xml"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 29,
+      "bytes": 951603,
+      "readme": "400e5f974dba912b91b575d4704cea41b9b026f7"
+    },
+    {
+      "version": "0.0.22",
+      "tag": "v0.0.22",
+      "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+      "publishedAt": "2026-12-24T05:33:25.000Z",
+      "digest": "c30ec2cf280888d9ccb1caf3a1e437582c56cdae17d3c295483446616bddbe6f",
+      "changed": false,
+      "caps": [],
+      "deps": [
+        {
+          "name": "color"
+        },
+        {
+          "name": "xml"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 23,
+      "bytes": 406232,
+      "readme": "0c537b741fe5d97e0f17573a75664934c1ddf396"
+    },
+    {
+      "version": "0.0.21",
+      "tag": "v0.0.21",
+      "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+      "publishedAt": "2026-12-23T22:05:32.000Z",
+      "digest": "c30ec2cf280888d9ccb1caf3a1e437582c56cdae17d3c295483446616bddbe6f",
+      "changed": false,
+      "caps": [],
+      "deps": [
+        {
+          "name": "color"
+        },
+        {
+          "name": "xml"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 23,
+      "bytes": 406232,
+      "readme": "0c537b741fe5d97e0f17573a75664934c1ddf396"
+    },
+    {
+      "version": "0.0.20",
+      "tag": "v0.0.20",
+      "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+      "publishedAt": "2026-12-23T16:02:57.000Z",
+      "digest": "c30ec2cf280888d9ccb1caf3a1e437582c56cdae17d3c295483446616bddbe6f",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "color"
+        },
+        {
+          "name": "xml"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 23,
+      "bytes": 406232,
+      "readme": "0c537b741fe5d97e0f17573a75664934c1ddf396"
+    },
+    {
+      "version": "0.0.19",
+      "tag": "v0.0.19",
+      "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+      "publishedAt": "2026-12-22T20:38:16.000Z",
+      "digest": "242cd37f6ac38095b044572f4e0744ff9fb62681f6e0fc19fb4f61af0df01694",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "color"
+        },
+        {
+          "name": "xml"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 23,
+      "bytes": 406236,
+      "readme": "38fdfa39413b5cdb0518106c382ed08c46a4d16c"
+    }
+  ]
+}
