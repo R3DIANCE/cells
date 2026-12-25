@@ -8,7 +8,8 @@ import { writeData } from "./src/build/site.ts";
 import { latest } from "./src/shared/github.ts";
 
 /** Builds the static site into `dist/`. SITE_URL is where it will be served, such as https://you.github.io/cells */
-const site = (process.env.SITE_URL ?? "http://localhost").replace(/\/+$/, "");
+// Parsing it also puts the host in lower case, so every page has one address.
+const site = new URL(process.env.SITE_URL ?? "http://localhost").href.replace(/\/+$/, "");
 const base = new URL(site).pathname.replace(/\/$/, "");
 const outdir = path.join(import.meta.dirname, "dist");
 
