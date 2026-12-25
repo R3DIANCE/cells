@@ -13,11 +13,11 @@
   "removedIn": null,
   "versions": [
     {
-      "version": "0.1.0",
-      "tag": "v0.1.0",
-      "commit": "fb5a68ce0ed4a83acb039a2674d42347f7647ec7",
-      "publishedAt": "2026-12-25T20:43:50.000Z",
-      "digest": "5e77873ed5b597e5f7e8e23d6cadb1de5899e515aa9390d942a97f528ad97337",
+      "version": "0.1.1",
+      "tag": "v0.1.1",
+      "commit": "42b6cfd47c7bd9711442ba841702775e71e8674e",
+      "publishedAt": "2026-12-25T21:12:37.000Z",
+      "digest": "127a17d7e7c2883c317734728c2c212fd3e968211dddbf6d90dfb25b3d16ca32",
       "changed": true,
       "caps": [
         "Clock",
@@ -40,9 +40,9 @@
       ],
       "testDeps": [],
       "ffi": false,
-      "files": 19,
-      "bytes": 136153,
-      "readme": "25f88a450edf718945ce471115df2f3cef0b23e4"
+      "files": 20,
+      "bytes": 141284,
+      "readme": "600ee0cb0c7ab5c22462195225626f7ec3747c9d"
     }
   ]
 }

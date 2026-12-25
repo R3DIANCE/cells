@@ -1,0 +1,50 @@
+{
+  "id": "@r3diance/arena",
+  "name": "arena",
+  "source": "R3DIANCE/exudate",
+  "official": false,
+  "path": "bench/arena",
+  "description": "The server that arena/ measures with HttpArena",
+  "category": null,
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": true,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.1.1",
+      "tag": "v0.1.1",
+      "commit": "42b6cfd47c7bd9711442ba841702775e71e8674e",
+      "publishedAt": "2026-12-25T21:12:37.000Z",
+      "digest": "46840ef04195efb17a5ab4d12d9303f20ae4b87902258cdc42907c90406d4554",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Env",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler",
+        "Stdio"
+      ],
+      "deps": [
+        {
+          "name": "http"
+        },
+        {
+          "name": "exudate"
+        },
+        {
+          "name": "exudate.kit"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 2,
+      "bytes": 5081,
+      "readme": null
+    }
+  ]
+}
