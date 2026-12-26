@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Backdrop, InkFilters, Lockup, Out, Scrollbar, SearchBox } from "@/components/bits";
+import { CategoryRail } from "@/components/categories";
 import { SoundButton } from "@/components/sound";
 import { interceptLinks, useLocation, to } from "@/lib/router";
 import { TITLES } from "@/shared/seo";
@@ -34,6 +35,7 @@ export function App() {
     return () => document.removeEventListener("click", interceptLinks);
   }, []);
   const home = pathname === "/";
+  const id = pathname.startsWith("/p/") ? decode(pathname.slice(3)) : undefined;
 
   return (
     <>
@@ -54,9 +56,14 @@ export function App() {
       <main className="page">
         {home ? <Home />
           : pathname === "/packages" ? <Packages />
-          : pathname === "/publish" ? <Publish />
-          : pathname.startsWith("/p/") ? <Package id={decode(pathname.slice(3))} />
-          : <NotFound />}
+          : (
+            <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-10 xl:grid-cols-[220px_minmax(0,1fr)]">
+              <CategoryRail id={id} />
+              <div className="min-w-0">
+                {id !== undefined ? <Package id={id} /> : pathname === "/publish" ? <Publish /> : <NotFound />}
+              </div>
+            </div>
+          )}
       </main>
       <footer className="page mt-2 flex flex-wrap justify-between gap-x-8 gap-y-1 border-t pt-4 pb-6 text-faint">
         <span>

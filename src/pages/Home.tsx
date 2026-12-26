@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Command, Failure, Lockup, Out, PackageList, SearchBox } from "@/components/bits";
+import { categoryHref, countCategories } from "@/components/categories";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useIndex } from "@/lib/api";
 import { ago, plural } from "@/lib/format";
@@ -46,7 +47,6 @@ function AddBox() {
 export function Home() {
   const [list, setList] = useState<List>("popular");
   const { data: index } = useIndex();
-  const categories = Map.groupBy(index?.packages ?? [], (p) => p.category ?? "Other");
   useEffect(() => { document.title = TITLES.home; }, []);
 
   return (
@@ -89,10 +89,10 @@ export function Home() {
           <p className="text-muted-foreground">taken from Blood's own package list.</p>
         </div>
         <ul className="grid gap-x-8 sm:grid-cols-2 xl:grid-cols-3">
-          {[...categories].sort((a, b) => b[1].length - a[1].length).map(([name, items]) => (
+          {countCategories(index?.packages ?? []).map(([name, count]) => (
             <li key={name}>
-              <a className="flex justify-between gap-5 border-b py-1.5 transition-colors hover:border-primary" href={to(`/packages?category=${encodeURIComponent(name)}`)}>
-                <span>{name}</span><span className="text-faint">{items.length}</span>
+              <a className="flex justify-between gap-5 border-b py-1.5 transition-colors hover:border-primary" href={categoryHref(name)}>
+                <span>{name}</span><span className="text-faint">{count}</span>
               </a>
             </li>
           ))}
