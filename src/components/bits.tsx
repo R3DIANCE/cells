@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { startCell } from "@/lib/cell";
 import { ago, count, date, plural } from "@/lib/format";
@@ -77,7 +77,7 @@ export function Out({ href, children }: { href: string; children: React.ReactNod
   );
 }
 
-/** Command that copies itself when clicked. `compact` is smaller, for boxes. */
+/** Command that copies itself when clicked. `compact` is plain text after a prompt. */
 export function Command({ lines, compact = false }: { lines: string[]; compact?: boolean }) {
   const [state, setState] = useState<"copy" | "copied" | "failed">("copy");
   useEffect(() => {
@@ -89,12 +89,16 @@ export function Command({ lines, compact = false }: { lines: string[]; compact?:
     <button
       type="button"
       aria-label={`Copy: ${lines.join(" && ")}`}
-      className={cn("group flex w-full items-end justify-between bg-secondary text-left transition-colors hover:bg-accent", compact ? "gap-2 border bg-background px-3 py-2 text-[12px]" : "gap-5 px-4 py-2.5")}
+      className={cn("group flex w-full justify-between text-left transition-colors", compact ? "items-baseline gap-3 text-[#c8c8c8] hover:text-white" : "items-end gap-5 bg-secondary px-4 py-2.5 hover:bg-accent")}
       onClick={() => navigator.clipboard.writeText(lines.join("\n")).then(() => setState("copied"), () => setState("failed"))}
     >
       <span className="min-w-0">
         {lines.map((l) => (
-          <span key={l} className={cn("block", compact ? "break-all" : "[overflow-wrap:anywhere]")}>{l}</span>
+          <span key={l} className={cn("block [overflow-wrap:anywhere]", compact && "relative pl-[2ch]")}>
+            {compact && <span className="absolute left-0 text-primary" aria-hidden="true">&gt;</span>}
+            {/* Long addresses break after a slash. */}
+            {l.split(/(?<=\/)(?!\/)/).map((part, i) => <Fragment key={i}>{i > 0 && <wbr />}{part}</Fragment>)}
+          </span>
         ))}
       </span>
       <span aria-live="polite" className="shrink-0 text-faint group-hover:text-white">{state}</span>

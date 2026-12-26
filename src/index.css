@@ -119,13 +119,8 @@
   .scrollbar { @apply fixed inset-y-0 right-0 z-40 h-full w-[14px] touch-none; }
   html:not(.own-scrollbar) .scrollbar { display: none; }
 
-  .add-box { @apply relative isolate min-w-0 border bg-secondary p-3.5; }
-  /* Halftone in the corner, in the dots of the logo. */
-  .add-box::before {
-    content: ""; @apply pointer-events-none absolute inset-0 -z-10;
-    background: radial-gradient(circle, var(--primary) 1px, transparent 1.4px) 0 0 / 6px 6px;
-    mask-image: radial-gradient(circle at 0 100%, #0008, transparent min(11rem, 60%));
-  }
+  /* Small print beside the content: short lines with highlights. */
+  .lines { @apply text-[11px] leading-[1.8]; }
 
   /* Package lists read as tables without rules, like the benchmark rows. */
   .cols { @apply grid grid-cols-[minmax(0,1fr)_auto] gap-x-5 @[600px]:grid-cols-[minmax(0,1fr)_5rem_5rem_6.5rem]; }
