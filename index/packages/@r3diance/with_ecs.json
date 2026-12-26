@@ -13,6 +13,40 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.3.0",
+      "tag": "v0.3.0",
+      "commit": "d533c5fac30c613f92056f5af59f928b5cfcadfe",
+      "publishedAt": "2026-12-26T10:49:28.000Z",
+      "digest": "8ac12d77581ccaa2a6cd19132ef789cac2970216a05d53d40c8aec5cf84caa2d",
+      "changed": false,
+      "caps": [
+        "Stdio"
+      ],
+      "deps": [
+        {
+          "name": "ecs",
+          "git": {
+            "url": "https://github.com/R3DIANCE/blood-ecs.git",
+            "ref": "v0.1.2"
+          }
+        },
+        {
+          "name": "math"
+        },
+        {
+          "name": "physics"
+        },
+        {
+          "name": "physics2"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 2,
+      "bytes": 2186,
+      "readme": null
+    },
+    {
       "version": "0.2.0",
       "tag": "v0.2.0",
       "commit": "a69b783e7a50ce96e2873865d595ce01632e3d69",
