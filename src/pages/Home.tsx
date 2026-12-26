@@ -51,7 +51,7 @@ export function Home() {
 
   return (
     <>
-      <section className="pt-4 pb-5">
+      <section className="pt-4 pb-1">
         <div className="grid items-center gap-x-8 gap-y-5 lg:grid-cols-[minmax(0,1fr)_390px] xl:grid-cols-[minmax(0,1fr)_520px]">
           <div className="min-w-0">
             <Lockup size={50} />
@@ -65,15 +65,19 @@ export function Home() {
           <AddBox />
         </div>
         <SearchBox className="mx-auto mt-5 max-w-[810px]" />
+        <p className="mt-2 min-h-[18px] text-center text-[11px] leading-[18px] whitespace-nowrap text-faint sm:text-[12px]">
+          {index?.capturedAt && (
+            <>
+              popular ranks by use in {index.lockfiles.toLocaleString("en")} <span className="max-sm:hidden">public </span>lockfiles
+              <span className="max-sm:hidden"> on GitHub</span><span className="max-[389px]:hidden"> · <span className="max-sm:hidden">counted </span>{ago(index.capturedAt)}</span>
+            </>
+          )}
+        </p>
       </section>
 
       <section className="band">
         <div className="rail">
-          <h2 className="head">packages</h2>
-          <p className="text-muted-foreground">
-            popular ranks by use{index?.capturedAt && <>: how many of {index.lockfiles.toLocaleString("en")} public
-            lockfiles on GitHub include a package. counted {ago(index.capturedAt)}</>}.
-          </p>
+          <h2 className="sr-only">packages</h2>
           <CategoryLinks />
         </div>
         <Tabs value={list} onValueChange={(v) => setList(v as List)}>

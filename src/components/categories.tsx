@@ -56,7 +56,7 @@ export function CategoryRail({ id }: { id?: string }) {
 export function CategoryLinks() {
   const { list } = useCategories();
   return (
-    <nav aria-label="Categories" className="mt-1.5 w-full">
+    <nav aria-label="Categories" className="w-full">
       <details className="lg:hidden">
         <summary className="cursor-pointer text-primary">categories</summary>
         <div className="mt-2 max-w-md">{list}</div>
