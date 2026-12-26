@@ -88,6 +88,8 @@ test("install commands", () => {
   expect(installCommands(mine, mine.versions[0]!)).toEqual(["blood pkg add github:me/libs@v0.1.0 --path pkg/slug"]);
   const renamed = record({ ...mine, name: "slug.core" });
   expect(installCommands(renamed, mine.versions[0]!)).toEqual(["blood pkg add github:me/libs@v0.1.0 --path pkg/slug --name slug.core"]);
+  const net = version({ caps: ["Clock", "Net"], ffi: true });
+  expect(installCommands(mine, net)).toEqual(["blood pkg add github:me/libs@v0.1.0 --path pkg/slug --caps Clock,Net --allow-ffi"]);
 });
 
 describe("readme", () => {

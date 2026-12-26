@@ -1,0 +1,62 @@
+{
+  "id": "@r3diance/net.native",
+  "name": "net.native",
+  "source": "R3DIANCE/blood-net",
+  "official": false,
+  "path": "native",
+  "description": "What Blood's standard library has no call for, as a layer for the package net: addresses of TCP peers, keepalive, broadcast, buffer sizes, multicast settings, and on Linux…",
+  "category": null,
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.1.1",
+      "tag": "v0.1.1",
+      "commit": "f1b112d92eb046fcb12f99e0ee6067c3681f9b93",
+      "publishedAt": "2026-12-26T00:39:25.000Z",
+      "digest": "06d0067264d1b7db11fe7a013ae01c151c14a7663094090ad96d0763f9ee7cc7",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Net",
+        "Random"
+      ],
+      "deps": [
+        {
+          "name": "net"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 5,
+      "bytes": 20516,
+      "readme": "01c52672e503f45ff0f32b8fbbaef3b3ed2def69"
+    },
+    {
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "commit": "19034e97e6fc2588795712920af3cc3461833e03",
+      "publishedAt": "2026-12-26T00:32:25.000Z",
+      "digest": "a6834a58f7984d1f3e371b2141d31b2071ccb067607387f7150f0a61e091ee1b",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Net",
+        "Random"
+      ],
+      "deps": [
+        {
+          "name": "net"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 4,
+      "bytes": 19355,
+      "readme": null
+    }
+  ]
+}

@@ -148,5 +148,8 @@ export function installCommands(record: PackageRecord, version: PackageVersion):
   const folder = record.path ? ` --path ${record.path}` : "";
   // Blood expects a package to be called like its folder or repository unless told otherwise.
   const name = (record.path || record.source).split("/").at(-1) === record.name ? "" : ` --name ${record.name}`;
-  return [`blood pkg add github:${record.source}@${version.tag}${folder}${name}`];
+  // Without these, Blood refuses a package that needs access or links C.
+  const caps = version.caps?.length ? ` --caps ${version.caps.join(",")}` : "";
+  const ffi = version.ffi ? " --allow-ffi" : "";
+  return [`blood pkg add github:${record.source}@${version.tag}${folder}${name}${caps}${ffi}`];
 }

@@ -1,0 +1,62 @@
+{
+  "id": "@r3diance/net",
+  "name": "net",
+  "source": "R3DIANCE/blood-net",
+  "official": false,
+  "path": "net",
+  "description": "TCP and UDP: an event loop for servers and clients on epoll, kqueue, WSAPoll or io_uring, message framing, limits against slow and greedy peers, a blocking client that races…",
+  "category": null,
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.1.1",
+      "tag": "v0.1.1",
+      "commit": "f1b112d92eb046fcb12f99e0ee6067c3681f9b93",
+      "publishedAt": "2026-12-26T00:39:25.000Z",
+      "digest": "3bbac1eb7763972d749221a7acf7a3ed7167f5d142c29621b044a7065714c609",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Net",
+        "Random"
+      ],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 19,
+      "bytes": 199788,
+      "readme": "9f249e33523fac63f24c94d0571bea2ad7006d71"
+    },
+    {
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "commit": "19034e97e6fc2588795712920af3cc3461833e03",
+      "publishedAt": "2026-12-26T00:32:25.000Z",
+      "digest": "b7c544798c8d9bc37049b70f53160d67454e81d69024ec220c7b3d599477c2b0",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Net",
+        "Random"
+      ],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 18,
+      "bytes": 195969,
+      "readme": null
+    }
+  ]
+}
