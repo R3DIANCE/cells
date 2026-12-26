@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Backdrop, InkFilters, Scrollbar } from "@/components/bits";
 import { CategoryRail } from "@/components/categories";
-import { Frame } from "@/components/frame";
+import { Footer, Frame } from "@/components/frame";
 import { interceptLinks, useLocation, to } from "@/lib/router";
 import { startScrolling } from "@/lib/scroller";
 import { TITLES } from "@/shared/seo";
@@ -36,6 +36,7 @@ export function App() {
         : pathname === "/publish" ? <Publish />
         : pathname.startsWith("/p/") ? <Package id={decode(pathname.slice(3))} />
         : <NotFound />}
+      <Footer />
     </>
   );
 }

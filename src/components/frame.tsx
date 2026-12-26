@@ -47,9 +47,24 @@ export function AddYourOwn() {
   );
 }
 
+/** One line across the bottom of the window, always in view. */
+export function Footer() {
+  return (
+    <footer className="footer">
+      <div>
+        <span>built by <Out href="https://github.com/R3DIANCE">R3DIANCE</Out><span className="max-md:hidden">. packages belong to their authors.</span></span>
+        <span className="flex gap-3 sm:gap-5">
+          <Out href="https://github.com/R3DIANCE/cells">index<span className="max-sm:hidden"> on GitHub</span></Out>
+          <Out href="https://github.com/anomalyco/blood/blob/dev/docs/guide/packages.md"><span className="max-sm:hidden">package </span>docs</Out>
+        </span>
+      </div>
+    </footer>
+  );
+}
+
 /**
  * Every page: the logo and `side` on the left, the search box and the content in the middle down to the edge of the window,
- * and the menu, `aside` and how to install Blood on the right. Small windows show these parts below each other, see `.shell`.
+ * and the menu, `aside` and how to install Blood on the right, above the footer. Small windows show these parts below each other, see `.shell`.
  */
 export function Frame({ intro, side, note, aside, below, children }: {
   /** Below the logo. The install box shows on small windows only along with it. */
@@ -79,11 +94,6 @@ export function Frame({ intro, side, note, aside, below, children }: {
         {aside && <aside className="hidden frame:block">{aside}</aside>}
         <AddBox className={intro ? "order-4" : "hidden frame:block"} />
         {below && <div className="hidden frame:block">{below}</div>}
-        <footer className="order-9 mt-auto flex flex-wrap justify-between gap-x-5 gap-y-0.5 border-t pt-2.5 text-[12px] text-faint">
-          <span>built by <Out href="https://github.com/R3DIANCE">R3DIANCE</Out>. packages belong to their authors.</span>
-          <Out href="https://github.com/R3DIANCE/cells">index on GitHub</Out>
-          <Out href="https://github.com/anomalyco/blood/blob/dev/docs/guide/packages.md">package docs</Out>
-        </footer>
       </div>
     </div>
   );
