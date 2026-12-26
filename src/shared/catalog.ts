@@ -22,6 +22,9 @@ export function parseCatalog(markdown: string): Catalog {
   return { entries, unaudited };
 }
 
+/** Markdown links as plain text. Descriptions are shown without markup. */
+export const unlink = (text: string) => text.replace(/\[([^\]]+)\]\([^)\s]*\)/g, "$1");
+
 /** First sentence that says what a package does, from its doc comment or README. */
 export function summarize(text: string): string {
   const paragraph = text
@@ -30,7 +33,7 @@ export function summarize(text: string): string {
     .map((p) => p.replace(/\s+/g, " ").trim())
     .find((p) => p && !/^(#|!\[|\[!|<|>|\||[-*] )/.test(p) && !/unaudited/i.test(p));
   if (!paragraph) return "";
-  const body = paragraph.replace(/^`[\w.]+`\s*:\s*/, "");
+  const body = unlink(paragraph).replace(/^`[\w.]+`\s*:\s*/, "");
   const sentence = /^.*?[.!?](?=\s|$)/.exec(body)?.[0] ?? body;
   return sentence.length > 180 ? `${sentence.slice(0, 180).replace(/\s+\S*$/, "")}…` : sentence.replace(/\.$/, "");
 }

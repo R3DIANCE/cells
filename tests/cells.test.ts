@@ -64,6 +64,7 @@ test("catalog supplies categories, early marks and warnings", () => {
 test("summary skips headings and warnings", () => {
   expect(summarize("EARLY and UNAUDITED.\n\n`x`: Parses v1.2 files. Then more.")).toBe("Parses v1.2 files");
   expect(summarize("# title\n\nReal text")).toBe("Real text");
+  expect(summarize("A tool for [Blood](https://example.org/a.b), made of parts.")).toBe("A tool for Blood, made of parts");
 });
 
 test("a package leaves out the packages nested inside it", () => {

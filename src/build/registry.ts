@@ -1,4 +1,5 @@
 import path from "node:path";
+import { unlink } from "../shared/catalog.ts";
 import { latest } from "../shared/github.ts";
 import type {
   Dependency, Metrics, PackageDetail, PackageRecord, PackageSummary, PackageVersion, ResolvedDependency, SiteIndex,
@@ -10,7 +11,10 @@ export const NO_METRICS: Metrics = { capturedAt: null, lockfiles: 0, uses: {}, a
 
 export async function readRecords(dir: string): Promise<PackageRecord[]> {
   const packages = path.join(dir, "packages");
-  return Promise.all((await jsonFiles(packages)).map((f) => readJson<PackageRecord>(path.join(packages, f), null!)));
+  return Promise.all((await jsonFiles(packages)).map(async (f) => {
+    const record = await readJson<PackageRecord>(path.join(packages, f), null!);
+    return { ...record, description: unlink(record.description) };
+  }));
 }
 
 const repoOf = (url: string) => /github\.com[/:]([^/]+\/[^/]+?)(?:\.git)?\/?$/.exec(url)?.[1]?.toLowerCase();

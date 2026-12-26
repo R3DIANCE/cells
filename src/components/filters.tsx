@@ -54,7 +54,7 @@ export function Filters({ facets, url }: { facets?: SearchResult["facets"]; url:
     <Panel facets={facets} chosen={active > 0 && active}>
       {(group, values) => {
         const on = url.searchParams.getAll(group.key);
-        if (values.length < 2 && on.length === 0) return null;
+        if (values.length === 0) return null;
         const toggle = (value: string, checked: boolean) => {
           const next = new URL(url);
           next.searchParams.delete(group.key);
