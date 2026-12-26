@@ -1,5 +1,7 @@
 import { Command, Lockup, Out, SearchBox } from "@/components/bits";
 import { SoundButton } from "@/components/sound";
+import { useIndex } from "@/lib/api";
+import { plural } from "@/lib/format";
 import { to } from "@/lib/router";
 import { INSTALL } from "@/shared/seo";
 
@@ -11,6 +13,18 @@ function Nav() {
       <a href="https://blood-lang.org/">blood-lang.org</a>
       <SoundButton />
     </nav>
+  );
+}
+
+/** What this site is, below the logo. */
+function Intro() {
+  const { data: index } = useIndex();
+  return (
+    <p className="text-[11px] leading-[1.8] [&>span]:block">
+      <span><a className="stamp" href={to("/packages")}>{index ? plural(index.packages.length, "package") : "packages"}</a> for Blood.</span>
+      <span>each version is a <a className="stamp" href={to("/publish")}>Git tag</a>.</span>
+      <span>see <a className="stamp" href={to("/packages?cap=None")}>what they can access</a>.</span>
+    </p>
   );
 }
 
@@ -66,9 +80,9 @@ export function Footer() {
  * Every page: the logo and `side` on the left, the search box and the content in the middle down to the edge of the window,
  * and the menu, `aside` and how to install Blood on the right, above the footer. Small windows show these parts below each other, see `.shell`.
  */
-export function Frame({ intro, side, note, aside, below, children }: {
-  /** Below the logo. The install box shows on small windows only along with it. */
-  intro?: React.ReactNode;
+export function Frame({ home = false, side, note, aside, below, children }: {
+  /** Small windows show the install box on the home page only. */
+  home?: boolean;
   side: React.ReactNode;
   /** Below the search box. */
   note?: React.ReactNode;
@@ -81,7 +95,7 @@ export function Frame({ intro, side, note, aside, below, children }: {
     <div className="shell">
       <div className="column">
         <header className="order-2"><Lockup size={50} /></header>
-        {intro && <div className="order-3">{intro}</div>}
+        <div className="order-3"><Intro /></div>
         <div className="side order-7">{side}</div>
       </div>
       <div className="column">
@@ -92,7 +106,7 @@ export function Frame({ intro, side, note, aside, below, children }: {
       <div className="column side">
         <div className="order-1"><Nav /></div>
         {aside && <aside className="hidden frame:block">{aside}</aside>}
-        <AddBox className={intro ? "order-4" : "hidden frame:block"} />
+        <AddBox className={home ? "order-4" : "hidden frame:block"} />
         {below && <div className="hidden frame:block">{below}</div>}
       </div>
     </div>
