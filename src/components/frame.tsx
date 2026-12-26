@@ -1,5 +1,4 @@
 import { Command, Lockup, Out, SearchBox } from "@/components/bits";
-import { SoundButton } from "@/components/sound";
 import { useIndex } from "@/lib/api";
 import { plural } from "@/lib/format";
 import { to } from "@/lib/router";
@@ -11,7 +10,6 @@ function Nav() {
       <a href={to("/packages")}>packages</a>
       <a href={to("/publish")}>publish</a>
       <a href="https://blood-lang.org/">blood-lang.org</a>
-      <SoundButton />
     </nav>
   );
 }

@@ -1,7 +1,6 @@
 /** The page's scrollbar: a blood vessel typed in characters, open where the thumb is, with cells drifting through. The page itself still scrolls natively. */
 import { noise, TONES } from "./backdrop.ts";
 import { scroller } from "./scroller.ts";
-import { BANDS, sound } from "./sound.ts";
 
 /** Width of the track in CSS pixels, and the shortest thumb. */
 export const TRACK = 14;
@@ -76,17 +75,15 @@ export function startScrollbar(canvas: HTMLCanvasElement): () => void {
         put(kind > 0.8 ? "•" : "¦", middle, y, kind > 0.8 ? TONES.red : TONES.wine, 8);
         continue;
       }
-      // With music on, the vessel is its spectrum, from bass at the top to treble.
-      const loud = sound.bands[Math.min(BANDS - 1, Math.max(0, Math.floor(((y - thumb.top) / thumb.length) * BANDS)))]!;
-      const reach = 3.6 + wide * 1.9 + Math.min(0.9, open * 0.5 + loud * 0.6);
+      const reach = 3.6 + wide * 1.9 + open * 0.5;
       const end = wide < 0.95;
       const above = y < thumb.top + thumb.length / 2;
-      const bulge = (((row - pumped) % 14) + 14) % 14 < 2 || loud > 0.75;
+      const bulge = (((row - pumped) % 14) + 14) % 14 < 2;
       const wall = bulge || open > 0.5 ? TONES.red : "#a3162c";
       put(end ? (above ? "/" : "\\") : bulge ? "(" : "│", middle - reach, y, wall);
       put(end ? (above ? "\\" : "/") : bulge ? ")" : "│", middle + reach, y, wall);
       const cell = kind > 0.82 ? "@" : kind > 0.56 ? "o" : kind > 0.36 ? "°" : kind > 0.18 ? "·" : "";
-      const lit = cell === "@" || heat > 0.7 || loud > 0.8;
+      const lit = cell === "@" || heat > 0.7;
       if (cell) put(cell, middle + (noise(id + 0.5) - 0.5) * 2.4, y, lit ? TONES.bone : cell === "·" ? "#a3162c" : TONES.red);
     }
   };
@@ -108,10 +105,10 @@ export function startScrollbar(canvas: HTMLCanvasElement): () => void {
     const moved = scroll - scrolled;
     scrolled = scroll;
     const ease = 1 - Math.exp(-seconds * 11);
-    heat = Math.max(heat * Math.exp(-seconds * 3), Math.min(1, Math.abs(moved) / 70), sound.beat * 0.6);
+    heat = Math.max(heat * Math.exp(-seconds * 3), Math.min(1, Math.abs(moved) / 70));
     open += ((hover || held !== null ? 1 : 0) - open) * ease;
-    beats += seconds * (1 + sound.level);
-    drift -= seconds * (33 + open * 20 + sound.level * 60) + moved * 0.075;
+    beats += seconds;
+    drift -= seconds * (33 + open * 20) + moved * 0.075;
     draw(at.view, thumb);
   };
 

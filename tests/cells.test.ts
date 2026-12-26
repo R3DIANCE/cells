@@ -6,7 +6,6 @@ import { installCommands, NO_METRICS, Registry } from "../src/build/registry.ts"
 import { head, mainPages, packagePage, shorten, sitemap } from "../src/build/seo.ts";
 import { scene } from "../src/lib/backdrop.ts";
 import { scrollAt, thumbAt } from "../src/lib/scrollbar.ts";
-import { BANDS, Ear, SILENCE } from "../src/lib/sound.ts";
 import { pulse, shade } from "../src/lib/cell.ts";
 import { parseCatalog, summarize } from "../src/shared/catalog.ts";
 import { digest, latest, ownFiles } from "../src/shared/github.ts";
@@ -270,41 +269,6 @@ test("the scrollbar's thumb covers the whole track and leads back to the same pl
   }
   expect(thumbAt({ view: 900, total: 900 }, 0)).toBeNull();
   expect(scrollAt({ view: 900, total: 900 }, 10)).toBe(0);
-});
-
-describe("music", () => {
-  const HZ = 48_000 / 2048;
-  /** Ten seconds at two beats a second: a low thump that fades, over a steady high note. */
-  const play = (volume: number, thump = 1) => {
-    const ear = new Ear();
-    let beats = 0, before = 0;
-    for (let f = 0; f < 600; f++) {
-      const spectrum = new Float32Array(1024);
-      spectrum[Math.round(60 / HZ)] = volume * thump * Math.exp(-((f % 30) / 60) * 12);
-      spectrum[Math.round(5000 / HZ)] = volume * 0.2;
-      const { beat } = ear.hear(spectrum, HZ, 1 / 60);
-      if (beat === 1 && before < 1) beats++;
-      before = beat;
-    }
-    return { beats, sound: ear.sound };
-  };
-  test("finds each beat, however loud the music is", () => {
-    for (const volume of [0.02, 0.2, 1]) expect(Math.abs(play(volume).beats - 20)).toBeLessThanOrEqual(1);
-  });
-  test("a steady note is no beat, and silence moves nothing", () => {
-    expect(play(0.3, 0).beats).toBe(0);
-    const { sound } = play(0);
-    expect([sound.level, sound.bass, sound.beat]).toEqual([0, 0, 0]);
-  });
-  test("every number stays between 0 and 1, and the backdrop can draw it", () => {
-    const { sound } = play(1);
-    for (const n of [...sound.bands, sound.level, sound.bass, sound.beat]) expect(n >= 0 && n <= 1).toBe(true);
-    const loud = { on: true, level: 1, bass: 1, beat: 1, bands: new Float32Array(BANDS).fill(1) };
-    const glyphs = scene(1440, 900, 3, 0, loud);
-    expect(new Set(glyphs.map((g) => `${g.x},${g.y}`)).size).toBe(glyphs.length);
-    expect(glyphs.every((g) => g.alpha > 0 && g.alpha <= 1)).toBe(true);
-    expect(glyphs.length).toBeGreaterThan(scene(1440, 900, 3, 0, SILENCE).length);
-  });
 });
 
 describe("search engines and link previews", () => {

@@ -71,7 +71,7 @@
   .side { @apply min-w-0; @variant frame { @apply min-h-0 overflow-x-hidden overflow-y-auto pb-3; } }
   .side::-webkit-scrollbar { width: 8px; }
   .column > .side { @variant frame { @apply flex-1 pr-1; } }
-  .nav { @apply flex flex-wrap justify-end gap-x-5 gap-y-1 text-[12.5px] text-[#8f8f8f]; @variant frame { @apply grid grid-cols-2 justify-items-start; } }
+  .nav { @apply flex flex-wrap justify-end gap-x-5 gap-y-1 text-[12.5px] text-[#8f8f8f]; @variant frame { @apply justify-between gap-x-3; } }
   main { @apply @container; @variant frame { @apply flex-1 pt-1; } }
   .pane { @apply flex min-w-0 flex-col; @variant frame { @apply min-h-0; } }
   /* Rows are a little wider than the text in them, and the last one in view fades out. */
