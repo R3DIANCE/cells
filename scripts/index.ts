@@ -226,6 +226,11 @@ if (command === "add") {
   }
   await writeJson(at("sources.json"), sources);
 }
+// Applied to every record, so that a changed category needs no new tag.
+for (const { repo, catalog, category } of sources) {
+  if (catalog) continue;
+  for (const record of records.values()) if (record.source === repo) record.category = category ?? null;
+}
 for (const record of records.values()) await writeJson(at("packages", `${record.id}.json`), record);
 await writeJson(at("state.json"), state);
 console.log(`${records.size} packages in the index`);

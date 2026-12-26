@@ -13,6 +13,8 @@ export interface Source {
   official?: boolean;
   /** Markdown list that supplies categories and descriptions. */
   catalog?: string;
+  /** Category of all its packages, when there is no catalog. */
+  category?: string;
 }
 
 export interface Dependency {

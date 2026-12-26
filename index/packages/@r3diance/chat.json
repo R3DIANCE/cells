@@ -5,7 +5,7 @@
   "official": false,
   "path": "examples/chat",
   "description": "A chat over TCP: a server and clients as separate programs",
-  "category": null,
+  "category": "Collections and numbers",
   "license": "MIT",
   "early": false,
   "unaudited": false,

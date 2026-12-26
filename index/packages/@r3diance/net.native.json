@@ -5,7 +5,7 @@
   "official": false,
   "path": "native",
   "description": "What Blood's standard library has no call for, as a layer for the package net: addresses of TCP peers, keepalive, broadcast, buffer sizes, multicast settings, and on Linux…",
-  "category": null,
+  "category": "Networking",
   "license": "MIT",
   "early": false,
   "unaudited": false,

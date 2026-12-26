@@ -5,7 +5,7 @@
   "official": false,
   "path": "examples",
   "description": "Small programs",
-  "category": null,
+  "category": "Networking",
   "license": "MIT",
   "early": false,
   "unaudited": false,

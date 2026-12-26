@@ -5,7 +5,7 @@
   "official": false,
   "path": "kit",
   "description": "The parts of [exudate](https://github.com/R3DIANCE/exudate) that need no server and no access to the computer: input rules on your types, signed and encrypted values, tokens,…",
-  "category": null,
+  "category": "Networking",
   "license": "MIT",
   "early": false,
   "unaudited": true,

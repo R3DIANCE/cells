@@ -86,7 +86,7 @@ export function Home() {
       <section className="band">
         <div className="rail">
           <h2 className="head">categories</h2>
-          <p className="text-muted-foreground">taken from Blood's own package list.</p>
+          <p className="text-muted-foreground">from Blood's own package list, or chosen by the author.</p>
         </div>
         <ul className="grid gap-x-8 sm:grid-cols-2 xl:grid-cols-3">
           {countCategories(index?.packages ?? []).map(([name, count]) => (

@@ -5,7 +5,7 @@
   "official": false,
   "path": "core",
   "description": "The parts of a rigid body engine that do not care about the number of dimensions: handles, the bounding box tree, contact pairs, islands, sleeping, graph colouring, filters and…",
-  "category": null,
+  "category": "Game development",
   "license": "MIT",
   "early": false,
   "unaudited": false,

@@ -15,7 +15,7 @@ import { parseManifest } from "../src/shared/manifest.ts";
 import { compareVersions } from "../src/shared/semver.ts";
 import { search, type Query } from "../src/shared/search.ts";
 import { pack, unpack } from "../src/shared/tar.ts";
-import type { PackageRecord, PackageVersion } from "../src/shared/types.ts";
+import type { PackageRecord, PackageVersion, Source } from "../src/shared/types.ts";
 
 const version = (over: Partial<PackageVersion> = {}): PackageVersion => ({
   version: "0.1.0", tag: "v0.1.0", commit: "c".repeat(40), publishedAt: "2026-01-01T00:00:00.000Z", digest: "d", changed: true,
@@ -203,12 +203,13 @@ describe("registry", () => {
 
 test("the committed index is consistent", async () => {
   const dir = path.join(import.meta.dirname, "../index");
-  const sources = new Set((await readJson<{ repo: string }[]>(path.join(dir, "sources.json"), [])).map((s) => s.repo));
+  const sources = new Map((await readJson<Source[]>(path.join(dir, "sources.json"), [])).map((s) => [s.repo, s]));
   const problems: string[] = [];
   for (const file of await jsonFiles(path.join(dir, "packages"))) {
     const r = await readJson<PackageRecord>(path.join(dir, "packages", file), null!);
     if (file !== `${r.id}.json`) problems.push(`${file}: id ${r.id}`);
     if (!sources.has(r.source)) problems.push(`${r.id}: ${r.source} is not registered`);
+    else if (!sources.get(r.source)!.catalog && r.category !== (sources.get(r.source)!.category ?? null)) problems.push(`${r.id}: category ${r.category}`);
     if (!r.description) problems.push(`${r.id}: no description`);
     if (new Set(r.versions.map((v) => v.version)).size !== r.versions.length || !r.versions.length) problems.push(`${r.id}: versions`);
     for (const v of r.versions) {

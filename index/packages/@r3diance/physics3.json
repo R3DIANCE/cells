@@ -5,7 +5,7 @@
   "official": false,
   "path": "physics3",
   "description": "3D rigid bodies: spheres, capsules, boxes and convex hulls with stacking, joints, sensors, events, ray casts and continuous collision",
-  "category": null,
+  "category": "Game development",
   "license": "MIT",
   "early": false,
   "unaudited": false,

@@ -5,7 +5,7 @@
   "official": false,
   "path": "bench",
   "description": "Compares ways to build each part of exudate",
-  "category": null,
+  "category": "Networking",
   "license": "MIT",
   "early": false,
   "unaudited": false,

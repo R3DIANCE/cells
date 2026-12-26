@@ -5,7 +5,7 @@
   "official": false,
   "path": "threads3",
   "description": "Threads for World.step_with of physics3: a layer that hands its work to std.tasks",
-  "category": null,
+  "category": "Game development",
   "license": "MIT",
   "early": false,
   "unaudited": false,

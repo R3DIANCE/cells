@@ -5,7 +5,7 @@
   "official": false,
   "path": "",
   "description": "Cron expressions and a job queue: next and previous runs, seconds, L, W and #, daylight saving, descriptions and helpful errors",
-  "category": null,
+  "category": "Systems and testing",
   "license": "MIT",
   "early": false,
   "unaudited": false,

@@ -38,10 +38,10 @@ export function Publish() {
       <Step title="3. register once" note="open a pull request that adds your repository. it is listed as @you/name.">
         <pre className={pre}>
           <i className="tk-c not-italic">// index/sources.json</i>{"\n"}
-          {"{ "}<i className="tk-s not-italic">"repo"</i>: <i className="tk-s not-italic">"you/slug"</i>{" }"}
+          {"{ "}<i className="tk-s not-italic">"repo"</i>: <i className="tk-s not-italic">"you/slug"</i>, <i className="tk-s not-italic">"category"</i>: <i className="tk-s not-italic">"Text and search"</i>{" }"}
         </pre>
         <p className="mt-2 text-muted-foreground">
-          for packages in a subfolder, add <code className="text-white">"roots": ["pkg"]</code>. later tags are picked up every hour.
+          for packages in a subfolder, add <code className="text-white">"roots": ["pkg"]</code>. without a category it is listed under Other. later tags are picked up every hour.
         </p>
         <p className="mt-2"><Out href="https://github.com/R3DIANCE/cells/edit/main/index/sources.json">edit sources.json</Out></p>
       </Step>

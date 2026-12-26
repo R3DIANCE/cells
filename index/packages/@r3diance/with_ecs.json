@@ -5,7 +5,7 @@
   "official": false,
   "path": "examples/ecs",
   "description": "Bodies beside the components of blood-ecs",
-  "category": null,
+  "category": "Game development",
   "license": "MIT",
   "early": false,
   "unaudited": false,

@@ -5,7 +5,7 @@
   "official": false,
   "path": "shared",
   "description": "Events that client and server share, on top of any connection: one contract for both sides, broadcasts and rooms, acknowledgements, requests with replies, and no lost events after…",
-  "category": null,
+  "category": "Collections and numbers",
   "license": "MIT",
   "early": false,
   "unaudited": false,

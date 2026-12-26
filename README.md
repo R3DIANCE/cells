@@ -40,7 +40,7 @@ irm https://raw.githubusercontent.com/anomalyco/blood/HEAD/tools/install/install
 
 ## Add a package
 
-Tag a version (`v0.1.0`), then add the repository to [`index/sources.json`](index/sources.json) in a pull request. That is all an author has to do.
+Tag a version (`v0.1.0`), then add the repository to [`index/sources.json`](index/sources.json) in a pull request, with a `category` such as `"Networking"` if you like. That is all an author has to do.
 
 Maintainers can do the same from a checkout, which also reads the tags right away:
 

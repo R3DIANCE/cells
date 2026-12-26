@@ -5,7 +5,7 @@
   "official": false,
   "path": "",
   "description": "Entity component system: your world is a plain struct of typed stores, with sparse-set columns, one-bit tags, smart joins, hierarchy, events, observers, change tracking and…",
-  "category": null,
+  "category": "Game development",
   "license": "MIT",
   "early": false,
   "unaudited": false,

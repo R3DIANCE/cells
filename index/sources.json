@@ -6,21 +6,27 @@
     "catalog": "pkg/README.md"
   },
   {
-    "repo": "R3DIANCE/blood-ecs"
+    "repo": "R3DIANCE/blood-ecs",
+    "category": "Game development"
   },
   {
-    "repo": "R3DIANCE/blood-cron"
+    "repo": "R3DIANCE/blood-cron",
+    "category": "Systems and testing"
   },
   {
-    "repo": "R3DIANCE/exudate"
+    "repo": "R3DIANCE/exudate",
+    "category": "Networking"
   },
   {
-    "repo": "R3DIANCE/blood-eventemitter"
+    "repo": "R3DIANCE/blood-eventemitter",
+    "category": "Collections and numbers"
   },
   {
-    "repo": "R3DIANCE/blood-net"
+    "repo": "R3DIANCE/blood-net",
+    "category": "Networking"
   },
   {
-    "repo": "R3DIANCE/blood-physics"
+    "repo": "R3DIANCE/blood-physics",
+    "category": "Game development"
   }
 ]

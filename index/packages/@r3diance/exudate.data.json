@@ -5,7 +5,7 @@
   "official": false,
   "path": "data",
   "description": "Sessions, idempotency keys, background jobs with an outbox, locks and resumable workflows in an SQLite or PostgreSQL database, on top of Blood's sql",
-  "category": null,
+  "category": "Networking",
   "license": "MIT",
   "early": false,
   "unaudited": false,

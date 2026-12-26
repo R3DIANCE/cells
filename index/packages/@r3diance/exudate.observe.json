@@ -5,7 +5,7 @@
   "official": false,
   "path": "observe",
   "description": "See what a server built with exudate does: an access log, Prometheus metrics per route, and traces that follow a request across services, ready for an OpenTelemetry collector",
-  "category": null,
+  "category": "Networking",
   "license": "MIT",
   "early": false,
   "unaudited": false,

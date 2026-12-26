@@ -5,7 +5,7 @@
   "official": false,
   "path": "net",
   "description": "TCP and UDP: an event loop for servers and clients on epoll, kqueue, WSAPoll or io_uring, message framing, limits against slow and greedy peers, a blocking client that races…",
-  "category": null,
+  "category": "Networking",
   "license": "MIT",
   "early": false,
   "unaudited": false,

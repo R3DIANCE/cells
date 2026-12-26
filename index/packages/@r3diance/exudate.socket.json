@@ -5,7 +5,7 @@
   "official": false,
   "path": "socket",
   "description": "WebSockets for servers built with Blood's http: messages to one connection or to everyone in a room, the sign-in of your app for each new connection, and limits on size, number…",
-  "category": null,
+  "category": "Networking",
   "license": "MIT",
   "early": false,
   "unaudited": false,
