@@ -13,6 +13,31 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.3.0",
+      "tag": "v0.3.0",
+      "commit": "c27a099137a2a5d9fc6b245dfd5ef5e8ee96e170",
+      "publishedAt": "2026-12-26T01:10:44.000Z",
+      "digest": "f3786d409bd3a77cb62cda5e949731ffda27db9c836250a6892261c41c3548bd",
+      "changed": true,
+      "caps": [
+        "Net",
+        "Clock",
+        "Stdio",
+        "Random",
+        "Env"
+      ],
+      "deps": [
+        {
+          "name": "eventemitter.shared"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 6,
+      "bytes": 10060,
+      "readme": null
+    },
+    {
       "version": "0.2.1",
       "tag": "v0.2.1",
       "commit": "b4bc84c450a857efe502cdc213e5c3f66e23703a",

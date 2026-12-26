@@ -1,0 +1,47 @@
+{
+  "id": "@r3diance/eventemitter.net",
+  "name": "eventemitter.net",
+  "source": "R3DIANCE/blood-eventemitter",
+  "official": false,
+  "path": "net",
+  "description": "Events between client and server over TCP: carries eventemitter.shared with net, and connects again when a connection breaks",
+  "category": null,
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.3.0",
+      "tag": "v0.3.0",
+      "commit": "c27a099137a2a5d9fc6b245dfd5ef5e8ee96e170",
+      "publishedAt": "2026-12-26T01:10:44.000Z",
+      "digest": "4f5f4ae7eea09ed46c1422057fc25d0008127df76e3480f9c6679587b9addc39",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Net",
+        "Random"
+      ],
+      "deps": [
+        {
+          "name": "eventemitter.shared"
+        },
+        {
+          "name": "net",
+          "git": {
+            "url": "https://github.com/R3DIANCE/blood-net.git",
+            "ref": "v0.1.1",
+            "path": "net"
+          }
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 4,
+      "bytes": 22517,
+      "readme": "67fb9bdb2338ef4ac358dc1666830f82f0ab4088"
+    }
+  ]
+}
