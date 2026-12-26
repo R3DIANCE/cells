@@ -13,6 +13,34 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.4.0",
+      "tag": "v0.4.0",
+      "commit": "c8cd8898c92904439bf67a9fd6d4df14c2642c34",
+      "publishedAt": "2026-12-26T15:07:48.000Z",
+      "digest": "ea1956adcd97288607f2b891dcdd8ea34614bcb168f541c11d07ba7704f236ad",
+      "changed": true,
+      "caps": [
+        "Clock"
+      ],
+      "deps": [
+        {
+          "name": "sql"
+        },
+        {
+          "name": "exudate.kit"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "sql.sqlite"
+        }
+      ],
+      "ffi": false,
+      "files": 5,
+      "bytes": 20802,
+      "readme": "07b353fdaa700f6e08a15efdb9473a6eacaa2da2"
+    },
+    {
       "version": "0.3.0",
       "tag": "v0.3.0",
       "commit": "83fb97084d0a6e5930d66fbd655e1cb8929da6f1",

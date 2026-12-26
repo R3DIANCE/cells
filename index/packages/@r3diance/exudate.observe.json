@@ -13,6 +13,42 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.4.0",
+      "tag": "v0.4.0",
+      "commit": "c8cd8898c92904439bf67a9fd6d4df14c2642c34",
+      "publishedAt": "2026-12-26T15:07:48.000Z",
+      "digest": "2e7a758de2ceced5912514eb55090c3d790ea21478154e35cdc3c4d9fb3e0e4b",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler"
+      ],
+      "deps": [
+        {
+          "name": "http"
+        },
+        {
+          "name": "exudate"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "log"
+        },
+        {
+          "name": "log.otlp"
+        }
+      ],
+      "ffi": false,
+      "files": 5,
+      "bytes": 25537,
+      "readme": "f906e7d299cf50642eb2363c1a29a41020731f45"
+    },
+    {
       "version": "0.3.0",
       "tag": "v0.3.0",
       "commit": "83fb97084d0a6e5930d66fbd655e1cb8929da6f1",
