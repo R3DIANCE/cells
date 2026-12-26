@@ -1,0 +1,31 @@
+{
+  "id": "@dava96/columns",
+  "name": "columns",
+  "source": "Dava96/columns",
+  "official": false,
+  "path": "",
+  "description": "Structure-of-arrays collections for Blood",
+  "category": "Collections and numbers",
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "commit": "0bb2549932ef9c3c9bbdf92004565373c44c7dc7",
+      "publishedAt": "2026-12-26T13:19:36.000Z",
+      "digest": "5a0444caed7e66cada05a2da6e677f04e5bc30ef4ab940f7e015176a5b4dfeea",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 13,
+      "bytes": 45485,
+      "readme": "d0435d604ab4cfabedf71643ddc532c8859ac5a1"
+    }
+  ]
+}

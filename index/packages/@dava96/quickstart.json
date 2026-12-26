@@ -1,0 +1,35 @@
+{
+  "id": "@dava96/quickstart",
+  "name": "quickstart",
+  "source": "Dava96/columns",
+  "official": false,
+  "path": "examples/quickstart",
+  "description": "The application manifest lists exactly one dependency, columns",
+  "category": "Collections and numbers",
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": true,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "commit": "0bb2549932ef9c3c9bbdf92004565373c44c7dc7",
+      "publishedAt": "2026-12-26T13:19:36.000Z",
+      "digest": "1e2efd40afe570d12af658d7487d58dfd665281e1c551cd45423ea4b050b715c",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "columns"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 12,
+      "bytes": 38975,
+      "readme": "16651a7a425ab056dd6f5fa80fbeea06e5b5ea0b"
+    }
+  ]
+}
