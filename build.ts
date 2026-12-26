@@ -47,9 +47,12 @@ await copyFile(path.join(import.meta.dirname, "src", GOOGLE), path.join(outdir, 
 
 const records = registry.all();
 const listed = registry.site().packages;
+const pages = mainPages(site, listed);
 await Promise.all([
   ...["og.png", "icon-180.png", "icon-192.png", "icon-512.png"].map((f) => copyFile(path.join(import.meta.dirname, "src/images", f), path.join(outdir, f))),
-  ...Object.entries(mainPages(site, listed)).map(([name, page]) => writePage(`${name}.html`, page)),
+  ...Object.entries(pages).map(([name, page]) => writePage(`${name}.html`, page)),
+  // The former address of the list, see lib/router.ts. Its canonical address is the home page.
+  writePage("packages.html", pages.index),
   ...records.map(async (r) => writePage(`p/${r.id}.html`, packagePage(site, await registry.detail(r, latest(r.versions))))),
   write(path.join(outdir, "site.webmanifest"), manifest(base)),
   // The next build falls back to these numbers when GitHub cannot be read, see site.yml.
@@ -57,7 +60,7 @@ await Promise.all([
   // Crawlers only read this one when the site has a domain of its own.
   write(path.join(outdir, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`),
   write(path.join(outdir, "sitemap.xml"), sitemap(site, [
-    ...["", "packages", "publish"].map((p) => ({ path: p })),
+    ...["", "publish"].map((p) => ({ path: p })),
     ...listed.map((p) => ({ path: `p/${p.id}`, changed: p.updatedAt })),
   ])),
 ]);

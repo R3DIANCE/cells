@@ -73,7 +73,7 @@ const list = (site: string, packages: PackageSummary[]) =>
   `<ul>${packages.map((p) => `<li><a href="${escapeHtml(`${site}/p/${encodeURI(p.id)}`)}">${escapeHtml(p.id)}</a> ${escapeHtml(p.version)}: ${escapeHtml(p.description)}</li>`).join("")}</ul>`;
 
 /** The pages that are not about one package. `packages` are the listed ones. */
-export function mainPages(site: string, packages: PackageSummary[]): Record<"index" | "packages" | "publish" | "404", Page> {
+export function mainPages(site: string, packages: PackageSummary[]): Record<"index" | "publish" | "404", Page> {
   const popular = [...packages].sort((a, b) => b.uses - a.uses);
   return {
     index: {
@@ -84,17 +84,11 @@ export function mainPages(site: string, packages: PackageSummary[]): Record<"ind
         author: { "@type": "Person", name: "R3DIANCE", url: "https://github.com/R3DIANCE" },
         potentialAction: {
           "@type": "SearchAction",
-          target: { "@type": "EntryPoint", urlTemplate: `${site}/packages?q={search_term_string}` },
+          target: { "@type": "EntryPoint", urlTemplate: `${site}/?q={search_term_string}` },
           "query-input": "required name=search_term_string",
         },
       }],
-      body: `<h1>Cells: packages for Blood</h1><p>${packages.length} packages for the Blood language. Every version comes from a Git tag, and each one lists what it can access before you add it.</p><h2>Install Blood</h2><p>In PowerShell. It also puts blood.exe on your PATH.</p><pre>${INSTALL}</pre><p>Then add a package:</p><pre>blood pkg add csv</pre><h2>Popular packages</h2>${list(site, popular.slice(0, 20))}`,
-    },
-    packages: {
-      path: "packages", title: TITLES.packages,
-      description: `All ${packages.length} indexed packages for the Blood language. Filter by category, capability and status, sort by usage, and add them with blood pkg.`,
-      data: [trail(site, ["Packages", "packages"])],
-      body: `<h1>Blood packages</h1>${list(site, popular)}`,
+      body: `<h1>Cells: packages for Blood</h1><p>${packages.length} packages for the Blood language. Every version comes from a Git tag, and each one lists what it can access before you add it.</p><h2>Install Blood</h2><p>In PowerShell. It also puts blood.exe on your PATH.</p><pre>${INSTALL}</pre><p>Then add a package:</p><pre>blood pkg add csv</pre><h2>Packages</h2>${list(site, popular)}`,
     },
     publish: {
       path: "publish", title: TITLES.publish,
@@ -126,7 +120,7 @@ export function packagePage(site: string, d: PackageDetail): Page {
         ...(r.license && { license: /^[\w.+-]+$/.test(r.license) ? `https://spdx.org/licenses/${r.license}.html` : r.license }),
         ...(r.category && { keywords: r.category }),
       },
-      trail(site, ["Packages", "packages"], [r.id, path]),
+      trail(site, [r.id, path]),
     ],
     body: `<h1>${escapeHtml(r.id)} ${escapeHtml(v.version)}</h1><p>${escapeHtml(r.description)}</p><pre>${d.install.map(escapeHtml).join("\n")}</pre>${d.readmeHtml ?? ""}<p><a href="${escapeHtml(d.links.source)}">Source</a></p>`,
   };

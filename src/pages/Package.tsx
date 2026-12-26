@@ -111,7 +111,7 @@ export function Package({ id }: { id: string }) {
         <Fact label="size">{bytes(current.bytes)}, {plural(current.files, "file")}</Fact>
         {record.license && <Fact label="license">{record.license}</Fact>}
         {record.category && (
-          <Fact label="category"><a className="hover:text-destructive" href={to(`/packages?category=${encodeURIComponent(record.category)}`)}>{record.category}</a></Fact>
+          <Fact label="category"><a className="hover:text-destructive" href={to(`/?category=${encodeURIComponent(record.category)}`)}>{record.category}</a></Fact>
         )}
       </dl>
       <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1">

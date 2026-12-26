@@ -94,7 +94,7 @@ export function FilterLinks({ id }: { id?: string }) {
                 const on = ticked.includes(f.value);
                 return (
                   <li key={f.value}>
-                    <a className={`${OPTION} ${on ? "text-white" : ""}`} aria-current={on ? "true" : undefined} href={to(`/packages?${new URLSearchParams({ [group.key]: f.value })}`)}>
+                    <a className={`${OPTION} ${on ? "text-white" : ""}`} aria-current={on ? "true" : undefined} href={to(`/?${new URLSearchParams({ [group.key]: f.value })}`)}>
                       <span aria-hidden="true" className={`grid size-3.5 shrink-0 place-content-center border transition-colors ${on ? "border-primary bg-primary text-primary-foreground" : "border-input bg-input/30 group-hover:border-primary"}`}>
                         {on && <CheckIcon className="size-3" />}
                       </span>

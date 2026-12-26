@@ -7,6 +7,13 @@ const base = document.querySelector<HTMLMetaElement>('meta[name="base"]')?.conte
 /** Address of a page or data file, given its path inside the site. */
 export const to = (path: string) => base + path;
 
+/** The package list used to have a page of its own. Links to it lead to the home page, with their search and filters. */
+const moved = (path: string) => path.replace(/^\/packages(?=$|[?#])/, "/");
+{
+  const here = location.pathname.slice(base.length) + location.search + location.hash;
+  if (moved(here) !== here) history.replaceState(history.state, "", to(moved(here)));
+}
+
 const listeners = new Set<() => void>();
 const notify = () => listeners.forEach((l) => l());
 /** How far an entry of the history was scrolled when it was left, and how long its package list had grown. */
@@ -38,6 +45,7 @@ export function useLocation(): URL {
 
 /** Goes to a path inside the site. */
 export function navigate(path: string, options: { replace?: boolean; keepScroll?: boolean } = {}): void {
+  path = moved(path);
   if (options.replace) history.replaceState(null, "", to(path));
   else {
     const now: Left = { top: scroller().scrollTop, shown: document.querySelectorAll(".packages > li").length };

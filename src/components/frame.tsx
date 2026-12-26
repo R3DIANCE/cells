@@ -7,7 +7,6 @@ import { INSTALL } from "@/shared/seo";
 function Nav() {
   return (
     <nav aria-label="Main" className="nav [&_a:hover]:text-white">
-      <a href={to("/packages")}>packages</a>
       <a href={to("/publish")}>publish</a>
       <a href="https://blood-lang.org/">blood-lang.org</a>
     </nav>
@@ -19,9 +18,9 @@ function Intro() {
   const { data: index } = useIndex();
   return (
     <div className="lines">
-      <p><a className="stamp" href={to("/packages")}>{index ? plural(index.packages.length, "package") : "packages"}</a> for Blood.</p>
+      <p><a className="stamp" href={to("/")}>{index ? plural(index.packages.length, "package") : "packages"}</a> for Blood.</p>
       <p>each version is a <a className="stamp" href={to("/publish")}>Git tag</a>.</p>
-      <p>see <a className="stamp" href={to("/packages?cap=None")}>what they can access</a>.</p>
+      <p>see <a className="stamp" href={to("/?cap=None")}>what they can access</a>.</p>
     </div>
   );
 }

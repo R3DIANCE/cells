@@ -112,7 +112,7 @@ let keepFocus = false;
 export function SearchBox({ className }: { className?: string }) {
   const url = useLocation();
   const input = useRef<HTMLInputElement>(null);
-  const onList = url.pathname === "/packages";
+  const onList = url.pathname === "/";
   const [value, setValue] = useState(onList ? (url.searchParams.get("q") ?? "") : "");
   const [seen, setSeen] = useState(url.href);
   if (seen !== url.href) {
@@ -135,7 +135,7 @@ export function SearchBox({ className }: { className?: string }) {
   }, []);
 
   const go = (q: string, replace: boolean) => {
-    const next = new URL(onList ? url.href : "/packages", location.origin);
+    const next = new URL(onList ? url.href : "/", location.origin);
     if (q.trim()) next.searchParams.set("q", q.trim());
     else next.searchParams.delete("q");
     keepFocus = !onList;
