@@ -8,12 +8,10 @@
 @font-face { font-family: "Anton"; src: url("./fonts/anton.woff2") format("woff2"); font-display: swap; }
 
 /* A window with room for a fixed frame, where only the list or text scrolls. Also in lib/scroller.ts. */
-@custom-variant frame (@media (min-width: 64rem) and (min-height: 38.75rem));
+@custom-variant frame (@media (min-width: 64rem) and (min-height: 30rem));
 
 @layer base {
-  html { scrollbar-gutter: stable; scroll-padding-top: 8rem; }
-  #root { @variant frame { @apply flex h-dvh flex-col overflow-hidden; } }
-  main { @variant frame { @apply flex min-h-0 flex-1 flex-col; } }
+  html { scrollbar-gutter: stable; scroll-padding-top: 4rem; }
   body {
     @apply m-0 min-h-svh font-sans text-[14px] leading-[1.6] antialiased;
     font-variant-ligatures: none;
@@ -44,18 +42,27 @@
 }
 
 @layer components {
-  .page { @apply mx-auto w-full max-w-[1360px]; padding-inline: clamp(16px, 5vw, 72px); }
-
-  /* Page band: a narrow rail of context beside the content. */
-  .band { @apply grid grid-cols-[minmax(0,1fr)] items-start gap-x-10 gap-y-4 lg:grid-cols-[220px_minmax(0,1fr)]; padding-block: clamp(18px, 2vw, 28px); }
-  .band + .band { @apply border-t; }
-
-  /* The frame. Smaller windows scroll as a whole, below a search box that stays. */
-  .bar { @media (min-height: 30rem) { @apply sticky top-0 z-30 bg-background; } @variant frame { @apply static bg-transparent; } }
-  .side { @apply min-w-0 lg:sticky lg:top-16 lg:max-h-[calc(100svh-4rem)] lg:overflow-y-auto; @variant frame { @apply static max-h-none pr-1; } }
+  /* Three columns as tall as the window. Smaller windows put the parts in them below each other by their `order`, and scroll as a whole. */
+  .shell {
+    @apply mx-auto flex w-full max-w-[1680px] flex-col gap-y-3 py-4;
+    padding-inline: clamp(16px, 5vw, 72px);
+    @variant frame {
+      @apply grid h-dvh grid-rows-[minmax(0,1fr)] py-0;
+      grid-template-columns: clamp(222px, 17vw, 260px) minmax(0, 1fr) clamp(250px, 21vw, 330px);
+      column-gap: clamp(22px, 2.4vw, 40px);
+      padding-inline: clamp(20px, 2.6vw, 48px);
+    }
+  }
+  .column { @apply contents; @variant frame { @apply flex min-h-0 min-w-0 flex-col gap-3 pt-4; } }
+  .column > * { @variant frame { order: 0 !important; } }
+  /* The search box stays while a small window scrolls. */
+  .bar { @media (min-height: 30rem) { @apply sticky top-0 z-30 bg-background py-1; } @variant frame { @apply static bg-transparent py-0; } }
+  .side { @apply min-w-0; @variant frame { @apply min-h-0 overflow-x-hidden overflow-y-auto pb-3; } }
   .side::-webkit-scrollbar { width: 8px; }
+  .column > .side { @variant frame { @apply flex-1 pr-1; } }
+  .nav { @apply flex flex-wrap justify-end gap-x-5 gap-y-1 text-[12.5px] text-[#8f8f8f]; @variant frame { @apply grid grid-cols-2 justify-items-start; } }
+  main { @apply @container; @variant frame { @apply flex-1 pt-1; } }
   .pane { @apply flex min-w-0 flex-col; @variant frame { @apply min-h-0; } }
-  .split { @apply lg:grid-cols-[240px_minmax(0,1fr)]; @variant frame { @apply min-h-0 flex-1 grid-rows-[minmax(0,1fr)] items-stretch pb-0; } }
   /* Rows are a little wider than the text in them, and the last one in view fades out. */
   .scroller {
     @variant frame {
@@ -66,6 +73,12 @@
   html.own-scrollbar .scroller { scrollbar-width: none; }
   html.own-scrollbar .scroller::-webkit-scrollbar { display: none; }
 
+  /* Part of a page: a narrow rail of context beside the content. */
+  .band {
+    @apply grid grid-cols-[minmax(0,1fr)] items-start gap-x-8 gap-y-3 py-5;
+    @container (min-width: 44rem) { grid-template-columns: 220px minmax(0, 1fr); }
+  }
+  .band + .band { @apply border-t; }
   .rail { @apply flex flex-col items-start gap-1.5; }
   .head { @apply font-head text-[17px] leading-[1.3] tracking-[.02em] uppercase; }
 
@@ -104,7 +117,7 @@
   }
 
   /* Package lists read as tables without rules, like the benchmark rows. */
-  .cols { @apply grid grid-cols-[minmax(0,1fr)_auto] gap-x-5 md:grid-cols-[minmax(0,1fr)_5rem_5rem_6.5rem]; }
+  .cols { @apply grid grid-cols-[minmax(0,1fr)_auto] gap-x-5 @[600px]:grid-cols-[minmax(0,1fr)_5rem_5rem_6.5rem]; }
 
   .prose { @apply min-w-0 text-[#d0d0d0]; overflow-wrap: anywhere; }
   .prose > :first-child { margin-top: 0; }

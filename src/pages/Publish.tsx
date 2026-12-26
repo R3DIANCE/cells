@@ -1,5 +1,7 @@
 import { useEffect } from "react";
 import { Command, Out } from "@/components/bits";
+import { CategoryRail } from "@/components/categories";
+import { Frame } from "@/components/frame";
 import { TITLES } from "@/shared/seo";
 
 export function Step({ id, title, note, children }: { id?: string; title: string; note: React.ReactNode; children: React.ReactNode }) {
@@ -19,7 +21,8 @@ const pre = "overflow-x-auto bg-secondary px-4 py-2.5 text-[13px] leading-[1.65]
 export function Publish() {
   useEffect(() => { document.title = TITLES.publish; }, []);
   return (
-    <div>
+    <Frame side={<CategoryRail />}>
+      <div className="scroller">
       <h1 className="font-head text-[26px] leading-tight">publish a package</h1>
       <p className="mt-1 mb-3 max-w-[68ch] text-muted-foreground">
         Blood fetches packages straight from Git. Cells doesn't host your code: it reads your tags and makes them searchable.
@@ -45,6 +48,7 @@ export function Publish() {
         </p>
         <p className="mt-2"><Out href="https://github.com/R3DIANCE/cells/edit/main/index/sources.json">edit sources.json</Out></p>
       </Step>
-    </div>
+      </div>
+    </Frame>
   );
 }

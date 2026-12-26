@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
-import { Command, Failure, Lockup, Out, PackageList, SearchBox } from "@/components/bits";
+import { Failure, PackageList } from "@/components/bits";
 import { CategoryRail } from "@/components/categories";
+import { AddYourOwn, Frame } from "@/components/frame";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useIndex } from "@/lib/api";
 import { ago, plural } from "@/lib/format";
 import { to } from "@/lib/router";
-import { INSTALL, TITLES } from "@/shared/seo";
+import { TITLES } from "@/shared/seo";
 import { parseQuery, search } from "@/shared/search";
+import type { SiteIndex } from "@/shared/types";
 
 const LISTS = ["popular", "downloads", "newest", "updated"] as const;
 type List = (typeof LISTS)[number];
@@ -16,36 +18,22 @@ function Top({ sort }: { sort: List }) {
   const items = useMemo(() => index && search(index.packages, parseQuery(new URLSearchParams({ sort }))).items, [index, sort]);
   if (error) return <Failure message={error} retry={retry} />;
   if (!items) return <div className="min-h-[500px]" aria-busy="true" />;
-  return (
-    <PackageList items={items} when={sort === "newest" ? "createdAt" : "updatedAt"}>
-      <section className="mt-5 max-w-[810px] border-t pt-4">
-        <h2 className="head">add your own</h2>
-        <p className="mb-2 text-muted-foreground">
-          tag a release, then register the repository once. new tags are picked up every hour. <a className="text-primary hover:text-white" href={to("/publish")}>how to publish</a>
-        </p>
-        <Command lines={["git tag v0.1.0 && git push --tags"]} />
-      </section>
-    </PackageList>
-  );
+  return <PackageList items={items} when={sort === "newest" ? "createdAt" : "updatedAt"} />;
 }
 
-/** How to get Blood and add a package, beside the logo. */
-function AddBox() {
+/** What "popular" means, on one line at any width. */
+function Counted({ index }: { index: SiteIndex | null }) {
   return (
-    <section aria-labelledby="add-box" className="add-box">
-      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2">
-        <h2 id="add-box" className="font-head text-[17px] leading-tight text-white">install blood</h2>
-        <a className="bg-primary px-2.5 py-0.5 text-[13px] font-bold text-[#0a0a0a] transition-colors hover:bg-[#f23652]" href="https://blood-lang.org/">other systems</a>
-      </div>
-      <div className="mt-2.5 flex flex-col gap-1.5">
-        <Command compact lines={[INSTALL]} />
-        <Command compact lines={["blood pkg add csv"]} />
-      </div>
-      <p className="mt-2 flex flex-wrap justify-between gap-x-5 text-[13px] text-muted-foreground">
-        <span>for PowerShell, adds blood to PATH</span>
-        <Out href="https://github.com/anomalyco/blood/blob/dev/docs/guide/packages.md">all commands</Out>
+    <div className="@container">
+      <p className="min-h-[18px] text-center text-[11px] leading-[18px] whitespace-nowrap text-faint @[570px]:text-[12px]">
+        {index?.capturedAt && (
+          <>
+            popular ranks by use in {index.lockfiles.toLocaleString("en")} <span className="@max-[570px]:hidden">public </span>lockfiles
+            <span className="@max-[570px]:hidden"> on GitHub</span><span className="@max-[345px]:hidden"> · <span className="@max-[570px]:hidden">counted </span>{ago(index.capturedAt)}</span>
+          </>
+        )}
       </p>
-    </section>
+    </div>
   );
 }
 
@@ -55,40 +43,27 @@ export function Home() {
   useEffect(() => { document.title = TITLES.home; }, []);
 
   return (
-    <>
-      <section className="pt-1">
-        <div className="grid items-center gap-x-8 gap-y-5 lg:grid-cols-[minmax(0,1fr)_390px] xl:grid-cols-[minmax(0,1fr)_520px]">
-          <div className="min-w-0">
-            <Lockup size={50} />
-            <h1 className="sr-only">Cells: packages for Blood</h1>
-            <p className="mt-4 max-w-[68ch] leading-[1.7]">
-              <a className="stamp" href={to("/packages")}>{index ? plural(index.packages.length, "package") : "packages"}</a> for the Blood language.<br />
-              every version comes from a <a className="stamp" href={to("/publish")}>Git tag</a>.<br />
-              each one lists <a className="stamp" href={to("/packages?cap=None")}>what it can access</a> before you add it.
-            </p>
-          </div>
-          <AddBox />
-        </div>
-      </section>
-      <div className="bar mt-3 py-1"><SearchBox className="mx-auto max-w-[810px]" /></div>
-      <p className="mt-1 min-h-[18px] text-center text-[11px] leading-[18px] whitespace-nowrap text-faint sm:text-[12px]">
-          {index?.capturedAt && (
-            <>
-              popular ranks by use in {index.lockfiles.toLocaleString("en")} <span className="max-sm:hidden">public </span>lockfiles
-              <span className="max-sm:hidden"> on GitHub</span><span className="max-[389px]:hidden"> · <span className="max-sm:hidden">counted </span>{ago(index.capturedAt)}</span>
-            </>
-          )}
-      </p>
-
-      <section aria-label="Packages" className="band split">
-        <CategoryRail />
-        <Tabs className="pane" value={list} onValueChange={(v) => setList(v as List)}>
-          <TabsList aria-label="Package lists">
-            {LISTS.map((l) => <TabsTrigger key={l} value={l}>{l}</TabsTrigger>)}
-          </TabsList>
-          <TabsContent value={list} className="pane flex-1 pt-2.5"><Top key={list} sort={list} /></TabsContent>
-        </Tabs>
-      </section>
-    </>
+    <Frame
+      intro={(
+        <>
+          <h1 className="sr-only">Cells: packages for Blood</h1>
+          <p className="text-[13px] leading-[1.75] [&>span]:block">
+            <span><a className="stamp" href={to("/packages")}>{index ? plural(index.packages.length, "package") : "packages"}</a> for Blood.</span>
+            <span>each version is a <a className="stamp" href={to("/publish")}>Git tag</a>.</span>
+            <span>see <a className="stamp" href={to("/packages?cap=None")}>what they can access</a>.</span>
+          </p>
+        </>
+      )}
+      side={<CategoryRail />}
+      note={<Counted index={index} />}
+      below={<AddYourOwn />}
+    >
+      <Tabs className="pane flex-1" value={list} onValueChange={(v) => setList(v as List)}>
+        <TabsList aria-label="Package lists">
+          {LISTS.map((l) => <TabsTrigger key={l} value={l}>{l}</TabsTrigger>)}
+        </TabsList>
+        <TabsContent value={list} className="pane flex-1 pt-2.5"><Top key={list} sort={list} /></TabsContent>
+      </Tabs>
+    </Frame>
   );
 }

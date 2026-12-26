@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { Failure, PackageList } from "@/components/bits";
 import { OPTION } from "@/components/categories";
+import { AddYourOwn, Frame } from "@/components/frame";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useIndex } from "@/lib/api";
@@ -65,15 +66,16 @@ export function Packages() {
     .map((g) => <Filter key={g.key} group={g} facets={data.facets[g.key]} url={url} />);
 
   return (
-    <div className="band split">
-      <aside aria-label="Filters" className="side">
-        <details className="lg:hidden">
+    <Frame below={<AddYourOwn />} side={(
+      <section aria-label="Filters">
+        <details className="frame:hidden">
           <summary className="cursor-pointer text-primary">filters{active > 0 && ` (${active})`}</summary>
           <div className="mt-3 grid gap-4 sm:grid-cols-2">{filters}</div>
         </details>
-        <div className="hidden gap-4 lg:grid">{filters}</div>
-      </aside>
-      <section className="pane" aria-busy={!data && !error}>
+        <div className="hidden gap-4 frame:grid">{filters}</div>
+      </section>
+    )}>
+      <section className="pane flex-1" aria-busy={!data && !error}>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
           <div className="flex flex-wrap items-baseline gap-x-5">
             <h1 className="head" aria-live="polite">{data ? plural(data.total, "package") : "packages"}</h1>
@@ -102,6 +104,6 @@ export function Packages() {
           )
         )}
       </section>
-    </div>
+    </Frame>
   );
 }

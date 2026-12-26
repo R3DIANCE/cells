@@ -102,7 +102,7 @@ export function Command({ lines, compact = false }: { lines: string[]; compact?:
   );
 }
 
-/** Set when a search leaves the home page, whose box is replaced by the one in the header. */
+/** Set when a search leads to the package list, which has a box of its own. */
 let keepFocus = false;
 
 export function SearchBox({ className }: { className?: string }) {
@@ -134,7 +134,7 @@ export function SearchBox({ className }: { className?: string }) {
     const next = new URL(onList ? url.href : "/packages", location.origin);
     if (q.trim()) next.searchParams.set("q", q.trim());
     else next.searchParams.delete("q");
-    keepFocus = url.pathname === "/";
+    keepFocus = !onList;
     navigate(next.pathname + next.search, { replace, keepScroll: replace });
   };
 
@@ -185,7 +185,7 @@ const BATCH = 25;
  * Grows while it is scrolled. The headings stay in place where only the list scrolls.
  * Give it a `key` that changes with its contents, so that it starts again at the top.
  */
-export function PackageList({ items, when = "updatedAt", children }: { items: PackageSummary[]; when?: "updatedAt" | "createdAt"; children?: React.ReactNode }) {
+export function PackageList({ items, when = "updatedAt" }: { items: PackageSummary[]; when?: "updatedAt" | "createdAt" }) {
   // Going back finds the list as long as it was.
   const [shown, setShown] = useState(() => Math.max(BATCH, left()?.shown ?? 0));
   const end = useRef<HTMLDivElement>(null);
@@ -204,8 +204,8 @@ export function PackageList({ items, when = "updatedAt", children }: { items: Pa
     <>
       <div className="cols pb-1.5 text-faint" aria-hidden="true">
         <span>package</span>
-        <span className="hidden text-right md:block">used by</span>
-        <span className="hidden text-right md:block">downloads</span>
+        <span className="hidden text-right @[600px]:block">used by</span>
+        <span className="hidden text-right @[600px]:block">downloads</span>
         <span className="text-right">{when === "updatedAt" ? "updated" : "added"}</span>
       </div>
       <div className="scroller">
@@ -221,14 +221,14 @@ export function PackageList({ items, when = "updatedAt", children }: { items: Pa
                 </span>
                 <span className="line-clamp-2 text-muted-foreground">{p.description}</span>
               </span>
-              <span className="hidden text-right md:block"><span className="sr-only">used by </span>{plural(p.uses, "repo")}</span>
-              <span className="hidden text-right md:block"><span className="sr-only">downloads </span>{count(p.downloads)}</span>
+              <span className="hidden text-right @[600px]:block"><span className="sr-only">used by </span>{plural(p.uses, "repo")}</span>
+              <span className="hidden text-right @[600px]:block"><span className="sr-only">downloads </span>{count(p.downloads)}</span>
               <span className="text-right text-muted-foreground"><When iso={p[when]} /></span>
             </a>
           </li>
         ))}
       </ul>
-      {more ? <div ref={end} className="h-px" /> : children}
+      {more && <div ref={end} className="h-px" />}
       </div>
     </>
   );

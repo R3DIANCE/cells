@@ -1,7 +1,7 @@
 /** What scrolls. In a large window only the list or text does (`.scroller`), while the rest of the page stays in place. Elsewhere it is the whole page. */
 
 /** The same condition as the `frame` variant in index.css. */
-const frame = typeof matchMedia === "undefined" ? null : matchMedia("(min-width: 64rem) and (min-height: 38.75rem)");
+const frame = typeof matchMedia === "undefined" ? null : matchMedia("(min-width: 64rem) and (min-height: 30rem)");
 
 /** The scrolling part inside the page, or null when the whole page scrolls. */
 export const pane = () => (frame?.matches ? document.querySelector<HTMLElement>(".scroller") : null);

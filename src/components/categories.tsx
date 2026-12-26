@@ -32,12 +32,12 @@ export function CategoryRail({ id }: { id?: string }) {
     </ul>
   );
   return (
-    <nav aria-label="Categories" className="side">
-      <details className="lg:hidden">
+    <nav aria-label="Categories">
+      <details className="frame:hidden">
         <summary className="cursor-pointer text-primary">categories{current && <span className="text-faint"> · {current}</span>}</summary>
         <div className="mt-2 max-w-md">{list}</div>
       </details>
-      <div className="hidden lg:block">
+      <div className="hidden frame:block">
         <h2 className="mb-1 text-[12px] text-faint">category</h2>
         {list}
       </div>

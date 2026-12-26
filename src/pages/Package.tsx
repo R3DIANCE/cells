@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import { NotFound } from "@/App";
 import { Command, Failure, Flags, Out, When } from "@/components/bits";
+import { CategoryRail } from "@/components/categories";
+import { Frame } from "@/components/frame";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useApi } from "@/lib/api";
@@ -84,16 +86,44 @@ export function Package({ id }: { id: string }) {
 
   useEffect(() => { document.title = packageTitle(id); }, [id]);
 
+  const page = (content: React.ReactNode, aside?: React.ReactNode) => (
+    <Frame side={<CategoryRail id={id} />} aside={aside}><div className="scroller">{content}</div></Frame>
+  );
   if (status === 404) return <NotFound what={version ? "version" : "package"} />;
-  if (error) return <div className="pb-10"><Failure message={error} retry={retry} /></div>;
-  if (!d) return <div className="min-h-svh" aria-busy="true" />;
+  if (error) return page(<Failure message={error} retry={retry} />);
+  if (!d) return page(<div className="min-h-svh" aria-busy="true" />);
 
   const { record, current, summary } = d;
   const wanted = url.searchParams.get("tab");
   const tab = TABS.find((t) => t === wanted) ?? "readme";
   const counts = { readme: null, versions: record.versions.length, dependencies: d.deps.length, dependents: d.dependents.length };
 
-  return (
+  const facts = (
+    <>
+      <Command lines={d.install} />
+      <dl className="mt-3 grid gap-x-8 text-[13px] sm:max-lg:grid-cols-2">
+        <Fact label="used by">{plural(summary.uses, "public repo")}</Fact>
+        <Fact label="downloads">{summary.downloads.toLocaleString("en")}</Fact>
+        <Fact label="published">{date(current.publishedAt)}</Fact>
+        <Fact label="can access">
+          {current.caps === null ? "no limit set" : current.caps.length === 0 ? "nothing" : current.caps.map(capLabel).join(", ")}
+        </Fact>
+        <Fact label="code">{current.ffi ? "links C" : "pure Blood"}</Fact>
+        <Fact label="size">{bytes(current.bytes)}, {plural(current.files, "file")}</Fact>
+        {record.license && <Fact label="license">{record.license}</Fact>}
+        {record.category && (
+          <Fact label="category"><a className="hover:text-destructive" href={to(`/packages?category=${encodeURIComponent(record.category)}`)}>{record.category}</a></Fact>
+        )}
+      </dl>
+      <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
+        <Out href={d.links.source}>source</Out>
+        <Out href={d.links.manifest}>manifest</Out>
+        {d.usage[current.version]?.archive && <a className="text-primary hover:text-white" href={d.usage[current.version]!.archive!}>download .tar.gz</a>}
+      </p>
+    </>
+  );
+
+  return page(
     <article className="pb-7">
       <header>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -117,70 +147,47 @@ export function Package({ id }: { id: string }) {
         )}
       </header>
 
-      <div className="mt-4 grid items-start gap-x-10 gap-y-5 xl:grid-cols-[minmax(0,1fr)_310px]">
-        <aside className="min-w-0 xl:order-last">
-          <Command lines={d.install} />
-          <dl className="mt-3 grid gap-x-8 sm:max-xl:grid-cols-2">
-            <Fact label="used by">{plural(summary.uses, "public repo")}</Fact>
-            <Fact label="downloads">{summary.downloads.toLocaleString("en")}</Fact>
-            <Fact label="published">{date(current.publishedAt)}</Fact>
-            <Fact label="can access">
-              {current.caps === null ? "no limit set" : current.caps.length === 0 ? "nothing" : current.caps.map(capLabel).join(", ")}
-            </Fact>
-            <Fact label="code">{current.ffi ? "links C" : "pure Blood"}</Fact>
-            <Fact label="size">{bytes(current.bytes)}, {plural(current.files, "file")}</Fact>
-            {record.license && <Fact label="license">{record.license}</Fact>}
-            {record.category && (
-              <Fact label="category"><a className="hover:text-destructive" href={to(`/packages?category=${encodeURIComponent(record.category)}`)}>{record.category}</a></Fact>
-            )}
-          </dl>
-          <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
-            <Out href={d.links.source}>source</Out>
-            <Out href={d.links.manifest}>manifest</Out>
-            {d.usage[current.version]?.archive && <a className="text-primary hover:text-white" href={d.usage[current.version]!.archive!}>download .tar.gz</a>}
-          </p>
-        </aside>
-
-        <Tabs
-          className="min-w-0"
-          value={tab}
-          onValueChange={(t) => {
-            const next = new URL(url);
-            if (t === "readme") next.searchParams.delete("tab");
-            else next.searchParams.set("tab", t);
-            navigate(next.pathname + next.search, { replace: true, keepScroll: true });
-          }}
-        >
-          <TabsList aria-label="Package details">
-            {TABS.map((t) => <TabsTrigger key={t} value={t}>{t}{counts[t] !== null && ` [${counts[t]}]`}</TabsTrigger>)}
-          </TabsList>
-          <TabsContent value="readme">
-            {d.readmeHtml
-              // Sanitised on the server: raw HTML is escaped and only http(s) links survive.
-              ? <div className="prose" dangerouslySetInnerHTML={{ __html: d.readmeHtml }} />
-              : <p className="text-muted-foreground">this package has no README. its <a className="text-primary hover:text-white" href={d.links.manifest}>manifest</a> may say more.</p>}
-          </TabsContent>
-          <TabsContent value="versions"><Versions d={d} /></TabsContent>
-          <TabsContent value="dependencies">
-            <Deps title="needed to use it" items={d.deps} />
-            <Deps title="needed for its tests" items={d.testDeps} />
-            {d.deps.length + d.testDeps.length === 0 && <p className="text-muted-foreground">no dependencies.</p>}
-          </TabsContent>
-          <TabsContent value="dependents">
-            {d.dependents.length === 0 && <p className="text-muted-foreground">no indexed package depends on it yet.</p>}
-            <ul>
-              {d.dependents.map((x) => (
-                <li key={x.id} className="border-b py-1.5">
-                  <a className="group" href={to(`/p/${x.id}`)}>
-                    <span className="group-hover:text-destructive">{x.id}</span>
-                    <span className="block text-muted-foreground">{x.description}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </TabsContent>
-        </Tabs>
-      </div>
-    </article>
+      <div className="mt-4 mb-5 frame:hidden">{facts}</div>
+      <Tabs
+        className="min-w-0 frame:mt-4"
+        value={tab}
+        onValueChange={(t) => {
+          const next = new URL(url);
+          if (t === "readme") next.searchParams.delete("tab");
+          else next.searchParams.set("tab", t);
+          navigate(next.pathname + next.search, { replace: true, keepScroll: true });
+        }}
+      >
+        <TabsList aria-label="Package details">
+          {TABS.map((t) => <TabsTrigger key={t} value={t}>{t}{counts[t] !== null && ` [${counts[t]}]`}</TabsTrigger>)}
+        </TabsList>
+        <TabsContent value="readme">
+          {d.readmeHtml
+            // Sanitised on the server: raw HTML is escaped and only http(s) links survive.
+            ? <div className="prose" dangerouslySetInnerHTML={{ __html: d.readmeHtml }} />
+            : <p className="text-muted-foreground">this package has no README. its <a className="text-primary hover:text-white" href={d.links.manifest}>manifest</a> may say more.</p>}
+        </TabsContent>
+        <TabsContent value="versions"><Versions d={d} /></TabsContent>
+        <TabsContent value="dependencies">
+          <Deps title="needed to use it" items={d.deps} />
+          <Deps title="needed for its tests" items={d.testDeps} />
+          {d.deps.length + d.testDeps.length === 0 && <p className="text-muted-foreground">no dependencies.</p>}
+        </TabsContent>
+        <TabsContent value="dependents">
+          {d.dependents.length === 0 && <p className="text-muted-foreground">no indexed package depends on it yet.</p>}
+          <ul>
+            {d.dependents.map((x) => (
+              <li key={x.id} className="border-b py-1.5">
+                <a className="group" href={to(`/p/${x.id}`)}>
+                  <span className="group-hover:text-destructive">{x.id}</span>
+                  <span className="block text-muted-foreground">{x.description}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </TabsContent>
+      </Tabs>
+    </article>,
+    facts,
   );
 }
