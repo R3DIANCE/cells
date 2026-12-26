@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { Failure, PackageList } from "@/components/bits";
+import { OPTION } from "@/components/categories";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useIndex } from "@/lib/api";
@@ -26,18 +27,17 @@ function Filter({ group, facets, url }: { group: (typeof GROUPS)[number]; facets
   const on = url.searchParams.getAll(group.key);
   const toggle = (value: string, checked: boolean) => {
     const next = new URL(url);
-    next.searchParams.delete("page");
     next.searchParams.delete(group.key);
     for (const v of checked ? [...on, value] : on.filter((x) => x !== value)) next.searchParams.append(group.key, v);
     navigate(next.pathname + next.search, { keepScroll: true });
   };
   return (
     <fieldset>
-      <legend className="mb-1 text-faint">{group.title}</legend>
+      <legend className="mb-1 text-[12px] text-faint">{group.title}</legend>
       {facets.map((f) => (
-        <label key={f.value} className="group flex cursor-pointer items-center gap-2.5 py-0.5 text-[#c8c8c8] hover:text-white has-data-[state=checked]:text-white">
-          <Checkbox checked={on.includes(f.value)} onCheckedChange={(c) => toggle(f.value, c === true)} />
-          <span className="min-w-0 flex-1">{group.key === "cap" ? capLabel(f.value) : f.value}</span>
+        <label key={f.value} className={`${OPTION} has-data-[state=checked]:text-white`}>
+          <Checkbox className="size-3.5 [&_svg]:size-3" checked={on.includes(f.value)} onCheckedChange={(c) => toggle(f.value, c === true)} />
+          <span className="min-w-0 flex-1 truncate">{group.key === "cap" ? capLabel(f.value) : f.value}</span>
           <span className="text-faint">{f.count}</span>
         </label>
       ))}
@@ -58,22 +58,22 @@ export function Packages() {
     change(next.searchParams);
     return next.pathname + next.search;
   };
-  const clear = href((p) => GROUPS.forEach((g) => { p.delete(g.key); p.delete("page"); }));
+  const clear = href((p) => GROUPS.forEach((g) => p.delete(g.key)));
 
   const filters = data && GROUPS
     .filter((g) => data.facets[g.key].length > 1 || url.searchParams.has(g.key))
     .map((g) => <Filter key={g.key} group={g} facets={data.facets[g.key]} url={url} />);
 
   return (
-    <div className="band">
-      <aside aria-label="Filters">
+    <div className="band split">
+      <aside aria-label="Filters" className="side">
         <details className="lg:hidden">
           <summary className="cursor-pointer text-primary">filters{active > 0 && ` (${active})`}</summary>
           <div className="mt-3 grid gap-4 sm:grid-cols-2">{filters}</div>
         </details>
         <div className="hidden gap-4 lg:grid">{filters}</div>
       </aside>
-      <section className="min-w-0" aria-busy={!data && !error}>
+      <section className="pane" aria-busy={!data && !error}>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
           <div className="flex flex-wrap items-baseline gap-x-5">
             <h1 className="head" aria-live="polite">{data ? plural(data.total, "package") : "packages"}</h1>
@@ -81,7 +81,7 @@ export function Packages() {
           </div>
           <Select
             value={data?.sort ?? "popular"}
-            onValueChange={(v) => navigate(href((p) => { p.set("sort", v); p.delete("page"); }), { keepScroll: true })}
+            onValueChange={(v) => navigate(href((p) => { p.set("sort", v); }), { keepScroll: true })}
           >
             <SelectTrigger aria-label="Sort by" className="min-w-52 text-[14px]"><SelectValue /></SelectTrigger>
             <SelectContent align="end">
@@ -98,18 +98,7 @@ export function Packages() {
               <a className="text-primary hover:text-white" href={to("/packages")}>see every package</a>
             </p>
           ) : (
-            <>
-              <PackageList items={data.items} when={data.sort === "newest" ? "createdAt" : "updatedAt"} />
-              {data.pages > 1 && (
-                <nav aria-label="Pages" className="mt-5 flex flex-wrap gap-5">
-                  {Array.from({ length: data.pages }, (_, i) => i + 1).map((n) =>
-                    n === data.page
-                      ? <span key={n} aria-current="page" className="stamp">{n}</span>
-                      : <a key={n} className="px-[.5ch] text-muted-foreground hover:text-white" href={to(href((p) => p.set("page", String(n))))}>{n}</a>,
-                  )}
-                </nav>
-              )}
-            </>
+            <PackageList key={url.search} items={data.items} when={data.sort === "newest" ? "createdAt" : "updatedAt"} />
           )
         )}
       </section>

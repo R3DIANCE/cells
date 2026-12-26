@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { pane, scroller } from "./scroller.ts";
 
 /** Path the site is served under, such as `/cells`. Filled in by build.ts. */
 const base = document.querySelector<HTMLMetaElement>('meta[name="base"]')?.content ?? "";
@@ -8,12 +9,22 @@ export const to = (path: string) => base + path;
 
 const listeners = new Set<() => void>();
 const notify = () => listeners.forEach((l) => l());
+/** How far an entry of the history was scrolled when it was left, and how long its package list had grown. */
+export interface Left { top: number; shown: number }
+export const left = () => history.state as Left | null;
+
+const popped = () => {
+  notify();
+  const at = left()?.top ?? (pane() ? 0 : null);
+  // The page exists once it has rendered.
+  if (at !== null) setTimeout(() => scroller().scrollTo(0, at));
+};
 const subscribe = (l: () => void) => {
   listeners.add(l);
-  window.addEventListener("popstate", notify);
+  window.addEventListener("popstate", popped);
   return () => {
     listeners.delete(l);
-    if (listeners.size === 0) window.removeEventListener("popstate", notify);
+    if (listeners.size === 0) window.removeEventListener("popstate", popped);
   };
 };
 
@@ -28,10 +39,14 @@ export function useLocation(): URL {
 /** Goes to a path inside the site. */
 export function navigate(path: string, options: { replace?: boolean; keepScroll?: boolean } = {}): void {
   if (options.replace) history.replaceState(null, "", to(path));
-  else history.pushState(null, "", to(path));
+  else {
+    const now: Left = { top: scroller().scrollTop, shown: document.querySelectorAll(".packages > li").length };
+    history.replaceState(now, "");
+    history.pushState(null, "", to(path));
+  }
   notify();
   if (options.keepScroll) return;
-  window.scrollTo(0, 0);
+  scroller().scrollTo(0, 0);
   // The section exists once the new page has rendered.
   const section = location.hash.slice(1);
   if (section) setTimeout(() => document.getElementById(section)?.scrollIntoView());

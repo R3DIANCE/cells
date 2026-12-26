@@ -2,8 +2,6 @@ import { SORTS, type Facet, type PackageSummary, type SearchResult, type Sort } 
 
 /** Runs in the browser, over the summaries in `data/index.json`. */
 
-const PAGE_SIZE = 25;
-
 export interface Query {
   q: string;
   category: string[];
@@ -11,7 +9,6 @@ export interface Query {
   status: string[];
   source: string[];
   sort: string | null;
-  page: number;
 }
 
 export function parseQuery(p: URLSearchParams): Query {
@@ -23,7 +20,6 @@ export function parseQuery(p: URLSearchParams): Query {
     status: list("status"),
     source: list("source"),
     sort: p.get("sort"),
-    page: Number.parseInt(p.get("page") ?? "1", 10) || 1,
   };
 }
 
@@ -78,14 +74,10 @@ export function search(packages: PackageSummary[], query: Query): SearchResult {
   };
   hits.sort((a, b) => order[sort](a, b) || a.p.name.localeCompare(b.p.name) || a.p.id.localeCompare(b.p.id));
 
-  const pages = Math.max(1, Math.ceil(hits.length / PAGE_SIZE));
-  const page = Math.min(Math.max(1, query.page), pages);
   return {
     total: hits.length,
-    page,
-    pages,
     sort,
-    items: hits.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map((x) => x.p),
+    items: hits.map((x) => x.p),
     facets: { category: facet("category"), cap: facet("cap"), status: facet("status"), source: facet("source") },
   };
 }

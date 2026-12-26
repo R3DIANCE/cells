@@ -119,8 +119,6 @@ export interface Facet { value: string; count: number }
 
 export interface SearchResult {
   total: number;
-  page: number;
-  pages: number;
   sort: Sort;
   items: PackageSummary[];
   facets: { category: Facet[]; cap: Facet[]; status: Facet[]; source: Facet[] };

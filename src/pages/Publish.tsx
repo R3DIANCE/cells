@@ -19,7 +19,7 @@ const pre = "overflow-x-auto bg-secondary px-4 py-2.5 text-[13px] leading-[1.65]
 export function Publish() {
   useEffect(() => { document.title = TITLES.publish; }, []);
   return (
-    <div className="pt-6">
+    <div>
       <h1 className="font-head text-[26px] leading-tight">publish a package</h1>
       <p className="mt-1 mb-3 max-w-[68ch] text-muted-foreground">
         Blood fetches packages straight from Git. Cells doesn't host your code: it reads your tags and makes them searchable.

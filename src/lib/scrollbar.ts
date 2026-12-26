@@ -1,5 +1,6 @@
 /** The page's scrollbar: a blood vessel typed in characters, open where the thumb is, with cells drifting through. The page itself still scrolls natively. */
 import { noise, TONES } from "./backdrop.ts";
+import { scroller } from "./scroller.ts";
 import { BANDS, sound } from "./sound.ts";
 
 /** Width of the track in CSS pixels, and the shortest thumb. */
@@ -40,11 +41,12 @@ export function startScrollbar(canvas: HTMLCanvasElement): () => void {
   root.classList.add("own-scrollbar");
 
   let frame = 0, last = 0, drawn = "";
-  let drift = 0, beats = 0, heat = 0, open = 0, scrolled = scrollY;
+  let drift = 0, beats = 0, heat = 0, open = 0, scrolled = scroller().scrollTop;
   let hover = false;
   /** Distance from the top of the thumb to the pointer that holds it. */
   let held: number | null = null;
-  const page = (): Page => ({ view: innerHeight, total: root.scrollHeight });
+  /** The track is as tall as the window, also when the part that scrolls is not. */
+  const page = (part: HTMLElement): Page => ({ view: innerHeight, total: innerHeight + part.scrollHeight - part.clientHeight });
 
   const draw = (view: number, thumb: { top: number; length: number }) => {
     const dpr = devicePixelRatio || 1;
@@ -91,8 +93,10 @@ export function startScrollbar(canvas: HTMLCanvasElement): () => void {
 
   const tick = (now: number) => {
     frame = requestAnimationFrame(tick);
-    const at = page();
-    const thumb = thumbAt(at, scrollY);
+    const part = scroller();
+    const scroll = part.scrollTop;
+    const at = page(part);
+    const thumb = thumbAt(at, scroll);
     canvas.style.visibility = thumb ? "" : "hidden";
     if (!thumb) return;
     // Follow the page at every frame, but flow at the pace of the characters behind it.
@@ -101,8 +105,8 @@ export function startScrollbar(canvas: HTMLCanvasElement): () => void {
     drawn = place;
     const seconds = Math.min(0.1, (now - last) / 1000);
     last = now;
-    const moved = scrollY - scrolled;
-    scrolled = scrollY;
+    const moved = scroll - scrolled;
+    scrolled = scroll;
     const ease = 1 - Math.exp(-seconds * 11);
     heat = Math.max(heat * Math.exp(-seconds * 3), Math.min(1, Math.abs(moved) / 70), sound.beat * 0.6);
     open += ((hover || held !== null ? 1 : 0) - open) * ease;
@@ -111,9 +115,12 @@ export function startScrollbar(canvas: HTMLCanvasElement): () => void {
     draw(at.view, thumb);
   };
 
-  const hold = (y: number) => scrollTo({ top: scrollAt(page(), y - held!), behavior: "instant" });
+  const hold = (y: number) => {
+    const part = scroller();
+    part.scrollTo({ top: scrollAt(page(part), y - held!), behavior: "instant" });
+  };
   const down = (e: PointerEvent) => {
-    const thumb = thumbAt(page(), scrollY);
+    const thumb = thumbAt(page(scroller()), scroller().scrollTop);
     if (e.button !== 0 || !thumb) return;
     e.preventDefault();
     canvas.setPointerCapture(e.pointerId);

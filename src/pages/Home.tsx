@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Command, Failure, Lockup, Out, PackageList, SearchBox } from "@/components/bits";
-import { CategoryLinks } from "@/components/categories";
+import { CategoryRail } from "@/components/categories";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useIndex } from "@/lib/api";
 import { ago, plural } from "@/lib/format";
@@ -13,14 +13,19 @@ type List = (typeof LISTS)[number];
 
 function Top({ sort }: { sort: List }) {
   const { data: index, error, retry } = useIndex();
+  const items = useMemo(() => index && search(index.packages, parseQuery(new URLSearchParams({ sort }))).items, [index, sort]);
   if (error) return <Failure message={error} retry={retry} />;
-  if (!index) return <div className="min-h-[500px]" aria-busy="true" />;
-  const data = search(index.packages, parseQuery(new URLSearchParams({ sort })));
+  if (!items) return <div className="min-h-[500px]" aria-busy="true" />;
   return (
-    <>
-      <PackageList items={data.items.slice(0, 8)} when={sort === "newest" ? "createdAt" : "updatedAt"} />
-      <p className="mt-3"><a className="text-primary hover:text-white" href={to(`/packages?sort=${sort}`)}>all {data.total} packages</a></p>
-    </>
+    <PackageList items={items} when={sort === "newest" ? "createdAt" : "updatedAt"}>
+      <section className="mt-5 max-w-[810px] border-t pt-4">
+        <h2 className="head">add your own</h2>
+        <p className="mb-2 text-muted-foreground">
+          tag a release, then register the repository once. new tags are picked up every hour. <a className="text-primary hover:text-white" href={to("/publish")}>how to publish</a>
+        </p>
+        <Command lines={["git tag v0.1.0 && git push --tags"]} />
+      </section>
+    </PackageList>
   );
 }
 
@@ -51,7 +56,7 @@ export function Home() {
 
   return (
     <>
-      <section className="pt-4 pb-1">
+      <section className="pt-1">
         <div className="grid items-center gap-x-8 gap-y-5 lg:grid-cols-[minmax(0,1fr)_390px] xl:grid-cols-[minmax(0,1fr)_520px]">
           <div className="min-w-0">
             <Lockup size={50} />
@@ -64,37 +69,25 @@ export function Home() {
           </div>
           <AddBox />
         </div>
-        <SearchBox className="mx-auto mt-5 max-w-[810px]" />
-        <p className="mt-2 min-h-[18px] text-center text-[11px] leading-[18px] whitespace-nowrap text-faint sm:text-[12px]">
+      </section>
+      <div className="bar mt-3 py-1"><SearchBox className="mx-auto max-w-[810px]" /></div>
+      <p className="mt-1 min-h-[18px] text-center text-[11px] leading-[18px] whitespace-nowrap text-faint sm:text-[12px]">
           {index?.capturedAt && (
             <>
               popular ranks by use in {index.lockfiles.toLocaleString("en")} <span className="max-sm:hidden">public </span>lockfiles
               <span className="max-sm:hidden"> on GitHub</span><span className="max-[389px]:hidden"> · <span className="max-sm:hidden">counted </span>{ago(index.capturedAt)}</span>
             </>
           )}
-        </p>
-      </section>
+      </p>
 
-      <section className="band">
-        <div className="rail">
-          <h2 className="sr-only">packages</h2>
-          <CategoryLinks />
-        </div>
-        <Tabs value={list} onValueChange={(v) => setList(v as List)}>
+      <section aria-label="Packages" className="band split">
+        <CategoryRail />
+        <Tabs className="pane" value={list} onValueChange={(v) => setList(v as List)}>
           <TabsList aria-label="Package lists">
             {LISTS.map((l) => <TabsTrigger key={l} value={l}>{l}</TabsTrigger>)}
           </TabsList>
-          <TabsContent value={list}><Top key={list} sort={list} /></TabsContent>
+          <TabsContent value={list} className="pane flex-1 pt-2.5"><Top key={list} sort={list} /></TabsContent>
         </Tabs>
-      </section>
-
-      <section className="band">
-        <div className="rail">
-          <h2 className="head">add your own</h2>
-          <p className="text-muted-foreground">tag a release, then register the repository once. new tags are picked up every hour.</p>
-          <a className="text-primary hover:text-white" href={to("/publish")}>how to publish</a>
-        </div>
-        <div className="max-w-[810px]"><Command lines={["git tag v0.1.0 && git push --tags"]} /></div>
       </section>
     </>
   );

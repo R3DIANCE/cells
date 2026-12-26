@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { startCell } from "@/lib/cell";
 import { ago, count, date, plural } from "@/lib/format";
 import { startBackdrop } from "@/lib/backdrop";
 import { startScrollbar } from "@/lib/scrollbar";
 import { cn } from "@/lib/utils";
-import { navigate, useLocation, to } from "@/lib/router";
+import { left, navigate, useLocation, to } from "@/lib/router";
+import { pane } from "@/lib/scroller";
 import type { PackageSummary } from "@/shared/types";
 
 /** Displacement filters behind the rough ink edges. */
@@ -131,7 +132,6 @@ export function SearchBox({ className }: { className?: string }) {
 
   const go = (q: string, replace: boolean) => {
     const next = new URL(onList ? url.href : "/packages", location.origin);
-    next.searchParams.delete("page");
     if (q.trim()) next.searchParams.set("q", q.trim());
     else next.searchParams.delete("q");
     keepFocus = url.pathname === "/";
@@ -178,17 +178,39 @@ export function When({ iso }: { iso: string }) {
   return <time dateTime={iso} title={date(iso)}>{ago(iso)}</time>;
 }
 
-export function PackageList({ items, when = "updatedAt" }: { items: PackageSummary[]; when?: "updatedAt" | "createdAt" }) {
+/** Packages added to a list at a time. */
+const BATCH = 25;
+
+/**
+ * Grows while it is scrolled. The headings stay in place where only the list scrolls.
+ * Give it a `key` that changes with its contents, so that it starts again at the top.
+ */
+export function PackageList({ items, when = "updatedAt", children }: { items: PackageSummary[]; when?: "updatedAt" | "createdAt"; children?: React.ReactNode }) {
+  // Going back finds the list as long as it was.
+  const [shown, setShown] = useState(() => Math.max(BATCH, left()?.shown ?? 0));
+  const end = useRef<HTMLDivElement>(null);
+  const more = shown < items.length;
+  useLayoutEffect(() => { pane()?.scrollTo(0, 0); }, []);
+  useEffect(() => {
+    if (!more) return;
+    const watch = new IntersectionObserver(
+      ([entry]) => { if (entry!.isIntersecting) setShown(shown + BATCH); },
+      { root: pane(), rootMargin: "0px 0px 800px" },
+    );
+    watch.observe(end.current!);
+    return () => watch.disconnect();
+  }, [shown, more]);
   return (
-    <div>
+    <>
       <div className="cols pb-1.5 text-faint" aria-hidden="true">
         <span>package</span>
         <span className="hidden text-right md:block">used by</span>
         <span className="hidden text-right md:block">downloads</span>
         <span className="text-right">{when === "updatedAt" ? "updated" : "added"}</span>
       </div>
-      <ul>
-        {items.map((p) => (
+      <div className="scroller">
+      <ul className="packages">
+        {items.slice(0, shown).map((p) => (
           <li key={p.id}>
             <a href={to(`/p/${p.id}`)} className="cols group -mx-3 px-3 py-1.5 transition-colors hover:bg-secondary">
               <span className="min-w-0">
@@ -206,7 +228,9 @@ export function PackageList({ items, when = "updatedAt" }: { items: PackageSumma
           </li>
         ))}
       </ul>
-    </div>
+      {more ? <div ref={end} className="h-px" /> : children}
+      </div>
+    </>
   );
 }
 

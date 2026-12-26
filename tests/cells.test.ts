@@ -151,7 +151,7 @@ describe("registry", () => {
       versions: [version({ caps: null, deps: [{ name: "http", git: { url: "https://github.com/anomalyco/blood.git", path: "pkg/http" } }] })],
     }),
   ];
-  const q = (over: Partial<Query> = {}): Query => ({ q: "", category: [], cap: [], status: [], source: [], sort: null, page: 1, ...over });
+  const q = (over: Partial<Query> = {}): Query => ({ q: "", category: [], cap: [], status: [], source: [], sort: null, ...over });
   const load = (metrics = NO_METRICS) => {
     const registry = new Registry(all, "", metrics);
     return { registry, packages: registry.site().packages };

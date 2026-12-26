@@ -7,8 +7,13 @@
 @font-face { font-family: "OpenMono Cond"; src: url("./fonts/openmono-cond-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Anton"; src: url("./fonts/anton.woff2") format("woff2"); font-display: swap; }
 
+/* A window with room for a fixed frame, where only the list or text scrolls. Also in lib/scroller.ts. */
+@custom-variant frame (@media (min-width: 64rem) and (min-height: 38.75rem));
+
 @layer base {
-  html { scrollbar-gutter: stable; }
+  html { scrollbar-gutter: stable; scroll-padding-top: 8rem; }
+  #root { @variant frame { @apply flex h-dvh flex-col overflow-hidden; } }
+  main { @variant frame { @apply flex min-h-0 flex-1 flex-col; } }
   body {
     @apply m-0 min-h-svh font-sans text-[14px] leading-[1.6] antialiased;
     font-variant-ligatures: none;
@@ -44,6 +49,23 @@
   /* Page band: a narrow rail of context beside the content. */
   .band { @apply grid grid-cols-[minmax(0,1fr)] items-start gap-x-10 gap-y-4 lg:grid-cols-[220px_minmax(0,1fr)]; padding-block: clamp(18px, 2vw, 28px); }
   .band + .band { @apply border-t; }
+
+  /* The frame. Smaller windows scroll as a whole, below a search box that stays. */
+  .bar { @media (min-height: 30rem) { @apply sticky top-0 z-30 bg-background; } @variant frame { @apply static bg-transparent; } }
+  .side { @apply min-w-0 lg:sticky lg:top-16 lg:max-h-[calc(100svh-4rem)] lg:overflow-y-auto; @variant frame { @apply static max-h-none pr-1; } }
+  .side::-webkit-scrollbar { width: 8px; }
+  .pane { @apply flex min-w-0 flex-col; @variant frame { @apply min-h-0; } }
+  .split { @apply lg:grid-cols-[240px_minmax(0,1fr)]; @variant frame { @apply min-h-0 flex-1 grid-rows-[minmax(0,1fr)] items-stretch pb-0; } }
+  /* Rows are a little wider than the text in them, and the last one in view fades out. */
+  .scroller {
+    @variant frame {
+      @apply relative -mx-3 min-h-0 flex-1 overflow-y-auto px-3 pb-6;
+      mask-image: linear-gradient(to top, transparent, #000 24px);
+    }
+  }
+  html.own-scrollbar .scroller { scrollbar-width: none; }
+  html.own-scrollbar .scroller::-webkit-scrollbar { display: none; }
+
   .rail { @apply flex flex-col items-start gap-1.5; }
   .head { @apply font-head text-[17px] leading-[1.3] tracking-[.02em] uppercase; }
 

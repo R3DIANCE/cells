@@ -85,7 +85,7 @@ export function Package({ id }: { id: string }) {
   useEffect(() => { document.title = packageTitle(id); }, [id]);
 
   if (status === 404) return <NotFound what={version ? "version" : "package"} />;
-  if (error) return <div className="py-10"><Failure message={error} retry={retry} /></div>;
+  if (error) return <div className="pb-10"><Failure message={error} retry={retry} /></div>;
   if (!d) return <div className="min-h-svh" aria-busy="true" />;
 
   const { record, current, summary } = d;
@@ -94,7 +94,7 @@ export function Package({ id }: { id: string }) {
   const counts = { readme: null, versions: record.versions.length, dependencies: d.deps.length, dependents: d.dependents.length };
 
   return (
-    <article className="pt-5 pb-7">
+    <article className="pb-7">
       <header>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <h1 className="font-head text-[26px] leading-tight [overflow-wrap:anywhere]">{record.id}</h1>
@@ -117,10 +117,10 @@ export function Package({ id }: { id: string }) {
         )}
       </header>
 
-      <div className="mt-4 grid items-start gap-x-10 gap-y-5 lg:grid-cols-[minmax(0,1fr)_310px]">
-        <aside className="min-w-0 lg:order-last">
+      <div className="mt-4 grid items-start gap-x-10 gap-y-5 xl:grid-cols-[minmax(0,1fr)_310px]">
+        <aside className="min-w-0 xl:order-last">
           <Command lines={d.install} />
-          <dl className="mt-3">
+          <dl className="mt-3 grid gap-x-8 sm:max-xl:grid-cols-2">
             <Fact label="used by">{plural(summary.uses, "public repo")}</Fact>
             <Fact label="downloads">{summary.downloads.toLocaleString("en")}</Fact>
             <Fact label="published">{date(current.publishedAt)}</Fact>

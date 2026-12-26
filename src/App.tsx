@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Backdrop, InkFilters, Lockup, Out, Scrollbar, SearchBox } from "@/components/bits";
 import { CategoryRail } from "@/components/categories";
 import { SoundButton } from "@/components/sound";
+import { startScrolling } from "@/lib/scroller";
 import { interceptLinks, useLocation, to } from "@/lib/router";
 import { TITLES } from "@/shared/seo";
 import { Home } from "@/pages/Home";
@@ -34,6 +35,7 @@ export function App() {
     document.addEventListener("click", interceptLinks);
     return () => document.removeEventListener("click", interceptLinks);
   }, []);
+  useEffect(startScrolling, []);
   const home = pathname === "/";
   const id = pathname.startsWith("/p/") ? decode(pathname.slice(3)) : undefined;
 
@@ -42,11 +44,11 @@ export function App() {
       <Backdrop />
       <Scrollbar />
       <InkFilters />
-      <header className="page">
+      <header className={home ? "page" : "page bar"}>
         {home ? (
           <div className="flex justify-end pt-3"><Nav /></div>
         ) : (
-          <div className="flex flex-wrap items-center gap-x-7 gap-y-3 pt-4">
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-3 pt-4 pb-1">
             <Lockup size={28} />
             <SearchBox className="order-last w-full lg:order-none lg:w-auto lg:flex-1" />
             <Nav />
@@ -57,15 +59,15 @@ export function App() {
         {home ? <Home />
           : pathname === "/packages" ? <Packages />
           : (
-            <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-10 xl:grid-cols-[220px_minmax(0,1fr)]">
+            <div className="band split">
               <CategoryRail id={id} />
-              <div className="min-w-0">
+              <div className="scroller min-w-0">
                 {id !== undefined ? <Package id={id} /> : pathname === "/publish" ? <Publish /> : <NotFound />}
               </div>
             </div>
           )}
       </main>
-      <footer className="page mt-2 flex flex-wrap justify-between gap-x-8 gap-y-1 border-t pt-4 pb-6 text-faint">
+      <footer className="page flex flex-wrap justify-between gap-x-8 gap-y-1 border-t py-2.5 text-[12.5px] text-faint">
         <span>
           built by <Out href="https://github.com/R3DIANCE">R3DIANCE</Out>. packages belong to their authors.
         </span>
@@ -81,7 +83,7 @@ export function App() {
 export function NotFound({ what = "page" }: { what?: string }) {
   useEffect(() => { document.title = TITLES.missing; }, []);
   return (
-    <div className="py-10">
+    <div className="pb-10">
       <h1 className="head">no such {what}</h1>
       <p className="mt-2 text-muted-foreground">
         <a className="text-primary hover:text-white" href={to("/packages")}>browse every package</a>

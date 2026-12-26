@@ -1,4 +1,5 @@
 /** What moves behind the page: a DNA double helix and drifting blood cells, all in ANSI characters. */
+import { scroller } from "./scroller.ts";
 import { shade } from "./cell.ts";
 import { BANDS, SILENCE, sound, type Sound } from "./sound.ts";
 
@@ -160,7 +161,7 @@ export function startBackdrop(canvas: HTMLCanvasElement): () => void {
     time += Math.min(0.1, (now - last) / 1000) * (1 + sound.level * 1.6 + sound.beat * 1.4);
     last = now;
     canvas.style.opacity = sound.on ? (0.21 + sound.bass * 0.08 + sound.beat * 0.08).toFixed(3) : "";
-    draw(time, scrollY);
+    draw(time, scroller().scrollTop);
   };
   const start = () => {
     cancelAnimationFrame(frame);

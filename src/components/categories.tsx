@@ -1,68 +1,44 @@
+import { CheckIcon } from "lucide-react";
+import { useMemo } from "react";
 import { useIndex } from "@/lib/api";
 import { to } from "@/lib/router";
-import type { PackageSummary } from "@/shared/types";
+import { parseQuery, search } from "@/shared/search";
 
-/** Categories with their number of packages, the largest first and "Other" last. */
-function countCategories(packages: Pick<PackageSummary, "category">[]): [name: string, count: number][] {
-  return [...Map.groupBy(packages, (p) => p.category ?? "Other")]
-    .map(([name, items]): [string, number] => [name, items.length])
-    .sort((a, b) => Number(a[0] === "Other") - Number(b[0] === "Other") || b[1] - a[1]);
-}
+/** A line of the lists beside each page: a box, a name and a number of packages. */
+export const OPTION = "group flex cursor-pointer items-center gap-2 py-[3px] text-[12px] leading-[18px] whitespace-nowrap text-[#c8c8c8] transition-colors hover:text-white";
 
-const categoryHref = (name: string) => to(`/packages?category=${encodeURIComponent(name)}`);
-
-/** Links to every category. `id` marks that package's category. */
-function useCategories(id?: string) {
+/** Every category, looking like the filters of the package list and leading there. `id` ticks that package's category. */
+export function CategoryRail({ id }: { id?: string }) {
   const { data: index } = useIndex();
-  const packages = index?.packages ?? [];
-  const own = packages.find((p) => p.id === id?.toLowerCase());
+  const categories = useMemo(() => (index ? search(index.packages, parseQuery(new URLSearchParams())).facets.category : []), [index]);
+  const own = index?.packages.find((p) => p.id === id?.toLowerCase());
   const current = own && (own.category ?? "Other");
   const list = (
     <ul>
-      {countCategories(packages).map(([name, count]) => (
-        <li key={name}>
-          <a
-            className={`flex justify-between gap-3 py-0.5 transition-colors hover:text-destructive ${name === current ? "font-bold text-white" : "text-[#c8c8c8]"}`}
-            aria-current={name === current ? "true" : undefined}
-            href={categoryHref(name)}
-          >
-            <span>{name}</span><span className="font-normal text-faint">{count}</span>
-          </a>
-        </li>
-      ))}
+      {categories.map(({ value, count }) => {
+        const on = value === current;
+        return (
+          <li key={value}>
+            <a className={`${OPTION} ${on ? "text-white" : ""}`} aria-current={on ? "true" : undefined} href={to(`/packages?category=${encodeURIComponent(value)}`)}>
+              <span aria-hidden="true" className={`grid size-3.5 shrink-0 place-content-center border transition-colors ${on ? "border-primary bg-primary text-primary-foreground" : "border-input bg-input/30 group-hover:border-primary"}`}>
+                {on && <CheckIcon className="size-3" />}
+              </span>
+              <span className="min-w-0 flex-1 truncate">{value}</span>
+              <span className="text-faint">{count}</span>
+            </a>
+          </li>
+        );
+      })}
     </ul>
   );
-  return { list, current };
-}
-
-/** The categories beside a page, where the package list has its filters. */
-export function CategoryRail({ id }: { id?: string }) {
-  const { list, current } = useCategories(id);
   return (
-    <nav aria-label="Categories" className="min-w-0 pt-5 xl:sticky xl:top-0 xl:max-h-svh xl:overflow-y-auto xl:pb-5">
-      <details className="xl:hidden">
+    <nav aria-label="Categories" className="side">
+      <details className="lg:hidden">
         <summary className="cursor-pointer text-primary">categories{current && <span className="text-faint"> · {current}</span>}</summary>
         <div className="mt-2 max-w-md">{list}</div>
       </details>
-      <div className="hidden xl:block">
-        <h2 className="mb-1 text-faint">category</h2>
-        {list}
-      </div>
-    </nav>
-  );
-}
-
-/** The categories inside a section's own rail, which stands beside its content from `lg` up. */
-export function CategoryLinks() {
-  const { list } = useCategories();
-  return (
-    <nav aria-label="Categories" className="w-full">
-      <details className="lg:hidden">
-        <summary className="cursor-pointer text-primary">categories</summary>
-        <div className="mt-2 max-w-md">{list}</div>
-      </details>
       <div className="hidden lg:block">
-        <h3 className="mb-1 text-faint">category</h3>
+        <h2 className="mb-1 text-[12px] text-faint">category</h2>
         {list}
       </div>
     </nav>
