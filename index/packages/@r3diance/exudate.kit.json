@@ -4,7 +4,7 @@
   "source": "R3DIANCE/exudate",
   "official": false,
   "path": "kit",
-  "description": "The parts of [exudate](https://github.com/R3DIANCE/exudate) that need no server and no access to the computer: input rules on your types, signed and encrypted values, tokens,…",
+  "description": "The parts of exudate that need no server and no access to the computer: input rules on your types, signed and encrypted values, tokens, passwords, API keys, webhooks, uploads,…",
   "category": "Networking",
   "license": "MIT",
   "early": false,
@@ -12,6 +12,21 @@
   "internal": false,
   "removedIn": null,
   "versions": [
+    {
+      "version": "0.3.0",
+      "tag": "v0.3.0",
+      "commit": "83fb97084d0a6e5930d66fbd655e1cb8929da6f1",
+      "publishedAt": "2026-12-26T12:43:35.000Z",
+      "digest": "a1a768d3d5f34aa4a978b92ace9758f4633d374e91392808977f75fa8bf52ced",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 28,
+      "bytes": 155637,
+      "readme": "9c9591322079b76ca029dd7c0d63fa070dcc19ca"
+    },
     {
       "version": "0.2.0",
       "tag": "v0.2.0",

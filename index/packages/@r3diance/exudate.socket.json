@@ -13,6 +13,35 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.3.0",
+      "tag": "v0.3.0",
+      "commit": "83fb97084d0a6e5930d66fbd655e1cb8929da6f1",
+      "publishedAt": "2026-12-26T12:43:35.000Z",
+      "digest": "791805baa4840bb8f18a9f1e737371aaa758b077e234c8c5d07d6b4ad1456002",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler"
+      ],
+      "deps": [
+        {
+          "name": "http"
+        },
+        {
+          "name": "exudate.kit"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 7,
+      "bytes": 38346,
+      "readme": "c9c45d97c60c635fd3388384eba36f5f182e0ad7"
+    },
+    {
       "version": "0.2.0",
       "tag": "v0.2.0",
       "commit": "10b523a498b93914ae17dd517ae29bab87846e0c",

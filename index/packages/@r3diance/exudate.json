@@ -4,7 +4,7 @@
   "source": "R3DIANCE/exudate",
   "official": false,
   "path": "exudate",
-  "description": "A web framework for [Blood](https://github.com/anomalyco/blood), made of parts you stack",
+  "description": "A web framework for Blood, made of parts you stack",
   "category": "Networking",
   "license": "MIT",
   "early": false,
@@ -12,6 +12,38 @@
   "internal": false,
   "removedIn": null,
   "versions": [
+    {
+      "version": "0.3.0",
+      "tag": "v0.3.0",
+      "commit": "83fb97084d0a6e5930d66fbd655e1cb8929da6f1",
+      "publishedAt": "2026-12-26T12:43:35.000Z",
+      "digest": "e09b1ee2082b3ce5e3e9b5ca85e24e6c480882be8b0b134324ebbf6f3f2a5603",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler"
+      ],
+      "deps": [
+        {
+          "name": "http"
+        },
+        {
+          "name": "schedule"
+        },
+        {
+          "name": "exudate.kit"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 27,
+      "bytes": 251095,
+      "readme": "5ee489418056760318f86907112a8efaad03c70b"
+    },
     {
       "version": "0.2.0",
       "tag": "v0.2.0",
