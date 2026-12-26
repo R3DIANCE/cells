@@ -13,6 +13,30 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.4.0",
+      "tag": "v0.4.0",
+      "commit": "811c090b93f4eeac217b359c57fb6a1ad3b6993f",
+      "publishedAt": "2026-12-26T15:18:53.000Z",
+      "digest": "c10135f896366962a9a0c8a58133a054e8ae987fe045b1f1e0c0a441d9552639",
+      "changed": true,
+      "caps": [
+        "Scheduler"
+      ],
+      "deps": [
+        {
+          "name": "physics"
+        },
+        {
+          "name": "physics2"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 3,
+      "bytes": 3957,
+      "readme": "56cf81f2cfa479eab7ba4e3c97a154f6ebfb2522"
+    },
+    {
       "version": "0.3.0",
       "tag": "v0.3.0",
       "commit": "d533c5fac30c613f92056f5af59f928b5cfcadfe",
