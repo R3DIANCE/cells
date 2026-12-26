@@ -13,6 +13,39 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.2.1",
+      "tag": "v0.2.1",
+      "commit": "d8e107230ea0816b41783a8ef5446420335aa93d",
+      "publishedAt": "2026-12-26T01:14:32.000Z",
+      "digest": "d8c48974bff789e914e98096ae56ccf40a93305eea214949d3028be3e616e8e1",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "eventemitter",
+          "git": {
+            "url": "https://github.com/R3DIANCE/blood-eventemitter.git",
+            "ref": "v0.3.0",
+            "path": "eventemitter"
+          }
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "eventemitter.shared",
+          "git": {
+            "url": "https://github.com/R3DIANCE/blood-eventemitter.git",
+            "ref": "v0.3.0",
+            "path": "shared"
+          }
+        }
+      ],
+      "ffi": false,
+      "files": 20,
+      "bytes": 109785,
+      "readme": "6bd888755ce94ddc753ba70cb34642b7ca01b7ad"
+    },
+    {
       "version": "0.2.0",
       "tag": "v0.2.0",
       "commit": "002ad3406e4a3fda06f5c910fcd05c4af97e2517",
