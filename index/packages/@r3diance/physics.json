@@ -13,6 +13,25 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.4.1",
+      "tag": "v0.4.1",
+      "commit": "bfb2cde15dea46cf0aa0ef0c06cd62fe408e6d5b",
+      "publishedAt": "2026-12-26T16:05:34.000Z",
+      "digest": "96f65c76e9b2c603368d9860c55cedc042ed88c8440afd897d82efe84d92ba84",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "math"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 15,
+      "bytes": 96446,
+      "readme": "afbcaba237e3dda290262e8b280b1d2d406b356c"
+    },
+    {
       "version": "0.4.0",
       "tag": "v0.4.0",
       "commit": "811c090b93f4eeac217b359c57fb6a1ad3b6993f",
