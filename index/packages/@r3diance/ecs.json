@@ -4,7 +4,7 @@
   "source": "R3DIANCE/blood-ecs",
   "official": false,
   "path": "",
-  "description": "Entity component system: your world is a plain struct of typed stores, with sparse-set columns, one-bit tags, smart joins, hierarchy, events, change tracking and deferred despawns",
+  "description": "Entity component system: your world is a plain struct of typed stores, with sparse-set columns, one-bit tags, smart joins, hierarchy, events, observers, change tracking and…",
   "category": null,
   "license": "MIT",
   "early": false,
@@ -12,6 +12,39 @@
   "internal": false,
   "removedIn": null,
   "versions": [
+    {
+      "version": "0.2.0",
+      "tag": "v0.2.0",
+      "commit": "002ad3406e4a3fda06f5c910fcd05c4af97e2517",
+      "publishedAt": "2026-12-26T01:01:44.000Z",
+      "digest": "2a07a2f6fbf9f38d489739e39dd3427ba996654761abf16ffb2c91c224b6c76b",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "eventemitter",
+          "git": {
+            "url": "https://github.com/R3DIANCE/blood-eventemitter.git",
+            "ref": "v0.2.1",
+            "path": "eventemitter"
+          }
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "eventemitter.shared",
+          "git": {
+            "url": "https://github.com/R3DIANCE/blood-eventemitter.git",
+            "ref": "v0.2.1",
+            "path": "shared"
+          }
+        }
+      ],
+      "ffi": false,
+      "files": 20,
+      "bytes": 109678,
+      "readme": "fe9348a796819f947e5f3aee0b8402a5aec5e9b3"
+    },
     {
       "version": "0.1.2",
       "tag": "v0.1.2",
