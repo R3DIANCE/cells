@@ -13,6 +13,29 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.0.24",
+      "tag": "v0.0.24",
+      "commit": "41b020de0f8213cccfbd1d538d937ca0eb4b9c1a",
+      "publishedAt": "2026-12-26T19:17:25.000Z",
+      "digest": "989b31f421f88e509eb26c444373b7308743020f81e09a552a442767b92c550c",
+      "changed": false,
+      "caps": [
+        "Clock",
+        "Env",
+        "Fs"
+      ],
+      "deps": [
+        {
+          "name": "walk"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 34,
+      "bytes": 1009818,
+      "readme": "f7c123e6725e941a549032168028aa042aa57641"
+    },
+    {
       "version": "0.0.23",
       "tag": "v0.0.23",
       "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
