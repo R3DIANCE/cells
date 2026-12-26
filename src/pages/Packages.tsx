@@ -1,50 +1,14 @@
 import { useEffect, useMemo } from "react";
 import { Failure, PackageList } from "@/components/bits";
-import { OPTION } from "@/components/categories";
+import { Filters, GROUPS } from "@/components/filters";
 import { AddYourOwn, Frame } from "@/components/frame";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useIndex } from "@/lib/api";
 import { plural } from "@/lib/format";
 import { navigate, useLocation, to } from "@/lib/router";
 import { TITLES } from "@/shared/seo";
 import { parseQuery, search } from "@/shared/search";
-import { SORTS, type Facet } from "@/shared/types";
-
-const GROUPS = [
-  { key: "category", title: "category" },
-  { key: "cap", title: "can access" },
-  { key: "status", title: "status" },
-  { key: "source", title: "source" },
-] as const;
-
-const CAP_LABELS: Record<string, string> = {
-  None: "nothing", Unlimited: "no limit set", Fs: "files", Net: "network", Process: "processes", Env: "environment",
-  Stdio: "standard I/O", Tty: "terminal", Clock: "clock", Random: "randomness", Db: "databases", Scheduler: "scheduler",
-};
-export const capLabel = (cap: string) => CAP_LABELS[cap] ?? cap;
-
-function Filter({ group, facets, url }: { group: (typeof GROUPS)[number]; facets: Facet[]; url: URL }) {
-  const on = url.searchParams.getAll(group.key);
-  const toggle = (value: string, checked: boolean) => {
-    const next = new URL(url);
-    next.searchParams.delete(group.key);
-    for (const v of checked ? [...on, value] : on.filter((x) => x !== value)) next.searchParams.append(group.key, v);
-    navigate(next.pathname + next.search, { keepScroll: true });
-  };
-  return (
-    <fieldset>
-      <legend className="mb-1 text-[12px] text-faint">{group.title}</legend>
-      {facets.map((f) => (
-        <label key={f.value} className={`${OPTION} has-data-[state=checked]:text-white`}>
-          <Checkbox className="size-3.5 [&_svg]:size-3" checked={on.includes(f.value)} onCheckedChange={(c) => toggle(f.value, c === true)} />
-          <span className="min-w-0 flex-1 truncate">{group.key === "cap" ? capLabel(f.value) : f.value}</span>
-          <span className="text-faint">{f.count}</span>
-        </label>
-      ))}
-    </fieldset>
-  );
-}
+import { SORTS } from "@/shared/types";
 
 export function Packages() {
   const url = useLocation();
@@ -61,20 +25,8 @@ export function Packages() {
   };
   const clear = href((p) => GROUPS.forEach((g) => p.delete(g.key)));
 
-  const filters = data && GROUPS
-    .filter((g) => data.facets[g.key].length > 1 || url.searchParams.has(g.key))
-    .map((g) => <Filter key={g.key} group={g} facets={data.facets[g.key]} url={url} />);
-
   return (
-    <Frame below={<AddYourOwn />} side={(
-      <section aria-label="Filters">
-        <details className="frame:hidden">
-          <summary className="cursor-pointer text-primary">filters{active > 0 && ` (${active})`}</summary>
-          <div className="mt-3 grid gap-4 sm:grid-cols-2">{filters}</div>
-        </details>
-        <div className="hidden gap-4 frame:grid">{filters}</div>
-      </section>
-    )}>
+    <Frame below={<AddYourOwn />} side={<Filters facets={data?.facets} url={url} />}>
       <section className="pane flex-1" aria-busy={!data && !error}>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
           <div className="flex flex-wrap items-baseline gap-x-5">

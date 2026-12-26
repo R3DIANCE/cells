@@ -24,7 +24,7 @@ export function parseQuery(p: URLSearchParams): Query {
 }
 
 /** Filters. A package has to match one value per group, except `cap`, where it has to match them all. */
-const GROUPS = {
+export const FILTERS = {
   category: (p: PackageSummary) => [p.category ?? "Other"],
   cap: (p: PackageSummary) => (p.caps === null ? ["Unlimited"] : p.caps.length ? p.caps : ["None"]),
   status: (p: PackageSummary) => [
@@ -34,7 +34,7 @@ const GROUPS = {
   ],
   source: (p: PackageSummary) => [p.official ? "official" : "community"],
 } satisfies Record<string, (p: PackageSummary) => string[]>;
-type Group = keyof typeof GROUPS;
+type Group = keyof typeof FILTERS;
 
 const popular = (a: PackageSummary, b: PackageSummary) =>
   b.uses - a.uses || b.downloads - a.downloads || b.dependents - a.dependents;
@@ -46,17 +46,17 @@ export function search(packages: PackageSummary[], query: Query): SearchResult {
   const matches = (p: PackageSummary, group: Group) => {
     const wanted = query[group];
     if (wanted.length === 0) return true;
-    const have = GROUPS[group](p);
+    const have = FILTERS[group](p);
     return group === "cap" ? wanted.every((w) => have.includes(w)) : wanted.some((w) => have.includes(w));
   };
-  const groups = Object.keys(GROUPS) as Group[];
+  const groups = Object.keys(FILTERS) as Group[];
   const hits = scored.filter((x) => groups.every((g) => matches(x.p, g)));
 
   // Counts for "any of" groups ignore the group's own filter, so its other values stay reachable.
   const facet = (group: Group): Facet[] => {
     const tally = new Map<string, number>();
     const pool = group === "cap" ? hits : scored.filter((x) => groups.every((g) => g === group || matches(x.p, g)));
-    for (const { p } of pool) for (const v of GROUPS[group](p)) tally.set(v, (tally.get(v) ?? 0) + 1);
+    for (const { p } of pool) for (const v of FILTERS[group](p)) tally.set(v, (tally.get(v) ?? 0) + 1);
     for (const v of query[group]) if (!tally.has(v)) tally.set(v, 0);
     return [...tally].map(([value, count]) => ({ value, count })).sort((a, b) => a.value.localeCompare(b.value));
   };

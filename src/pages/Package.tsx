@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { NotFound } from "@/App";
 import { Command, Failure, Flags, Out, When } from "@/components/bits";
-import { CategoryRail } from "@/components/categories";
+import { capLabel, FilterLinks } from "@/components/filters";
 import { Frame } from "@/components/frame";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -10,7 +10,6 @@ import { bytes, date, plural } from "@/lib/format";
 import { navigate, useLocation, to } from "@/lib/router";
 import { packageTitle } from "@/shared/seo";
 import type { PackageDetail, ResolvedDependency } from "@/shared/types";
-import { capLabel } from "./Packages";
 
 const TABS = ["readme", "versions", "dependencies", "dependents"] as const;
 
@@ -87,7 +86,7 @@ export function Package({ id }: { id: string }) {
   useEffect(() => { document.title = packageTitle(id); }, [id]);
 
   const page = (content: React.ReactNode, aside?: React.ReactNode) => (
-    <Frame side={<CategoryRail id={id} />} aside={aside}><div className="scroller">{content}</div></Frame>
+    <Frame side={<FilterLinks id={id} />} aside={aside}><div className="scroller">{content}</div></Frame>
   );
   if (status === 404) return <NotFound what={version ? "version" : "package"} />;
   if (error) return page(<Failure message={error} retry={retry} />);

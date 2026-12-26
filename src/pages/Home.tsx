@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Failure, PackageList } from "@/components/bits";
-import { CategoryRail } from "@/components/categories";
+import { FilterLinks } from "@/components/filters";
 import { AddYourOwn, Frame } from "@/components/frame";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useIndex } from "@/lib/api";
@@ -54,7 +54,7 @@ export function Home() {
           </p>
         </>
       )}
-      side={<CategoryRail />}
+      side={<FilterLinks />}
       note={<Counted index={index} />}
       below={<AddYourOwn />}
     >

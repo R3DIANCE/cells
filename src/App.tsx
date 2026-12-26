@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Backdrop, InkFilters, Scrollbar } from "@/components/bits";
-import { CategoryRail } from "@/components/categories";
+import { FilterLinks } from "@/components/filters";
 import { Footer, Frame } from "@/components/frame";
 import { interceptLinks, useLocation, to } from "@/lib/router";
 import { startScrolling } from "@/lib/scroller";
@@ -44,7 +44,7 @@ export function App() {
 export function NotFound({ what = "page" }: { what?: string }) {
   useEffect(() => { document.title = TITLES.missing; }, []);
   return (
-    <Frame side={<CategoryRail />}>
+    <Frame side={<FilterLinks />}>
       <div className="scroller">
         <h1 className="head">no such {what}</h1>
         <p className="mt-2 text-muted-foreground">
