@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Command, Failure, Lockup, Out, PackageList, SearchBox } from "@/components/bits";
-import { categoryHref, countCategories } from "@/components/categories";
+import { CategoryLinks } from "@/components/categories";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useIndex } from "@/lib/api";
 import { ago, plural } from "@/lib/format";
@@ -74,6 +74,7 @@ export function Home() {
             popular ranks by use{index?.capturedAt && <>: how many of {index.lockfiles.toLocaleString("en")} public
             lockfiles on GitHub include a package. counted {ago(index.capturedAt)}</>}.
           </p>
+          <CategoryLinks />
         </div>
         <Tabs value={list} onValueChange={(v) => setList(v as List)}>
           <TabsList aria-label="Package lists">
@@ -81,22 +82,6 @@ export function Home() {
           </TabsList>
           <TabsContent value={list}><Top key={list} sort={list} /></TabsContent>
         </Tabs>
-      </section>
-
-      <section className="band">
-        <div className="rail">
-          <h2 className="head">categories</h2>
-          <p className="text-muted-foreground">from Blood's own package list, or chosen by the author.</p>
-        </div>
-        <ul className="grid gap-x-8 sm:grid-cols-2 xl:grid-cols-3">
-          {countCategories(index?.packages ?? []).map(([name, count]) => (
-            <li key={name}>
-              <a className="flex justify-between gap-5 border-b py-1.5 transition-colors hover:border-primary" href={categoryHref(name)}>
-                <span>{name}</span><span className="text-faint">{count}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <section className="band">
