@@ -26,5 +26,8 @@
   "R3DIANCE/blood-net": {
     "v0.1.0": "19034e97e6fc2588795712920af3cc3461833e03",
     "v0.1.1": "f1b112d92eb046fcb12f99e0ee6067c3681f9b93"
+  },
+  "R3DIANCE/blood-physics": {
+    "v0.1.0": "5bf608593e0b9160a9222940561e95771d2eef1c"
   }
 }

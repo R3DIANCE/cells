@@ -1,0 +1,31 @@
+{
+  "id": "@r3diance/physics",
+  "name": "physics",
+  "source": "R3DIANCE/blood-physics",
+  "official": false,
+  "path": "core",
+  "description": "The parts of a rigid body engine that do not care about the number of dimensions: handles, the bounding box tree, contact pairs, islands, sleeping, graph colouring, filters and…",
+  "category": null,
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "commit": "5bf608593e0b9160a9222940561e95771d2eef1c",
+      "publishedAt": "2026-12-26T01:03:38.000Z",
+      "digest": "6383b13f71e4871554a27bdeb73a6afd5cb71cf6111979270f76375242c37048",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 11,
+      "bytes": 70571,
+      "readme": "24bb88d224621053b6abd3657c74757cdc743744"
+    }
+  ]
+}

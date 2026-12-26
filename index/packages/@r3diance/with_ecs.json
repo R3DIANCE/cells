@@ -1,0 +1,50 @@
+{
+  "id": "@r3diance/with_ecs",
+  "name": "with_ecs",
+  "source": "R3DIANCE/blood-physics",
+  "official": false,
+  "path": "examples/ecs",
+  "description": "Bodies beside the components of blood-ecs",
+  "category": null,
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": true,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "commit": "5bf608593e0b9160a9222940561e95771d2eef1c",
+      "publishedAt": "2026-12-26T01:03:38.000Z",
+      "digest": "8ac12d77581ccaa2a6cd19132ef789cac2970216a05d53d40c8aec5cf84caa2d",
+      "changed": true,
+      "caps": [
+        "Stdio"
+      ],
+      "deps": [
+        {
+          "name": "ecs",
+          "git": {
+            "url": "https://github.com/R3DIANCE/blood-ecs.git",
+            "ref": "v0.1.2"
+          }
+        },
+        {
+          "name": "math"
+        },
+        {
+          "name": "physics"
+        },
+        {
+          "name": "physics2"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 2,
+      "bytes": 2186,
+      "readme": null
+    }
+  ]
+}

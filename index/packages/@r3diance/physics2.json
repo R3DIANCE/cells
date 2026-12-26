@@ -1,0 +1,38 @@
+{
+  "id": "@r3diance/physics2",
+  "name": "physics2",
+  "source": "R3DIANCE/blood-physics",
+  "official": false,
+  "path": "physics2",
+  "description": "2D rigid bodies: circles, capsules, convex polygons, segments and chains with stacking, joints, sensors, events, ray casts and continuous collision",
+  "category": null,
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "commit": "5bf608593e0b9160a9222940561e95771d2eef1c",
+      "publishedAt": "2026-12-26T01:03:38.000Z",
+      "digest": "c72fbbeb34be3b732bc115f3c3cb7438db063b7f8ceb9f84609ab4a0d78ff61d",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "math"
+        },
+        {
+          "name": "physics"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 14,
+      "bytes": 211985,
+      "readme": "ec69e4d6113ee61fbf8ac9c37d565282f70403d3"
+    }
+  ]
+}

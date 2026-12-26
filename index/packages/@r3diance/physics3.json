@@ -1,0 +1,38 @@
+{
+  "id": "@r3diance/physics3",
+  "name": "physics3",
+  "source": "R3DIANCE/blood-physics",
+  "official": false,
+  "path": "physics3",
+  "description": "3D rigid bodies: spheres, capsules, boxes and convex hulls with stacking, joints, sensors, events, ray casts and continuous collision",
+  "category": null,
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "commit": "5bf608593e0b9160a9222940561e95771d2eef1c",
+      "publishedAt": "2026-12-26T01:03:38.000Z",
+      "digest": "ce5101b38127b98f615097b30f51201f193b1cc309f667e6bc53a8dff0a15bb2",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "math"
+        },
+        {
+          "name": "physics"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 15,
+      "bytes": 274299,
+      "readme": "8664ab2b02fffe76080568bd5c68211e221aa608"
+    }
+  ]
+}
