@@ -1,0 +1,40 @@
+{
+  "id": "@r3diance/threads3",
+  "name": "threads3",
+  "source": "R3DIANCE/blood-physics",
+  "official": false,
+  "path": "threads3",
+  "description": "Threads for World.step_with of physics3: a layer that hands its work to std.tasks",
+  "category": null,
+  "license": "MIT",
+  "early": false,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.2.0",
+      "tag": "v0.2.0",
+      "commit": "a69b783e7a50ce96e2873865d595ce01632e3d69",
+      "publishedAt": "2026-12-26T02:42:04.000Z",
+      "digest": "ea67b3c5a67dcd38f3c7a18014d7accb584313727904a6ac0239e6903af0dffe",
+      "changed": true,
+      "caps": [
+        "Scheduler"
+      ],
+      "deps": [
+        {
+          "name": "physics"
+        },
+        {
+          "name": "physics3"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 3,
+      "bytes": 4008,
+      "readme": "1cf3cb30857de6dcdc204b66112f518e2de576b3"
+    }
+  ]
+}
