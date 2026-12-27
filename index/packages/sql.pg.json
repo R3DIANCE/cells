@@ -13,6 +13,43 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.0.25",
+      "tag": "v0.0.25",
+      "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+      "publishedAt": "2026-12-27T06:47:00.000Z",
+      "digest": "f8008ea5fc4fab0e342a7c3514c5959ba64a2ef5490b48fdcd21df9f1fc67e56",
+      "changed": false,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Random"
+      ],
+      "deps": [
+        {
+          "name": "sql"
+        },
+        {
+          "name": "pg"
+        },
+        {
+          "name": "pool"
+        },
+        {
+          "name": "tls"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 9,
+      "bytes": 264641,
+      "readme": "f332c68b7c14267d993ce42d3266e2e30db85e28"
+    },
+    {
       "version": "0.0.24",
       "tag": "v0.0.24",
       "commit": "41b020de0f8213cccfbd1d538d937ca0eb4b9c1a",

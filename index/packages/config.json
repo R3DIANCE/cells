@@ -13,6 +13,28 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.0.25",
+      "tag": "v0.0.25",
+      "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+      "publishedAt": "2026-12-27T06:47:00.000Z",
+      "digest": "5527fce4cfa9e04df46100003200d83af8da393aae3bf7e939bc3be66f1cda3d",
+      "changed": false,
+      "caps": [
+        "Env",
+        "Fs"
+      ],
+      "deps": [
+        {
+          "name": "toml"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 14,
+      "bytes": 197863,
+      "readme": "0bb1f647928188dd414a30ca1a4c0f0e053471a9"
+    },
+    {
       "version": "0.0.24",
       "tag": "v0.0.24",
       "commit": "41b020de0f8213cccfbd1d538d937ca0eb4b9c1a",
