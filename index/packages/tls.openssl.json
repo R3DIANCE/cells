@@ -1,0 +1,38 @@
+{
+  "id": "tls.openssl",
+  "name": "tls.openssl",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/tls/openssl",
+  "description": "Linux OpenSSL 3 tls.Tls",
+  "category": "Networking",
+  "license": "MIT",
+  "early": true,
+  "unaudited": true,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.26",
+      "tag": "v0.0.26",
+      "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+      "publishedAt": "2026-12-28T19:13:20.000Z",
+      "digest": "33268481fff631f28a0bc505ccfb4f916811b6018e28416f4c8bde50680c8491",
+      "changed": true,
+      "caps": [
+        "Fs",
+        "Random"
+      ],
+      "deps": [
+        {
+          "name": "tls"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 6,
+      "bytes": 160684,
+      "readme": "52bb004757a06a1dc6b5b68d857de26002b0c863"
+    }
+  ]
+}

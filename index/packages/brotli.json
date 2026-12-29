@@ -4,7 +4,7 @@
   "source": "anomalyco/blood",
   "official": true,
   "path": "pkg/brotli",
-  "description": "decodes Brotli",
+  "description": "Brotli codec",
   "category": "Compression and archives",
   "license": "MIT",
   "early": false,
@@ -12,6 +12,21 @@
   "internal": false,
   "removedIn": null,
   "versions": [
+    {
+      "version": "0.0.26",
+      "tag": "v0.0.26",
+      "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+      "publishedAt": "2026-12-28T19:13:20.000Z",
+      "digest": "033d7882fcf270effc902416e342a58abe2721f1bb2cd9fc6424ea161e54bb66",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 13,
+      "bytes": 643832,
+      "readme": "96446efafd58f1082b51484022e56dbdf6212742"
+    },
     {
       "version": "0.0.25",
       "tag": "v0.0.25",

@@ -1,0 +1,35 @@
+{
+  "id": "crypto.openssl",
+  "name": "crypto.openssl",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/crypto/openssl",
+  "description": "Linux OpenSSL 3 crypto.Crypto",
+  "category": "Cryptography",
+  "license": "MIT",
+  "early": true,
+  "unaudited": true,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.26",
+      "tag": "v0.0.26",
+      "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+      "publishedAt": "2026-12-28T19:13:20.000Z",
+      "digest": "9b84b772c77462c6b4aa685938b6f368e45ad8f507c2cceb971118cabcd991ea",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "crypto"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 6,
+      "bytes": 74569,
+      "readme": "c980b42afb522cf5ff24af882f2c46e47fe90db5"
+    }
+  ]
+}

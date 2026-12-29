@@ -1,0 +1,57 @@
+{
+  "id": "otel.http",
+  "name": "otel.http",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/otel/http",
+  "description": "OTLP/HTTP export and std.Log sink",
+  "category": "Systems and testing",
+  "license": "MIT",
+  "early": true,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.26",
+      "tag": "v0.0.26",
+      "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+      "publishedAt": "2026-12-28T19:13:20.000Z",
+      "digest": "ae9da8441cc2cb05f7e01e22b6ca83b17e1ee6827111d3e1c1e927b2ea2e74b3",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Env",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler",
+        "Stdio"
+      ],
+      "deps": [
+        {
+          "name": "otel"
+        },
+        {
+          "name": "http"
+        },
+        {
+          "name": "log"
+        },
+        {
+          "name": "schedule"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "proto"
+        }
+      ],
+      "ffi": false,
+      "files": 10,
+      "bytes": 234198,
+      "readme": "b6c2b93fdb7e6e34cf437959cb8e18099b78d76c"
+    }
+  ]
+}

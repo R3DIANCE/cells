@@ -13,6 +13,34 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.0.26",
+      "tag": "v0.0.26",
+      "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+      "publishedAt": "2026-12-28T19:13:20.000Z",
+      "digest": "90d1189dfd63f3848f45c22980a223f0d86e69ab4224c9a7331513aecff8a9d1",
+      "changed": true,
+      "caps": [
+        "Env",
+        "Fs"
+      ],
+      "deps": [
+        {
+          "name": "diff"
+        },
+        {
+          "name": "git.config"
+        },
+        {
+          "name": "walk"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 24,
+      "bytes": 866122,
+      "readme": "b48f91845d3b06818f111c1948e85a90f5a71752"
+    },
+    {
       "version": "0.0.25",
       "tag": "v0.0.25",
       "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",

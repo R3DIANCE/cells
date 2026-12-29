@@ -1,0 +1,50 @@
+{
+  "id": "otel.grpc",
+  "name": "otel.grpc",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/otel/grpc",
+  "description": "OTLP/gRPC export for traces, metrics and logs",
+  "category": "Systems and testing",
+  "license": "MIT",
+  "early": true,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.26",
+      "tag": "v0.0.26",
+      "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+      "publishedAt": "2026-12-28T19:13:20.000Z",
+      "digest": "e27e0c76aca0c982e81ca0149aef18efd9e6a83aed532f2d870152d31cb0e5db",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Env",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler"
+      ],
+      "deps": [
+        {
+          "name": "otel"
+        },
+        {
+          "name": "grpc"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "http"
+        }
+      ],
+      "ffi": false,
+      "files": 4,
+      "bytes": 25223,
+      "readme": "5b6a1c68442267119dac27795065988c78a7532c"
+    }
+  ]
+}

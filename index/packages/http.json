@@ -4,7 +4,7 @@
   "source": "anomalyco/blood",
   "official": true,
   "path": "pkg/http",
-  "description": "HTTP/1.1 and HTTP/2 clients and servers, routing, SSE and WebSockets",
+  "description": "HTTP/1.1 and HTTP/2 clients/servers, routing, OpenAPI, SSE and WebSockets",
   "category": "Networking",
   "license": "MIT",
   "early": false,
@@ -12,6 +12,45 @@
   "internal": false,
   "removedIn": null,
   "versions": [
+    {
+      "version": "0.0.26",
+      "tag": "v0.0.26",
+      "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+      "publishedAt": "2026-12-28T19:13:20.000Z",
+      "digest": "a46c5becff0c7e186757cd173122bfef03ecfcf800627054303a1804ca3732b7",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler"
+      ],
+      "deps": [
+        {
+          "name": "html"
+        },
+        {
+          "name": "schedule"
+        },
+        {
+          "name": "tls"
+        },
+        {
+          "name": "tls.io"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 195,
+      "bytes": 7076270,
+      "readme": "2a05c8698eefcb328ee7efb81939a6074482c33a"
+    },
     {
       "version": "0.0.25",
       "tag": "v0.0.25",

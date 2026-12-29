@@ -4,7 +4,7 @@
   "source": "anomalyco/blood",
   "official": true,
   "path": "pkg/audio/sfx",
-  "description": "Layer 2 procedural sound effects, calibrated foley, modal strikes, granular scanning, and production cues built on pkg/audio (pure Blood, zero FFI; .Fs is only for…",
+  "description": "Layer 2 procedural sound effects, calibrated foley, modal strikes, granular scanning, and production cues built on pkg/audio (pure Blood, zero FFI)",
   "category": "Graphics, audio and time",
   "license": "MIT",
   "early": false,
@@ -12,6 +12,25 @@
   "internal": false,
   "removedIn": null,
   "versions": [
+    {
+      "version": "0.0.26",
+      "tag": "v0.0.26",
+      "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+      "publishedAt": "2026-12-28T19:13:20.000Z",
+      "digest": "f71158e01fc36bb4bce254179f400355033073a5c1963bca6e8c1e094e49ae35",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "audio"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 13,
+      "bytes": 180099,
+      "readme": "0a61f987b195c5a21fd3a28f663340a0cf376fc3"
+    },
     {
       "version": "0.0.25",
       "tag": "v0.0.25",

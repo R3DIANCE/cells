@@ -1,0 +1,31 @@
+{
+  "id": "git.config",
+  "name": "git.config",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/git/config",
+  "description": "lexes Git config bytes",
+  "category": "Systems and testing",
+  "license": "MIT",
+  "early": true,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.26",
+      "tag": "v0.0.26",
+      "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+      "publishedAt": "2026-12-28T19:13:20.000Z",
+      "digest": "c1201b3fb04915ffa992d18f2927c4ff7a51c829cead6eb49d13d47a595b8d9e",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 3,
+      "bytes": 14300,
+      "readme": null
+    }
+  ]
+}

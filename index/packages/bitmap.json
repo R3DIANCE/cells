@@ -4,7 +4,7 @@
   "source": "anomalyco/blood",
   "official": true,
   "path": "pkg/bitmap",
-  "description": "dense and Roaring bitmaps",
+  "description": "Roaring bitmaps",
   "category": "Collections and numbers",
   "license": "MIT",
   "early": true,
@@ -12,6 +12,21 @@
   "internal": false,
   "removedIn": null,
   "versions": [
+    {
+      "version": "0.0.26",
+      "tag": "v0.0.26",
+      "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+      "publishedAt": "2026-12-28T19:13:20.000Z",
+      "digest": "9d83386cfa2bf985acc6de283f872c7569a562f206de6e6dfaa7aec270512d38",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 11,
+      "bytes": 309882,
+      "readme": "10798a8bc99717a3b9f7befef75d69c656145bd7"
+    },
     {
       "version": "0.0.25",
       "tag": "v0.0.25",

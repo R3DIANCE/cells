@@ -4,7 +4,7 @@
   "source": "anomalyco/blood",
   "official": true,
   "path": "pkg/ratelimit",
-  "description": "token-bucket rate limits",
+  "description": "token-bucket and GCRA rate limits",
   "category": "Collections and numbers",
   "license": "MIT",
   "early": true,
@@ -12,6 +12,25 @@
   "internal": false,
   "removedIn": null,
   "versions": [
+    {
+      "version": "0.0.26",
+      "tag": "v0.0.26",
+      "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+      "publishedAt": "2026-12-28T19:13:20.000Z",
+      "digest": "496e27c1dcba1ac7380f6d8c0001d520f56e4b3bb124054d3f5ab2829334515c",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 13,
+      "bytes": 272648,
+      "readme": "bfd1ffda7aca1d81640f21af815153a72f14b4b4"
+    },
     {
       "version": "0.0.25",
       "tag": "v0.0.25",

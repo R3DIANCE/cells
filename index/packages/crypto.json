@@ -1,0 +1,31 @@
+{
+  "id": "crypto",
+  "name": "crypto",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/crypto",
+  "description": "swappable Crypto service",
+  "category": "Cryptography",
+  "license": "MIT",
+  "early": true,
+  "unaudited": true,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.26",
+      "tag": "v0.0.26",
+      "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+      "publishedAt": "2026-12-28T19:13:20.000Z",
+      "digest": "0ccebe8b4022f0b228460de0714d89cf2623acf1957354d830bed0f541ce8261",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 10,
+      "bytes": 53269,
+      "readme": "472296e135add3e7805cb370ea3e8d4ac5b08fd4"
+    }
+  ]
+}

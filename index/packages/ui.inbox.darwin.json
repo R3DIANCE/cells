@@ -10,7 +10,7 @@
   "early": false,
   "unaudited": false,
   "internal": false,
-  "removedIn": null,
+  "removedIn": "0.0.26",
   "versions": [
     {
       "version": "0.0.25",

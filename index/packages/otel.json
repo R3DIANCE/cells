@@ -4,7 +4,7 @@
   "source": "anomalyco/blood",
   "official": true,
   "path": "pkg/otel",
-  "description": "OpenTelemetry tracing",
+  "description": "OpenTelemetry tracing and codecs",
   "category": "Systems and testing",
   "license": "MIT",
   "early": true,
@@ -12,6 +12,32 @@
   "internal": false,
   "removedIn": null,
   "versions": [
+    {
+      "version": "0.0.26",
+      "tag": "v0.0.26",
+      "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+      "publishedAt": "2026-12-28T19:13:20.000Z",
+      "digest": "e62be27622baaf77f567f4d6ed67071baf5df555f72e8bfbcdac4edf1c8318be",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Env",
+        "Random"
+      ],
+      "deps": [
+        {
+          "name": "decimal"
+        },
+        {
+          "name": "proto"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 20,
+      "bytes": 301150,
+      "readme": "9db45c6bfc791d5dfaf48ec7f49bc1c2647ddc1a"
+    },
     {
       "version": "0.0.25",
       "tag": "v0.0.25",

@@ -4,7 +4,7 @@
   "source": "anomalyco/blood",
   "official": true,
   "path": "pkg/schedule",
-  "description": "retry and repeat schedules with jitter",
+  "description": "retry/repeat schedules: backoff, jitter and 5-field cron",
   "category": "Collections and numbers",
   "license": "MIT",
   "early": false,
@@ -12,6 +12,27 @@
   "internal": false,
   "removedIn": null,
   "versions": [
+    {
+      "version": "0.0.26",
+      "tag": "v0.0.26",
+      "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+      "publishedAt": "2026-12-28T19:13:20.000Z",
+      "digest": "f7107ce9d734edc2f601289b51abc96394e96d67ec7287161e3d2471b7c7d22d",
+      "changed": true,
+      "caps": [
+        "Clock"
+      ],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 15,
+      "bytes": 283305,
+      "readme": "70586e61c2d3830ab751bf74e4cfe0878a4b1572"
+    },
     {
       "version": "0.0.25",
       "tag": "v0.0.25",

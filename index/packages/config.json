@@ -4,7 +4,7 @@
   "source": "anomalyco/blood",
   "official": true,
   "path": "pkg/config",
-  "description": "settings merged from .env and TOML, with secrets kept out of errors",
+  "description": "settings from .env (dotenv) and TOML, secrets kept out of errors",
   "category": "Data formats",
   "license": "MIT",
   "early": false,
@@ -12,6 +12,28 @@
   "internal": false,
   "removedIn": null,
   "versions": [
+    {
+      "version": "0.0.26",
+      "tag": "v0.0.26",
+      "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+      "publishedAt": "2026-12-28T19:13:20.000Z",
+      "digest": "ef7e1123e2ef37b476b531820417560e1367fd70f61a5ddef9df041674cc95a3",
+      "changed": true,
+      "caps": [
+        "Env",
+        "Fs"
+      ],
+      "deps": [
+        {
+          "name": "toml"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 14,
+      "bytes": 195975,
+      "readme": "b2d43941ba1d93cba3b07bbc6f163f0b9af4dfcb"
+    },
     {
       "version": "0.0.25",
       "tag": "v0.0.25",

@@ -4,7 +4,7 @@
   "source": "anomalyco/blood",
   "official": true,
   "path": "pkg/cache",
-  "description": "bounded caches with LRU or TinyLFU eviction and expiry",
+  "description": "bounded LRU/TinyLFU caches with TTL/TTI and single-flight loading",
   "category": "Collections and numbers",
   "license": "MIT",
   "early": true,
@@ -12,6 +12,21 @@
   "internal": false,
   "removedIn": null,
   "versions": [
+    {
+      "version": "0.0.26",
+      "tag": "v0.0.26",
+      "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+      "publishedAt": "2026-12-28T19:13:20.000Z",
+      "digest": "14e87828fd353c35fccc5eea4fb90b2515b89126f05851688a89a624beece47d",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 13,
+      "bytes": 384929,
+      "readme": "26a0ec7bf63c54689bf32764f4058dfdd309273d"
+    },
     {
       "version": "0.0.25",
       "tag": "v0.0.25",
