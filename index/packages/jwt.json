@@ -13,6 +13,25 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.0.27",
+      "tag": "v0.0.27",
+      "commit": "635fdfc3b31d20361847ba01d5da6d3fd8193937",
+      "publishedAt": "2026-12-30T03:19:07.000Z",
+      "digest": "398f0c001f4095c69aa3cd240b3b0ada77810a64cea6f67ebcc6bbcaee235cbc",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "crypto"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 9,
+      "bytes": 215281,
+      "readme": "9c6f33f848967a51fabd12d7cf960ff5c50f82b0"
+    },
+    {
       "version": "0.0.26",
       "tag": "v0.0.26",
       "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",

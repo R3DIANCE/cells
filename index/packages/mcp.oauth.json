@@ -1,0 +1,31 @@
+{
+  "id": "mcp.oauth",
+  "name": "mcp.oauth",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/mcp/oauth",
+  "description": "pure-Blood, zero-unsafe, sans-I/O MCP Authorization (OAuth 2.1, 2026-07-28) helpers (namespace mcp.oauth)",
+  "category": "Networking",
+  "license": "MIT",
+  "early": true,
+  "unaudited": true,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.27",
+      "tag": "v0.0.27",
+      "commit": "635fdfc3b31d20361847ba01d5da6d3fd8193937",
+      "publishedAt": "2026-12-30T03:19:07.000Z",
+      "digest": "d429c3325f1495b34ac86b09a68c828634477573a2339b7b738d892d5259f3dd",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 9,
+      "bytes": 105947,
+      "readme": "83e895fe59da13c004dbeba82a665388c6820e28"
+    }
+  ]
+}

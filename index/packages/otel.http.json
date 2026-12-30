@@ -13,6 +13,50 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.0.27",
+      "tag": "v0.0.27",
+      "commit": "635fdfc3b31d20361847ba01d5da6d3fd8193937",
+      "publishedAt": "2026-12-30T03:19:07.000Z",
+      "digest": "f4840376370280011c39961628f34d53a2fa0b5cc8368eda26207e5d347d4729",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Env",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler",
+        "Stdio"
+      ],
+      "deps": [
+        {
+          "name": "otel"
+        },
+        {
+          "name": "http"
+        },
+        {
+          "name": "log"
+        },
+        {
+          "name": "schedule"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "proto"
+        },
+        {
+          "name": "tls"
+        }
+      ],
+      "ffi": false,
+      "files": 9,
+      "bytes": 169553,
+      "readme": "754ecdca612260e7aefd3f8cbe5f9453c25dc203"
+    },
+    {
       "version": "0.0.26",
       "tag": "v0.0.26",
       "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",

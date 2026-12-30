@@ -13,6 +13,23 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.0.27",
+      "tag": "v0.0.27",
+      "commit": "635fdfc3b31d20361847ba01d5da6d3fd8193937",
+      "publishedAt": "2026-12-30T03:19:07.000Z",
+      "digest": "f150a27b7db1f15b66f3f818a37b27df1d3c20d0d0962b91f03e4ac601e8e657",
+      "changed": true,
+      "caps": [
+        "Clock"
+      ],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 36,
+      "bytes": 1001602,
+      "readme": "fd283c93e0225403e59d345bd7090d5ac39c865c"
+    },
+    {
       "version": "0.0.26",
       "tag": "v0.0.26",
       "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",

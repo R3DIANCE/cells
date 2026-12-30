@@ -13,6 +13,25 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.0.27",
+      "tag": "v0.0.27",
+      "commit": "635fdfc3b31d20361847ba01d5da6d3fd8193937",
+      "publishedAt": "2026-12-30T03:19:07.000Z",
+      "digest": "1751c88b0c057b089b6d196709936e80033698adf29fb096e49b80d5f2ebefba",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "audio"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 14,
+      "bytes": 185816,
+      "readme": "c7ff9306b3f3074100b0ef52b588c96f27e350ab"
+    },
+    {
       "version": "0.0.26",
       "tag": "v0.0.26",
       "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",

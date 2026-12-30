@@ -1,0 +1,31 @@
+{
+  "id": "text.font",
+  "name": "text.font",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/text/font",
+  "description": "TrueType/OpenType parser",
+  "category": "Text and search",
+  "license": "MIT",
+  "early": true,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.27",
+      "tag": "v0.0.27",
+      "commit": "635fdfc3b31d20361847ba01d5da6d3fd8193937",
+      "publishedAt": "2026-12-30T03:19:07.000Z",
+      "digest": "3beef341afc845568a2d7c41a3a478d071edf3000b55b714080ced2d37a8bf8d",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 12,
+      "bytes": 338509,
+      "readme": "d6837064a94a6b7d9840614b2a880603c3a72ca7"
+    }
+  ]
+}

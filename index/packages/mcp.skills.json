@@ -1,0 +1,48 @@
+{
+  "id": "mcp.skills",
+  "name": "mcp.skills",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/mcp/skills",
+  "description": "pure-Blood, zero-unsafe, sans-I/O MCP Skills extension (io.modelcontextprotocol/skills, beta) layered on pkg/mcp and pkg/mcp/client (namespace mcp.skills)",
+  "category": "Networking",
+  "license": "MIT",
+  "early": true,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.27",
+      "tag": "v0.0.27",
+      "commit": "635fdfc3b31d20361847ba01d5da6d3fd8193937",
+      "publishedAt": "2026-12-30T03:19:07.000Z",
+      "digest": "2f9c6531cc0a1fe8fa053e3702f90f1e22a9431112c6c49885e820ae079102eb",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "mcp"
+        },
+        {
+          "name": "mcp.client"
+        },
+        {
+          "name": "jsonrpc"
+        },
+        {
+          "name": "yaml"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "mcp.testing"
+        }
+      ],
+      "ffi": false,
+      "files": 7,
+      "bytes": 112554,
+      "readme": "8aa76c11914f214482e1b33811104e6a4fca22c4"
+    }
+  ]
+}

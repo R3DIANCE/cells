@@ -1,0 +1,55 @@
+{
+  "id": "mcp.http",
+  "name": "mcp.http",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/mcp/http",
+  "description": "pure-Blood, zero-unsafe MCP Streamable HTTP server and SSE framing core, plus a live Streamable HTTP client over caller-provided http.Client and a pkg/http server adapter…",
+  "category": "Networking",
+  "license": "MIT",
+  "early": true,
+  "unaudited": true,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.27",
+      "tag": "v0.0.27",
+      "commit": "635fdfc3b31d20361847ba01d5da6d3fd8193937",
+      "publishedAt": "2026-12-30T03:19:07.000Z",
+      "digest": "50509790abd17527ff764592cc51c609ce70a9adbb8ebb44d9783bb468fb2383",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler"
+      ],
+      "deps": [
+        {
+          "name": "mcp"
+        },
+        {
+          "name": "mcp.client"
+        },
+        {
+          "name": "jsonrpc"
+        },
+        {
+          "name": "http"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "tls"
+        }
+      ],
+      "ffi": false,
+      "files": 10,
+      "bytes": 261924,
+      "readme": "444339d57a3733293b5a6ab81d314750bb4dd60e"
+    }
+  ]
+}

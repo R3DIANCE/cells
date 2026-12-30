@@ -13,6 +13,30 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.0.27",
+      "tag": "v0.0.27",
+      "commit": "635fdfc3b31d20361847ba01d5da6d3fd8193937",
+      "publishedAt": "2026-12-30T03:19:07.000Z",
+      "digest": "14e2a7e21dc074dd46d809200d72a6eaf7484dbe9202315fc3fc37a6873b59a6",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Random",
+        "Stdio"
+      ],
+      "deps": [
+        {
+          "name": "bsqlite"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 4,
+      "bytes": 21199,
+      "readme": "cc8b209b7c932cff076be991421613c9d557bebd"
+    },
+    {
       "version": "0.0.26",
       "tag": "v0.0.26",
       "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",

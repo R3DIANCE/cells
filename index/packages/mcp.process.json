@@ -1,0 +1,41 @@
+{
+  "id": "mcp.process",
+  "name": "mcp.process",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/mcp/process",
+  "description": "local subprocess stdio runner for mcp.client.Client over std.sys.Process and std.sys.Clock (namespace mcp.process)",
+  "category": "Networking",
+  "license": "MIT",
+  "early": true,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.27",
+      "tag": "v0.0.27",
+      "commit": "635fdfc3b31d20361847ba01d5da6d3fd8193937",
+      "publishedAt": "2026-12-30T03:19:07.000Z",
+      "digest": "c504cb57132fdabe1cb3aba32bad0f15a64328588b5260aa37e51a69eccc525d",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Process"
+      ],
+      "deps": [
+        {
+          "name": "mcp"
+        },
+        {
+          "name": "mcp.client"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 4,
+      "bytes": 56794,
+      "readme": "d60bd65da4214fcee860bd3d62e1c6d862138a22"
+    }
+  ]
+}

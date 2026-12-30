@@ -1,0 +1,38 @@
+{
+  "id": "mcp.client",
+  "name": "mcp.client",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/mcp/client",
+  "description": "pure-Blood, zero-unsafe, sans-I/O dual-era Model Context Protocol (MCP) client core layered on pkg/mcp and pkg/jsonrpc (namespace mcp.client)",
+  "category": "Networking",
+  "license": "MIT",
+  "early": true,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.27",
+      "tag": "v0.0.27",
+      "commit": "635fdfc3b31d20361847ba01d5da6d3fd8193937",
+      "publishedAt": "2026-12-30T03:19:07.000Z",
+      "digest": "71063d580e118355425404de122a214e5c839255d47fd099c403f69246c03da6",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "mcp"
+        },
+        {
+          "name": "jsonrpc"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 9,
+      "bytes": 149405,
+      "readme": "12dbf03967c246a38ac9605459239e8b7da4a1b2"
+    }
+  ]
+}

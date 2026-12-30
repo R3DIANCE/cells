@@ -1,0 +1,38 @@
+{
+  "id": "mcp.testing",
+  "name": "mcp.testing",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/mcp/testing",
+  "description": "pure-Blood, zero-unsafe, in-memory duplex test pair connecting mcp.client.Client and mcp.Session, plus Session test helpers (namespace mcp.testing)",
+  "category": "Networking",
+  "license": "MIT",
+  "early": true,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.27",
+      "tag": "v0.0.27",
+      "commit": "635fdfc3b31d20361847ba01d5da6d3fd8193937",
+      "publishedAt": "2026-12-30T03:19:07.000Z",
+      "digest": "4509439a06ec2586c5a7f3eef800a7e22fdf49dc0b5dfd5b5dae574e8dece0c5",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "mcp"
+        },
+        {
+          "name": "mcp.client"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 4,
+      "bytes": 43314,
+      "readme": null
+    }
+  ]
+}

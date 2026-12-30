@@ -1,0 +1,45 @@
+{
+  "id": "mcp.tasks",
+  "name": "mcp.tasks",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/mcp/tasks",
+  "description": "pure-Blood, zero-unsafe, sans-I/O MCP Tasks extension (io.modelcontextprotocol/tasks, 2026-07-28, SEP-2663) layered on pkg/mcp, pkg/mcp/client, and pkg/jsonrpc…",
+  "category": "Networking",
+  "license": "MIT",
+  "early": true,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.27",
+      "tag": "v0.0.27",
+      "commit": "635fdfc3b31d20361847ba01d5da6d3fd8193937",
+      "publishedAt": "2026-12-30T03:19:07.000Z",
+      "digest": "686386c3be2a3347e17ebfba00f3a351d8466709990c38c02c06fea9f6927a23",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "mcp"
+        },
+        {
+          "name": "mcp.client"
+        },
+        {
+          "name": "jsonrpc"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "mcp.testing"
+        }
+      ],
+      "ffi": false,
+      "files": 9,
+      "bytes": 91504,
+      "readme": "3555a6e1d673894f1db5f5811ccdc38773ade9b6"
+    }
+  ]
+}

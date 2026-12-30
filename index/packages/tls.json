@@ -4,7 +4,7 @@
   "source": "anomalyco/blood",
   "official": true,
   "path": "pkg/tls",
-  "description": "TLS 1.3 and certificate checks; only tls.io uses sockets",
+  "description": "TLS 1.3 and certificate checks; only tls.io uses sockets (unaudited; not for production)",
   "category": "Networking",
   "license": "MIT",
   "early": false,
@@ -12,6 +12,27 @@
   "internal": false,
   "removedIn": null,
   "versions": [
+    {
+      "version": "0.0.27",
+      "tag": "v0.0.27",
+      "commit": "635fdfc3b31d20361847ba01d5da6d3fd8193937",
+      "publishedAt": "2026-12-30T03:19:07.000Z",
+      "digest": "aa94b92a73f1e4ad3238c59745ad64d0c0977ce4e50620ff98afcab4532a891d",
+      "changed": true,
+      "caps": [
+        "Fs"
+      ],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 64,
+      "bytes": 2298749,
+      "readme": "f2aae343ea000cca6c15092e0d9aa4d248fd6b6e"
+    },
     {
       "version": "0.0.26",
       "tag": "v0.0.26",

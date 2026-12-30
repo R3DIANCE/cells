@@ -4,7 +4,7 @@
   "source": "anomalyco/blood",
   "official": true,
   "path": "pkg/bsqlite",
-  "description": "reads and writes SQLite 3 files, also from C and WebAssembly",
+  "description": "reads and writes SQLite 3 files (plus C/Wasm)",
   "category": "Databases",
   "license": "MIT",
   "early": false,
@@ -12,6 +12,30 @@
   "internal": false,
   "removedIn": null,
   "versions": [
+    {
+      "version": "0.0.27",
+      "tag": "v0.0.27",
+      "commit": "635fdfc3b31d20361847ba01d5da6d3fd8193937",
+      "publishedAt": "2026-12-30T03:19:07.000Z",
+      "digest": "c27fed48b9fce6144c9244d068c9821b1ec45a361d2d7a12b36f767f7017c3f5",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Random",
+        "Stdio"
+      ],
+      "deps": [],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 290,
+      "bytes": 12309994,
+      "readme": "6326e739dd1d2d49aead75d7626a28aea8d1280c"
+    },
     {
       "version": "0.0.26",
       "tag": "v0.0.26",

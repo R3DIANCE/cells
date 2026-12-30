@@ -4,7 +4,7 @@
   "source": "anomalyco/blood",
   "official": true,
   "path": "pkg/mcp",
-  "description": "MCP server and stdio",
+  "description": "MCP server, client and extensions",
   "category": "Networking",
   "license": "MIT",
   "early": true,
@@ -12,6 +12,25 @@
   "internal": false,
   "removedIn": null,
   "versions": [
+    {
+      "version": "0.0.27",
+      "tag": "v0.0.27",
+      "commit": "635fdfc3b31d20361847ba01d5da6d3fd8193937",
+      "publishedAt": "2026-12-30T03:19:07.000Z",
+      "digest": "36eb7a620294ad6c4b808789e40721b576b690e0fc6eac58ae09288f27aab953",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "jsonrpc"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 14,
+      "bytes": 303616,
+      "readme": "5b815eae705b4e9dda65c1b790aa8eddcc030eda"
+    },
     {
       "version": "0.0.26",
       "tag": "v0.0.26",
