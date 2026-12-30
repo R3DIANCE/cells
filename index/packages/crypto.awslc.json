@@ -1,0 +1,35 @@
+{
+  "id": "crypto.awslc",
+  "name": "crypto.awslc",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/crypto/awslc",
+  "description": "AWS-LC and Argon2 crypto.Crypto",
+  "category": "Cryptography",
+  "license": "MIT",
+  "early": true,
+  "unaudited": true,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.28",
+      "tag": "v0.0.28",
+      "commit": "c3b7430d145ebedb7248e0b92a86780d14c8c211",
+      "publishedAt": "2026-12-30T09:29:24.000Z",
+      "digest": "ab2487b05d0224587a632cd0b3f1990412ec80a74cb0829e7a2ea8fc4844d983",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "crypto"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 6,
+      "bytes": 66127,
+      "readme": "f61ec1464f46f5b9c10cd5a9e5585eeb56bf4676"
+    }
+  ]
+}

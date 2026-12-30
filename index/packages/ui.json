@@ -13,6 +13,53 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.0.28",
+      "tag": "v0.0.28",
+      "commit": "c3b7430d145ebedb7248e0b92a86780d14c8c211",
+      "publishedAt": "2026-12-30T09:29:24.000Z",
+      "digest": "866f24ab06bf464d8178c85fd3f672491a0adcfd6376337cb246d362f3a6beb1",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "abi"
+        },
+        {
+          "name": "color"
+        },
+        {
+          "name": "gpu"
+        },
+        {
+          "name": "motion"
+        },
+        {
+          "name": "ui.authority"
+        },
+        {
+          "name": "ui.doc"
+        },
+        {
+          "name": "ui.handoff"
+        },
+        {
+          "name": "ui.render_plan"
+        },
+        {
+          "name": "ui.tokens"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": true,
+      "files": 271,
+      "bytes": 11275309,
+      "readme": "93e8f746d698618cf64971695885616e0e7c31fd"
+    },
+    {
       "version": "0.0.27",
       "tag": "v0.0.27",
       "commit": "635fdfc3b31d20361847ba01d5da6d3fd8193937",

@@ -1,0 +1,38 @@
+{
+  "id": "tls.awslc",
+  "name": "tls.awslc",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/tls/awslc",
+  "description": "AWS-LC tls.Tls",
+  "category": "Networking",
+  "license": "MIT",
+  "early": true,
+  "unaudited": true,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.28",
+      "tag": "v0.0.28",
+      "commit": "c3b7430d145ebedb7248e0b92a86780d14c8c211",
+      "publishedAt": "2026-12-30T09:29:24.000Z",
+      "digest": "3390ece184fa2276feeba6f34afeed22e7577dbc4766e86abfaeca2763d7b119",
+      "changed": true,
+      "caps": [
+        "Fs",
+        "Random"
+      ],
+      "deps": [
+        {
+          "name": "tls"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 6,
+      "bytes": 267868,
+      "readme": "1f069e5dfe78332057ddbcb2b6d769ed06b3920f"
+    }
+  ]
+}

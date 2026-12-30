@@ -13,6 +13,36 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.0.28",
+      "tag": "v0.0.28",
+      "commit": "c3b7430d145ebedb7248e0b92a86780d14c8c211",
+      "publishedAt": "2026-12-30T09:29:24.000Z",
+      "digest": "74d1236922c63f8ce010c072845e5ad877bfd7e6b1476b75f37b3be00b147236",
+      "changed": false,
+      "caps": [
+        "Env"
+      ],
+      "deps": [
+        {
+          "name": "terminal"
+        },
+        {
+          "name": "ui.tokens"
+        },
+        {
+          "name": "ui.doc"
+        },
+        {
+          "name": "fuzzy"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 48,
+      "bytes": 1167043,
+      "readme": "36eda3f4a8c1f1a3bf5a1ae2545b398a8f9376fb"
+    },
+    {
       "version": "0.0.27",
       "tag": "v0.0.27",
       "commit": "635fdfc3b31d20361847ba01d5da6d3fd8193937",

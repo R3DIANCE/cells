@@ -13,6 +13,40 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.0.28",
+      "tag": "v0.0.28",
+      "commit": "c3b7430d145ebedb7248e0b92a86780d14c8c211",
+      "publishedAt": "2026-12-30T09:29:24.000Z",
+      "digest": "93cb6a7a674ce714e0bb0b2836fc79b9d87197eb8c399ff9381cd7f6547894ae",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Random"
+      ],
+      "deps": [
+        {
+          "name": "crypto"
+        },
+        {
+          "name": "tls"
+        },
+        {
+          "name": "tls.io"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 24,
+      "bytes": 700119,
+      "readme": "9b2059adb9b7475e493bdc09162a3eac6c272808"
+    },
+    {
       "version": "0.0.27",
       "tag": "v0.0.27",
       "commit": "635fdfc3b31d20361847ba01d5da6d3fd8193937",

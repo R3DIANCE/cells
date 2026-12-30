@@ -13,6 +13,25 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.0.28",
+      "tag": "v0.0.28",
+      "commit": "c3b7430d145ebedb7248e0b92a86780d14c8c211",
+      "publishedAt": "2026-12-30T09:29:24.000Z",
+      "digest": "9560f943e1ccf1097763216c39e52a17224c9f3ba38a4ad4e5aa90019eb7b57e",
+      "changed": false,
+      "caps": [],
+      "deps": [
+        {
+          "name": "blas"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 5,
+      "bytes": 58009,
+      "readme": "7026abce5f5b1ff24bb91838e47ee0395283a553"
+    },
+    {
       "version": "0.0.27",
       "tag": "v0.0.27",
       "commit": "635fdfc3b31d20361847ba01d5da6d3fd8193937",

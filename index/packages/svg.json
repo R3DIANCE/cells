@@ -13,6 +13,28 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.0.28",
+      "tag": "v0.0.28",
+      "commit": "c3b7430d145ebedb7248e0b92a86780d14c8c211",
+      "publishedAt": "2026-12-30T09:29:24.000Z",
+      "digest": "e8769c474e153849fa397484d6eb3c0843864d1f7bd123073022014f11cbf19a",
+      "changed": false,
+      "caps": [],
+      "deps": [
+        {
+          "name": "color"
+        },
+        {
+          "name": "xml"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 18,
+      "bytes": 354679,
+      "readme": "a9f0ec8ec5fa5a03babe77481ae028f08a76aea4"
+    },
+    {
       "version": "0.0.27",
       "tag": "v0.0.27",
       "commit": "635fdfc3b31d20361847ba01d5da6d3fd8193937",

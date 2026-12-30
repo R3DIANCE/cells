@@ -13,6 +13,29 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.0.28",
+      "tag": "v0.0.28",
+      "commit": "c3b7430d145ebedb7248e0b92a86780d14c8c211",
+      "publishedAt": "2026-12-30T09:29:24.000Z",
+      "digest": "a8f4b39c4555527555c4f470d8e0500d602d89fe18e8b95431fdea374ba4761d",
+      "changed": true,
+      "caps": [
+        "Net",
+        "Clock",
+        "Fs"
+      ],
+      "deps": [
+        {
+          "name": "tls"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 13,
+      "bytes": 345157,
+      "readme": "15820932e416a93d1946f9c6cc3c6f021a8d931e"
+    },
+    {
       "version": "0.0.27",
       "tag": "v0.0.27",
       "commit": "635fdfc3b31d20361847ba01d5da6d3fd8193937",

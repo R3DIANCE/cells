@@ -13,6 +13,25 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.0.28",
+      "tag": "v0.0.28",
+      "commit": "c3b7430d145ebedb7248e0b92a86780d14c8c211",
+      "publishedAt": "2026-12-30T09:29:24.000Z",
+      "digest": "a68653815b76fa6d534407e7011c5727bc865f48cb74dc1c62409c26ad31baf1",
+      "changed": false,
+      "caps": [],
+      "deps": [
+        {
+          "name": "lz4"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 19,
+      "bytes": 605661,
+      "readme": "7db50f86b2bdaae2065689a49c942cfb9647e58b"
+    },
+    {
       "version": "0.0.27",
       "tag": "v0.0.27",
       "commit": "635fdfc3b31d20361847ba01d5da6d3fd8193937",

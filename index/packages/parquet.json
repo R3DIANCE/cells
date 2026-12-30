@@ -13,6 +13,25 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.0.28",
+      "tag": "v0.0.28",
+      "commit": "c3b7430d145ebedb7248e0b92a86780d14c8c211",
+      "publishedAt": "2026-12-30T09:29:24.000Z",
+      "digest": "fd3b2ddfff032b2705135752bf1793c84026418eee247d7c1636b8f6d60604f6",
+      "changed": false,
+      "caps": [],
+      "deps": [
+        {
+          "name": "snappy"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 27,
+      "bytes": 588095,
+      "readme": "a9c0d5bec398339b5e98c4c0b29e87c789fc3354"
+    },
+    {
       "version": "0.0.27",
       "tag": "v0.0.27",
       "commit": "635fdfc3b31d20361847ba01d5da6d3fd8193937",
