@@ -1,0 +1,31 @@
+{
+  "id": "bibtex",
+  "name": "bibtex",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/bibtex",
+  "description": "BibTeX database reader",
+  "category": "Data formats",
+  "license": "MIT",
+  "early": true,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.29",
+      "tag": "v0.0.29",
+      "commit": "e81cbcb1b714fe58b5f7105029795fb684385674",
+      "publishedAt": "2026-12-31T20:45:43.000Z",
+      "digest": "ab1abc5d923a19e3f55ad3ed9c4b4b8699e991c047aee18d52b706d67b0cdb84",
+      "changed": true,
+      "caps": [],
+      "deps": [],
+      "testDeps": [],
+      "ffi": false,
+      "files": 4,
+      "bytes": 29950,
+      "readme": "a33b58f6c028427413ac05b6c02dc2b593b31c75"
+    }
+  ]
+}

@@ -13,6 +13,31 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.0.29",
+      "tag": "v0.0.29",
+      "commit": "e81cbcb1b714fe58b5f7105029795fb684385674",
+      "publishedAt": "2026-12-31T20:45:43.000Z",
+      "digest": "49f99afab942793e9954905547238a639f3f5e3b1d0f2c6059cb315dc3d09c38",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "motion"
+        },
+        {
+          "name": "ui"
+        },
+        {
+          "name": "ui.tokens"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 9,
+      "bytes": 169478,
+      "readme": null
+    },
+    {
       "version": "0.0.28",
       "tag": "v0.0.28",
       "commit": "c3b7430d145ebedb7248e0b92a86780d14c8c211",

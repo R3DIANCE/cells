@@ -1,0 +1,38 @@
+{
+  "id": "epub",
+  "name": "epub",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/epub",
+  "description": "EPUB container reading and writing",
+  "category": "Data formats",
+  "license": "MIT",
+  "early": true,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.29",
+      "tag": "v0.0.29",
+      "commit": "e81cbcb1b714fe58b5f7105029795fb684385674",
+      "publishedAt": "2026-12-31T20:45:43.000Z",
+      "digest": "4037a71993e961a1a3e0674c15470ce1e8fce3e9eae20fc4d740e0b8738811b2",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "zip"
+        },
+        {
+          "name": "xml"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 4,
+      "bytes": 84345,
+      "readme": "7329e62663463e0f65508eb942d46bcf78ef8cbf"
+    }
+  ]
+}

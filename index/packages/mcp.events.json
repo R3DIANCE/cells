@@ -4,7 +4,7 @@
   "source": "anomalyco/blood",
   "official": true,
   "path": "pkg/mcp/events",
-  "description": "pure-Blood, zero-unsafe, sans-I/O MCP Events extension (Beta, SEP-3415, io.modelcontextprotocol/events) layered on pkg/mcp, pkg/mcp/client, and pkg/jsonrpc (namespace…",
+  "description": "pure-Blood, zero-unsafe, sans-I/O MCP Events extension (Beta, SEP-3415, io.modelcontextprotocol/events) layered on pkg/crypto, pkg/mcp, pkg/mcp/client, and pkg/jsonrpc…",
   "category": "Networking",
   "license": "MIT",
   "early": true,
@@ -12,6 +12,38 @@
   "internal": false,
   "removedIn": null,
   "versions": [
+    {
+      "version": "0.0.29",
+      "tag": "v0.0.29",
+      "commit": "e81cbcb1b714fe58b5f7105029795fb684385674",
+      "publishedAt": "2026-12-31T20:45:43.000Z",
+      "digest": "6976d0aa81dd3b13f88fe1e6e92e98639d9452960dfce064a396cca26abbcada",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "crypto"
+        },
+        {
+          "name": "mcp"
+        },
+        {
+          "name": "mcp.client"
+        },
+        {
+          "name": "jsonrpc"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "mcp.testing"
+        }
+      ],
+      "ffi": false,
+      "files": 9,
+      "bytes": 114867,
+      "readme": "e854d910ad33b468d4c2317f436c7cc334d9b2c7"
+    },
     {
       "version": "0.0.28",
       "tag": "v0.0.28",

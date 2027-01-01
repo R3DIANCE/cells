@@ -13,6 +13,28 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.0.29",
+      "tag": "v0.0.29",
+      "commit": "e81cbcb1b714fe58b5f7105029795fb684385674",
+      "publishedAt": "2026-12-31T20:45:43.000Z",
+      "digest": "9c6dbc1ce2007ba3e88a64bc3395f0a74a4e542328f29e5f7bd5546b82613bbe",
+      "changed": true,
+      "caps": [
+        "Env",
+        "Fs"
+      ],
+      "deps": [
+        {
+          "name": "git.config"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 18,
+      "bytes": 678383,
+      "readme": "68b98f3c1a3851a775e4638eb2385162405e4194"
+    },
+    {
       "version": "0.0.28",
       "tag": "v0.0.28",
       "commit": "c3b7430d145ebedb7248e0b92a86780d14c8c211",

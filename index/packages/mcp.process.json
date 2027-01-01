@@ -13,6 +13,31 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.0.29",
+      "tag": "v0.0.29",
+      "commit": "e81cbcb1b714fe58b5f7105029795fb684385674",
+      "publishedAt": "2026-12-31T20:45:43.000Z",
+      "digest": "090a066aeaad2c7361b35b1368c98be14139260d3f357e90d82a9a574f748aa3",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Process"
+      ],
+      "deps": [
+        {
+          "name": "mcp"
+        },
+        {
+          "name": "mcp.client"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 4,
+      "bytes": 72889,
+      "readme": "d60bd65da4214fcee860bd3d62e1c6d862138a22"
+    },
+    {
       "version": "0.0.28",
       "tag": "v0.0.28",
       "commit": "c3b7430d145ebedb7248e0b92a86780d14c8c211",

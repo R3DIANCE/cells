@@ -13,6 +13,25 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.0.29",
+      "tag": "v0.0.29",
+      "commit": "e81cbcb1b714fe58b5f7105029795fb684385674",
+      "publishedAt": "2026-12-31T20:45:43.000Z",
+      "digest": "024f4230136b964b68e1a219940312445ebbec4a29421739ba2a481ec20b0930",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "jsonrpc"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 14,
+      "bytes": 311812,
+      "readme": "ea144732cf10bc47fea7fde1090c4f53e90e74be"
+    },
+    {
       "version": "0.0.28",
       "tag": "v0.0.28",
       "commit": "c3b7430d145ebedb7248e0b92a86780d14c8c211",

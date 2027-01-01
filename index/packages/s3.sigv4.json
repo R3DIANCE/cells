@@ -1,0 +1,35 @@
+{
+  "id": "s3.sigv4",
+  "name": "s3.sigv4",
+  "source": "anomalyco/blood",
+  "official": true,
+  "path": "pkg/s3/sigv4",
+  "description": "AWS SigV4 request signing",
+  "category": "Networking",
+  "license": "MIT",
+  "early": true,
+  "unaudited": false,
+  "internal": false,
+  "removedIn": null,
+  "versions": [
+    {
+      "version": "0.0.29",
+      "tag": "v0.0.29",
+      "commit": "e81cbcb1b714fe58b5f7105029795fb684385674",
+      "publishedAt": "2026-12-31T20:45:43.000Z",
+      "digest": "4c4309b79624da140f8cb0f2aec512864179ad581529788a838d794662ebbcd0",
+      "changed": true,
+      "caps": [],
+      "deps": [
+        {
+          "name": "crypto"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 4,
+      "bytes": 57321,
+      "readme": "ea387fd4b267a4b891e8bc928d743c861825a81f"
+    }
+  ]
+}

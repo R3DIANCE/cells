@@ -13,6 +13,57 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.0.29",
+      "tag": "v0.0.29",
+      "commit": "e81cbcb1b714fe58b5f7105029795fb684385674",
+      "publishedAt": "2026-12-31T20:45:43.000Z",
+      "digest": "a90c772b4182de77f41053833c8d479bff8bce65e6e2de5621a5590cd291e55c",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler"
+      ],
+      "deps": [
+        {
+          "name": "ui"
+        },
+        {
+          "name": "ui.tokens"
+        },
+        {
+          "name": "color"
+        },
+        {
+          "name": "image"
+        },
+        {
+          "name": "vt"
+        },
+        {
+          "name": "pty"
+        },
+        {
+          "name": "http"
+        },
+        {
+          "name": "tls"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "regex"
+        }
+      ],
+      "ffi": true,
+      "files": 30,
+      "bytes": 1302055,
+      "readme": "046e23fd5abe3e5643fa4c34eb6422a86591c273"
+    },
+    {
       "version": "0.0.28",
       "tag": "v0.0.28",
       "commit": "c3b7430d145ebedb7248e0b92a86780d14c8c211",

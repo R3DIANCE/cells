@@ -4,7 +4,7 @@
   "source": "anomalyco/blood",
   "official": true,
   "path": "pkg/http/tls",
-  "description": "HTTPS for http clients (unaudited; not for production)",
+  "description": "HTTPS for http clients (needs tls.Tls)",
   "category": "Networking",
   "license": "MIT",
   "early": false,
@@ -12,6 +12,38 @@
   "internal": false,
   "removedIn": null,
   "versions": [
+    {
+      "version": "0.0.29",
+      "tag": "v0.0.29",
+      "commit": "e81cbcb1b714fe58b5f7105029795fb684385674",
+      "publishedAt": "2026-12-31T20:45:43.000Z",
+      "digest": "38cd5b6c7b94572eb8a2dd41d8b92d324b548a07426ce6dc9e086b0f6240f5ab",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler"
+      ],
+      "deps": [
+        {
+          "name": "http"
+        },
+        {
+          "name": "tls"
+        },
+        {
+          "name": "tls.io"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 8,
+      "bytes": 313266,
+      "readme": "1a8dbcc3e97b4ecc4200ac8c5d8f44ebc4c332c7"
+    },
     {
       "version": "0.0.28",
       "tag": "v0.0.28",

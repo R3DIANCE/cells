@@ -13,6 +13,35 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.0.29",
+      "tag": "v0.0.29",
+      "commit": "e81cbcb1b714fe58b5f7105029795fb684385674",
+      "publishedAt": "2026-12-31T20:45:43.000Z",
+      "digest": "e5c3c5837eb513aa1a1660839be90f87e0bead569324f49332fe57c7aa06844d",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler"
+      ],
+      "deps": [
+        {
+          "name": "http"
+        },
+        {
+          "name": "quic"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 14,
+      "bytes": 511473,
+      "readme": "e8807ebd26ccafd4b344826256a60a10546d3a7a"
+    },
+    {
       "version": "0.0.28",
       "tag": "v0.0.28",
       "commit": "c3b7430d145ebedb7248e0b92a86780d14c8c211",

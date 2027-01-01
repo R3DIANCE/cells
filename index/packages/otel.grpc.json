@@ -13,6 +13,43 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.0.29",
+      "tag": "v0.0.29",
+      "commit": "e81cbcb1b714fe58b5f7105029795fb684385674",
+      "publishedAt": "2026-12-31T20:45:43.000Z",
+      "digest": "c57fe3b910db35f2720c86fc413b220e8189e6379937da56c8231e0a034a5916",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Env",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler"
+      ],
+      "deps": [
+        {
+          "name": "otel"
+        },
+        {
+          "name": "grpc"
+        },
+        {
+          "name": "tls"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "http"
+        }
+      ],
+      "ffi": false,
+      "files": 6,
+      "bytes": 35620,
+      "readme": "8899cd17c6ba05ebf539a7f48f7a42f71c436ae8"
+    },
+    {
       "version": "0.0.28",
       "tag": "v0.0.28",
       "commit": "c3b7430d145ebedb7248e0b92a86780d14c8c211",

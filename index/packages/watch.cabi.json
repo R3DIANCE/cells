@@ -13,6 +13,29 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.0.29",
+      "tag": "v0.0.29",
+      "commit": "e81cbcb1b714fe58b5f7105029795fb684385674",
+      "publishedAt": "2026-12-31T20:45:43.000Z",
+      "digest": "79fa2c7d630c7af26eb614a2fd685410aa1425e20cc2b36b8a8f4985c4058447",
+      "changed": true,
+      "caps": [
+        "Clock",
+        "Env",
+        "Fs"
+      ],
+      "deps": [
+        {
+          "name": "watch"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 3,
+      "bytes": 25356,
+      "readme": null
+    },
+    {
       "version": "0.0.28",
       "tag": "v0.0.28",
       "commit": "c3b7430d145ebedb7248e0b92a86780d14c8c211",

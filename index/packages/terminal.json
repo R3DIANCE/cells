@@ -13,6 +13,30 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.0.29",
+      "tag": "v0.0.29",
+      "commit": "e81cbcb1b714fe58b5f7105029795fb684385674",
+      "publishedAt": "2026-12-31T20:45:43.000Z",
+      "digest": "48785ed6e84f90851e4b3c41ad4709a3d33192d7c6857966db05e624e4fe2198",
+      "changed": true,
+      "caps": [
+        "Env"
+      ],
+      "deps": [
+        {
+          "name": "ansi"
+        },
+        {
+          "name": "ui.tokens"
+        }
+      ],
+      "testDeps": [],
+      "ffi": true,
+      "files": 55,
+      "bytes": 2000590,
+      "readme": "a580122fdd3eee68595098914c4be57a0ed3fc3a"
+    },
+    {
       "version": "0.0.28",
       "tag": "v0.0.28",
       "commit": "c3b7430d145ebedb7248e0b92a86780d14c8c211",
