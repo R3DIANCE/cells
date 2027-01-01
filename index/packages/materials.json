@@ -13,6 +13,25 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.0.30",
+      "tag": "v0.0.30",
+      "commit": "c28f09053cb2fdabfd3bd6ee6aa8222ad3614309",
+      "publishedAt": "2027-01-01T02:42:17.000Z",
+      "digest": "c7f811bf00928e0b8a443889d0217f2401429d28ac7aaeb9912fda9f4f0d9bbb",
+      "changed": false,
+      "caps": [],
+      "deps": [
+        {
+          "name": "noise"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 8,
+      "bytes": 66203,
+      "readme": "a950264852130e62f29dfcfab46bbeab1a61700f"
+    },
+    {
       "version": "0.0.29",
       "tag": "v0.0.29",
       "commit": "e81cbcb1b714fe58b5f7105029795fb684385674",

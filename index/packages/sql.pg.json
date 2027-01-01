@@ -13,6 +13,46 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.0.30",
+      "tag": "v0.0.30",
+      "commit": "c28f09053cb2fdabfd3bd6ee6aa8222ad3614309",
+      "publishedAt": "2027-01-01T02:42:17.000Z",
+      "digest": "5f9745350d184186e7eebf3331654c95a0325257c13be5d0144c0515aae9ff34",
+      "changed": false,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Random"
+      ],
+      "deps": [
+        {
+          "name": "crypto"
+        },
+        {
+          "name": "sql"
+        },
+        {
+          "name": "pg"
+        },
+        {
+          "name": "pool"
+        },
+        {
+          "name": "tls"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "verify"
+        }
+      ],
+      "ffi": false,
+      "files": 9,
+      "bytes": 264039,
+      "readme": "073028799a62c66986b38e440b6681a0db22bf9c"
+    },
+    {
       "version": "0.0.29",
       "tag": "v0.0.29",
       "commit": "e81cbcb1b714fe58b5f7105029795fb684385674",

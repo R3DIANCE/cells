@@ -13,6 +13,45 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.0.30",
+      "tag": "v0.0.30",
+      "commit": "c28f09053cb2fdabfd3bd6ee6aa8222ad3614309",
+      "publishedAt": "2027-01-01T02:42:17.000Z",
+      "digest": "20558e28904182cc7f9d822efc29c29b80d9df2749476bbea125ae6db93e2903",
+      "changed": false,
+      "caps": [
+        "Clock",
+        "Fs",
+        "Net",
+        "Process",
+        "Random",
+        "Scheduler"
+      ],
+      "deps": [
+        {
+          "name": "mcp"
+        },
+        {
+          "name": "mcp.client"
+        },
+        {
+          "name": "jsonrpc"
+        },
+        {
+          "name": "http"
+        }
+      ],
+      "testDeps": [
+        {
+          "name": "tls"
+        }
+      ],
+      "ffi": false,
+      "files": 12,
+      "bytes": 312526,
+      "readme": "946455727dc749173b34cefe581fe14262d47099"
+    },
+    {
       "version": "0.0.29",
       "tag": "v0.0.29",
       "commit": "e81cbcb1b714fe58b5f7105029795fb684385674",

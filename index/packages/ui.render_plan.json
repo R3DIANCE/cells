@@ -13,6 +13,25 @@
   "removedIn": null,
   "versions": [
     {
+      "version": "0.0.30",
+      "tag": "v0.0.30",
+      "commit": "c28f09053cb2fdabfd3bd6ee6aa8222ad3614309",
+      "publishedAt": "2027-01-01T02:42:17.000Z",
+      "digest": "57571dc7bc6ee6dd036039cc6657fc524bdee48429764eae77e8c8d155397be4",
+      "changed": false,
+      "caps": [],
+      "deps": [
+        {
+          "name": "gpu"
+        }
+      ],
+      "testDeps": [],
+      "ffi": false,
+      "files": 5,
+      "bytes": 34558,
+      "readme": "5a46e35dea24b7c770de2ed195fcc36162b3f916"
+    },
+    {
       "version": "0.0.29",
       "tag": "v0.0.29",
       "commit": "e81cbcb1b714fe58b5f7105029795fb684385674",
